@@ -1,0 +1,230 @@
+[
+  {
+    "id": "semmelweis",
+    "date": "2026-12-14",
+    "figure": "Ignaz Semmelweis",
+    "slides": [
+      "He told doctors to wash their hands. They locked him in an asylum.",
+      "Vienna, 1847. In one maternity ward, mothers were dying of fever far more often than in the ward next door. Dr. Ignaz Semmelweis wanted to know why.",
+      "The difference: doctors came straight from dissecting corpses to delivering babies. He made them wash their hands in chlorine. Deaths dropped sharply.",
+      "Germs hadn't been discovered yet. Doctors were insulted by the idea that they were the problem. He was mocked and pushed out.",
+      "In 1865 he was committed to an asylum and died two weeks later. Germ theory later proved him right. Every hand sanitiser carries his idea."
+    ],
+    "caption": "He saved mothers' lives with soap, and his reward was an asylum. Ignaz Semmelweis was right decades too early. Would you have believed him in 1847?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HistoryFacts",
+      "#Semmelweis",
+      "#MedicalHistory",
+      "#ScienceHistory",
+      "#DidYouKnow"
+    ],
+    "approved": true,
+    "status": "draft",
+    "error": null
+  },
+  {
+    "id": "lamarr",
+    "date": "2026-12-15",
+    "figure": "Hedy Lamarr",
+    "slides": [
+      "A Hollywood star co-invented the idea behind Bluetooth. The Navy ignored it.",
+      "In the 1940s Hedy Lamarr was called the most beautiful woman in the world. At night, she invented things.",
+      "In 1942 she and composer George Antheil patented \"frequency hopping\": a radio signal that jumps between channels so enemies can't jam it.",
+      "The US Navy shelved it. People wanted her face, not her ideas.",
+      "Frequency hopping later became a building block of wireless tech like Bluetooth. She was finally honoured as an inventor in the 1990s, near the end of her life."
+    ],
+    "caption": "The world saw a movie star. She saw a radio signal that couldn't be jammed. Which other celebrity inventor surprised you?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HedyLamarr",
+      "#WomenInSTEM",
+      "#Inventors",
+      "#HistoryFacts",
+      "#Technology"
+    ],
+    "approved": true,
+    "status": "draft",
+    "has_video": true,
+    "video_url": "https://youtu.be/3alYiWclDG4",
+    "video_title": "Hollywood Remembered Her Face. History Forgot Her Mind.",
+    "error": null
+  },
+  {
+    "id": "ball",
+    "date": "2026-12-16",
+    "figure": "Alice Ball",
+    "slides": [
+      "At 23 she found the first effective leprosy treatment. A man put his name on it.",
+      "Alice Ball was a young chemist in Hawaii and the first woman to earn a master's degree at the University of Hawaii.",
+      "Leprosy patients were treated with an oil that was nearly impossible to inject. She found a way to make it injectable.",
+      "She died in 1916, aged 24. The university president, Arthur Dean, continued the work and it became known as the \"Dean method\".",
+      "Her method was used for decades. Hawaii now marks Alice Ball Day, almost a century late."
+    ],
+    "caption": "One of the biggest medical breakthroughs of her time, and her name nearly vanished. Have you ever heard of Alice Ball?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#AliceBall",
+      "#BlackHistory",
+      "#WomenInScience",
+      "#Chemistry",
+      "#HistoryFacts"
+    ],
+    "approved": true,
+    "status": "draft",
+    "error": null
+  },
+  {
+    "id": "franklin",
+    "date": "2026-12-17",
+    "figure": "Rosalind Franklin",
+    "slides": [
+      "Her photo revealed the shape of DNA. Three men won the Nobel Prize.",
+      "London, 1952. Rosalind Franklin and her student took an X-ray image of DNA known as Photo 51.",
+      "The pattern showed that DNA is a helix. It was shown to James Watson without her knowledge.",
+      "Watson and Crick published the double helix in 1953. Franklin died of cancer in 1958, aged 37.",
+      "In 1962 Watson, Crick and Wilkins won the Nobel Prize. The Nobel is not given after death, and her role was played down for years."
+    ],
+    "caption": "One photo changed biology forever. The woman who took it was barely mentioned. Who deserves more credit in science?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#RosalindFranklin",
+      "#DNA",
+      "#WomenInSTEM",
+      "#ScienceHistory",
+      "#NobelPrize"
+    ],
+    "approved": true,
+    "status": "draft",
+    "error": null
+  },
+  {
+    "id": "meitner",
+    "date": "2026-12-18",
+    "figure": "Lise Meitner",
+    "slides": [
+      "She explained how to split the atom. Her partner got the Nobel Prize alone.",
+      "In 1938 Lise Meitner, a Jewish physicist, fled Nazi Germany. Her long-time partner Otto Hahn stayed in Berlin.",
+      "Hahn found barium in his uranium experiment and couldn't explain it. Meitner and her nephew Otto Frisch worked it out: the atom had split. They named it fission.",
+      "In 1945 Hahn received the 1944 Nobel Prize in Chemistry. Alone.",
+      "She was nominated for the Nobel dozens of times and never won. Element 109, meitnerium, now carries her name."
+    ],
+    "caption": "She explained one of the biggest discoveries of the 20th century, then watched someone else collect the prize. Should the Nobel committee correct old mistakes?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#LiseMeitner",
+      "#Physics",
+      "#WomenInSTEM",
+      "#NobelPrize",
+      "#HistoryFacts"
+    ],
+    "approved": true,
+    "status": "draft",
+    "error": null
+  },
+  {
+    "id": "wu",
+    "date": "2026-12-19",
+    "figure": "Chien-Shiung Wu",
+    "slides": [
+      "She proved a law of physics wrong. Two men got the Nobel Prize that same year.",
+      "Physicists believed nature doesn't care about left and right. This rule was called parity.",
+      "In 1956 theorists Tsung-Dao Lee and Chen-Ning Yang suggested it might be wrong. Chien-Shiung Wu designed the experiment that proved it.",
+      "In 1957 Lee and Yang won the Nobel Prize. Wu was left out.",
+      "They called her the \"First Lady of Physics\". In 1978 she became the first winner of the Wolf Prize in Physics."
+    ],
+    "caption": "The theory needed proof. She delivered it, and the prize went elsewhere. Had you heard of her before today?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#ChienShiungWu",
+      "#Physics",
+      "#WomenInScience",
+      "#AsianHistory",
+      "#ScienceHistory"
+    ],
+    "approved": true,
+    "status": "draft",
+    "has_video": true,
+    "video_url": "https://youtu.be/QNHXv6chju8",
+    "video_title": "The Physicist History Left Out of the Nobel Prize",
+    "error": null
+  },
+  {
+    "id": "anning",
+    "date": "2026-12-20",
+    "figure": "Mary Anning",
+    "slides": [
+      "A poor girl found a \"sea monster\" at 12. Scientists wouldn't let her join them.",
+      "Lyme Regis, England, around 1811. Mary Anning's family sold fossils to tourists to survive.",
+      "Her brother found a strange skull. Mary dug out the rest: a full ichthyosaur, a sea reptile no one understood yet.",
+      "She went on to find the first complete plesiosaur. Wealthy men bought her fossils and wrote the papers, often without her name.",
+      "The Geological Society of London did not admit women until 1904, decades after her death. Today she's called one of the greatest fossil hunters ever."
+    ],
+    "caption": "She changed how we understand life on Earth, and science wouldn't let her in the room. Who's your favourite overlooked scientist? Tell us and we might feature them.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MaryAnning",
+      "#Fossils",
+      "#Paleontology",
+      "#WomenInScience",
+      "#HistoryFacts"
+    ],
+    "approved": true,
+    "status": "draft",
+    "error": null
+  },
+  {
+    "id": "johnson",
+    "date": "2026-12-21",
+    "figure": "Katherine Johnson",
+    "slides": [
+      "NASA had computers. John Glenn still wanted her to check the math.",
+      "Katherine Johnson was a mathematician at NASA's Langley center in Virginia, one of the Black women hired as human \"computers\" while the US was segregated.",
+      "She calculated the path for America's first human spaceflight in 1961: where the capsule would go, and where it would land.",
+      "In 1962 the orbit for John Glenn's flight was worked out on new IBM computers. Before flying, Glenn asked for her to check the numbers by hand.",
+      "She later worked on the Apollo 11 Moon landing. For decades few knew her name, until the 2016 film Hidden Figures and the Presidential Medal of Freedom in 2015."
+    ],
+    "caption": "The astronauts got the parades. The woman who checked their math with a pencil got almost no credit for decades. Did you know about Katherine Johnson before Hidden Figures?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#KatherineJohnson",
+      "#NASA",
+      "#HiddenFigures",
+      "#WomenInSTEM",
+      "#SpaceHistory"
+    ],
+    "has_video": true,
+    "video_url": "https://youtu.be/h23L2jRSQZk",
+    "video_title": "NASA Trusted Her More Than Computers",
+    "approved": true,
+    "status": "draft",
+    "error": null
+  },
+  {
+    "id": "dantzig",
+    "date": "2026-12-22",
+    "figure": "George Dantzig",
+    "slides": [
+      "He came late to class and solved two \"unsolvable\" problems, thinking they were homework.",
+      "Berkeley, 1939. Student George Dantzig arrived late to a statistics lecture and copied two problems from the board.",
+      "They felt harder than usual, but he handed in the answers a few days later. His professor, Jerzy Neyman, was stunned: they were famous unsolved problems.",
+      "Later he invented the simplex method (1947), a way to find the best plan among millions of options. Most people have never heard his name.",
+      "Airlines, delivery routes, factories and power grids still use his ideas every day to save time and money."
+    ],
+    "caption": "He thought it was homework. It was two of statistics' open problems. George Dantzig's later work quietly runs much of the modern economy. What's the hardest \"homework\" you've ever had?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GeorgeDantzig",
+      "#Mathematics",
+      "#HiddenGenius",
+      "#ScienceHistory",
+      "#DidYouKnow"
+    ],
+    "has_video": true,
+    "video_url": "https://youtu.be/A7xqo8RN-Oc",
+    "video_title": "He Solved NASA’s Equation : And No One Noticed",
+    "approved": true,
+    "status": "draft",
+    "error": null
+  }
+]

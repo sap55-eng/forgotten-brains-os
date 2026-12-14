@@ -1,0 +1,49 @@
+name: Daily Instagram post
+
+on:
+  schedule:
+    # 18:00 UTC = 19:00 in Germany in winter (20:00 in summer). GitHub may start a few minutes late.
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (post nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-runner.txt
+
+      - name: Publish today's approved post
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m fb.publish --dry-run
+          else
+            python -m fb.publish
+          fi
+
+      - name: Save queue status back to the repo
+        if: always()
+        run: |
+          git config user.name "forgotten-brains-bot"
+          git config user.email "forgotten-brains-bot@users.noreply.github.com"
+          git add queue/posts.json
+          git diff --cached --quiet || (git commit -m "Update post status" && git push)

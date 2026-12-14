@@ -1,0 +1,32 @@
+name: Weekly drafts from Claude
+
+on:
+  schedule:
+    # Sundays 09:00 UTC. Drafts arrive UNAPPROVED - nothing is posted until you approve them.
+    - cron: "0 9 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-runner.txt anthropic
+      - name: Draft next week
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "No ANTHROPIC_API_KEY secret - skipping."; exit 0; fi
+          python -m fb.generate --count 7
+      - name: Commit drafts
+        run: |
+          git config user.name "forgotten-brains-bot"
+          git config user.email "forgotten-brains-bot@users.noreply.github.com"
+          git add queue/posts.json
+          git diff --cached --quiet || (git commit -m "Add weekly drafts" && git push)
