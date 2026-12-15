@@ -25,6 +25,52 @@
     "media_id": "17906740275674615"
   },
   {
+    "id": "bose",
+    "type": "carousel",
+    "date": "2026-12-15",
+    "time": "12:30",
+    "figure": "Satyendra Nath Bose",
+    "slides": [
+      "HIS REPORTEDLY REJECTED PAPER LAUNCHED A NEW KIND OF PHYSICS. EINSTEIN CHAMPIONED IT, BUT THE NOBEL NEVER CAME.",
+      "Dhaka, 1924. Satyendra Nath Bose, a young university lecturer, had a short paper on light and Planck's law. A British journal reportedly rejected it. With no publisher, it could vanish.",
+      "His idea: treat particles of light as perfectly identical when counting them, and Planck's radiation law follows without borrowing classical electromagnetism. But would Europe take a stranger's maths seriously?",
+      "He mailed it to Einstein. A letter from an unknown lecturer could easily have gone unanswered. Instead, Einstein translated it into German himself and sent it to the journal Zeitschrift für Physik, where it appeared in 1924.",
+      "Einstein extended the idea to atoms and predicted a strange state of matter, the Bose-Einstein condensate, first made in 1995. Bosons carry Bose's name. A Nobel never did. Who else is missing?"
+    ],
+    "caption": "A reportedly rejected paper launched a new kind of physics, and Einstein championed it.\nSatyendra Nath Bose was a lecturer in Dhaka with a bold way of counting light.\nEinstein translated his work and helped it reach the world.\nParticles are named after him, yet he never received a Nobel.\nWhich name would you add to physics' hall of fame?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#SatyendraNathBose",
+      "#HistoryOfScience",
+      "#Physics",
+      "#UnsungHeroes",
+      "#ScienceHistory"
+    ],
+    "sources": [
+      {
+        "name": "Wikipedia: Satyendra Nath Bose",
+        "url": "https://en.wikipedia.org/wiki/Satyendra_Nath_Bose"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Satyendra Nath Bose",
+        "url": "https://www.britannica.com/biography/Satyendra-Nath-Bose"
+      }
+    ],
+    "picture_query": "Satyendra Nath Bose portrait",
+    "factcheck": [
+      "Slide 1 and caption: the rejection is only reported (the paper reportedly went unpublished after submission to the Philosophical Magazine), so the headline and caption now say 'reportedly' instead of stating it as fact.",
+      "Slide 1 and caption: 'rewrote physics' is an exaggeration. Replaced with the documented claim that the paper launched a new kind of quantum statistics (Bose-Einstein statistics).",
+      "Slide 3: 'Expected result: polite silence' attributed an expectation to Bose that is not documented. Reworded to a neutral statement that a stranger's letter could easily have gone unanswered.",
+      "Slide 4: removed 'Instead' framing that depended on that undocumented expectation. The translation by Einstein and the 1924 publication in Zeitschrift für Physik are well documented and kept.",
+      "Slide 5: 'first made in 1995' (Cornell, Wieman, Ketterle), Einstein extending the idea to atoms and predicting the condensate, and bosons being named after Bose (by Dirac) are all documented and kept. 'A Nobel never did' is true, as Bose never received one.",
+      "Caption: 'Einstein saved it' softened to 'championed it' and the rejection hedged, to match the sourced facts."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "slide_count": 6
+  },
+  {
     "id": "lamarr",
     "date": "2026-12-15",
     "figure": "Hedy Lamarr",
@@ -103,6 +149,29 @@
     "slide_count": 6
   },
   {
+    "id": "bose-reel",
+    "type": "reel",
+    "date": "2026-12-16",
+    "time": "09:30",
+    "figure": "Satyendra Nath Bose",
+    "caption": "A reportedly rejected paper launched a new kind of physics, and Einstein championed it.\nSatyendra Nath Bose was a lecturer in Dhaka with a bold way of counting light.\nEinstein translated his work and helped it reach the world.\nParticles are named after him, yet he never received a Nobel.\nWhich name would you add to physics' hall of fame?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#SatyendraNathBose",
+      "#HistoryOfScience",
+      "#Physics",
+      "#UnsungHeroes",
+      "#ScienceHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/bose.mp4",
+    "cover": "reels/bose-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "bose"
+  },
+  {
     "id": "lamarr-reel",
     "type": "reel",
     "slot": "noon",
@@ -124,6 +193,52 @@
     "approved": true,
     "status": "draft",
     "source": "lamarr"
+  },
+  {
+    "id": "subbarow",
+    "type": "carousel",
+    "date": "2026-12-16",
+    "time": "12:30",
+    "figure": "Yellapragada Subbarow",
+    "slides": [
+      "HARVARD DENIED HIM A PERMANENT POST. HIS LAB'S DRUG THEN GAVE CHILDREN WITH LEUKEMIA THEIR FIRST REMISSIONS.",
+      "Boston, 1923. Yellapragada Subbarow, a young doctor from Andhra Pradesh, arrives at Harvard's School of Tropical Medicine with very little money. He is an outsider in a place that rarely rewards outsiders. Can he make his mark?",
+      "How do muscles get their energy? Subbarow and Cyrus Fiske built a method to measure phosphorus in tissue. It helped reveal phosphocreatine and ATP: energy carriers inside living cells.",
+      "Surely Harvard would keep him? Instead it denied him a permanent faculty post, and ATP's credit is shared with Karl Lohmann, who found it independently in Germany. In 1940 Subbarow joined Lederle, a drug company, where his biggest work was still ahead.",
+      "Subbarow's team reportedly synthesised folic acid and helped create aminopterin. In 1947, Sidney Farber began using it on children with leukemia and saw temporary remissions. Its descendant, methotrexate, still treats cancer. So why isn't Subbarow famous?"
+    ],
+    "caption": "Harvard denied him a permanent post. His lab's drug then gave children with leukemia their first remissions.\nYellapragada Subbarow helped uncover ATP, a key energy molecule in cells.\nHe later worked with the Lederle team behind aminopterin, an ancestor of methotrexate.\nHow many medical milestones carry only one name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#YellapragadaSubbarow",
+      "#HistoryOfScience",
+      "#UntoldStories",
+      "#CancerResearch",
+      "#ScienceHistory"
+    ],
+    "sources": [
+      {
+        "name": "Wikipedia: Yellapragada Subbarow",
+        "url": "https://en.wikipedia.org/wiki/Yellapragada_Subbarow"
+      },
+      {
+        "name": "Wikipedia: Methotrexate (history)",
+        "url": "https://en.wikipedia.org/wiki/Methotrexate"
+      }
+    ],
+    "picture_query": "Yellapragada Subbarow portrait",
+    "factcheck": [
+      "Slide 1 and caption: 'put children's leukemia in remission' overstated the result. Farber's aminopterin trials produced temporary remissions, not cures. Reworded to 'the first remissions' and 'temporary'.",
+      "Slide 2: 'Without results, there is no career. His clock starts immediately.' was dramatised framing that is not documented. Replaced with the documented fact that he arrived in 1923 with very little money. 'Young doctor' kept, and the Harvard School of Tropical Medicine is now named.",
+      "Slide 4: 'Everyone expected Harvard to keep him' is undocumented speculation. Replaced with the documented fact that he was denied a permanent faculty post.",
+      "Slide 4: 'ATP's fame went elsewhere' was vague. ATP was discovered independently in 1929 by Karl Lohmann in Germany, and Subbarow and Fiske are often left out of the story. Reworded accordingly.",
+      "Slide 5: 'Subbarow's team synthesised folic acid and helped create aminopterin' is supported, so it stays. Added 'reportedly' to the attribution of folic acid synthesis to his team, and made the Farber detail precise (temporary remissions in 1947-48).",
+      "Caption: 'the energy molecule of life' softened to 'a key energy molecule in cells', and 'helped uncover' kept because the discovery was shared with Lohmann."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "slide_count": 6
   },
   {
     "id": "ball-reel",
@@ -174,6 +289,121 @@
     "slide_count": 6
   },
   {
+    "id": "payne-gaposchkin",
+    "type": "carousel",
+    "date": "2026-12-17",
+    "time": "12:30",
+    "figure": "Cecilia Payne-Gaposchkin",
+    "slides": [
+      "SHE SOLVED WHAT STARS ARE MADE OF. THEN SHE WAS TOLD TO DOUBT IT.",
+      "1925, Harvard. Cecilia Payne, 25, had left England for America because Cambridge wouldn't grant women degrees. Her PhD was nearly finished, and the leading American astronomer of the day, Henry Norris Russell, was about to disagree with it.",
+      "Using ionization physics from Indian physicist Meghnad Saha, she decoded starlight. Stars differed mainly in temperature, not chemistry. Their makeup? Overwhelmingly hydrogen and helium, not the Earth-like mix astronomers assumed.",
+      "Astronomers expected stars built like Earth. Russell reportedly called her hydrogen result impossible. So Payne, a young newcomer, published it with a caveat that it was almost certainly not real. The twist: it was real.",
+      "By 1929 Russell reached the same conclusion by other means and cited her. Hydrogen is now known as the universe's most abundant element. Harvard made her a full professor in 1956. Who else was talked out of the truth?"
+    ],
+    "caption": "She solved what stars are made of, then was told to doubt it.\nIn 1925, Cecilia Payne showed stars are mostly hydrogen.\nThe field's leading authority called it impossible, so she hedged.\nHe later reached the same answer and credited her.\nHow many right answers are buried under polite doubt?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#CeciliaPayne",
+      "#WomenInScience",
+      "#Astronomy",
+      "#HistoryOfScience",
+      "#Stars"
+    ],
+    "sources": [
+      {
+        "name": "Encyclopaedia Britannica: Cecilia Payne-Gaposchkin",
+        "url": "https://www.britannica.com/biography/Cecilia-Payne-Gaposchkin"
+      },
+      {
+        "name": "Wikipedia: Cecilia Payne-Gaposchkin",
+        "url": "https://en.wikipedia.org/wiki/Cecilia_Payne-Gaposchkin"
+      }
+    ],
+    "picture_query": "Cecilia Payne-Gaposchkin portrait",
+    "factcheck": [
+      "Slide 2: 'astronomy's most powerful voice' was subjective and not documentable. Changed to 'the leading American astronomer of the day', which is how Russell is generally described.",
+      "Slide 2: Payne left England in 1923, not 1925, and her PhD was done at Radcliffe through the Harvard College Observatory. Rewrote to 'had left England for Harvard' and kept the Cambridge-degrees reason, which is well documented (Cambridge did not grant women degrees until 1948).",
+      "Slide 3: 'every astronomer assumed' was an overgeneralisation. Changed to 'astronomers assumed'.",
+      "Slide 4: 'Russell called her hydrogen result impossible' is documented (he reportedly told her it was 'clearly impossible'), so it was kept but made more precise. Her published thesis did say the hydrogen and helium abundances were 'almost certainly not real', so the caveat claim stands.",
+      "Slide 5: no change needed. Russell's 1929 paper confirmed the hydrogen result and credited her. Harvard promoted her to full professor in 1956. Hydrogen is the most abundant element in the universe.",
+      "Caption: 'top authority' changed to 'leading authority' for consistency. Otherwise left as is."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "slide_count": 6
+  },
+  {
+    "id": "subbarow-reel",
+    "type": "reel",
+    "date": "2026-12-17",
+    "time": "09:30",
+    "figure": "Yellapragada Subbarow",
+    "caption": "Harvard denied him a permanent post. His lab's drug then gave children with leukemia their first remissions.\nYellapragada Subbarow helped uncover ATP, a key energy molecule in cells.\nHe later worked with the Lederle team behind aminopterin, an ancestor of methotrexate.\nHow many medical milestones carry only one name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#YellapragadaSubbarow",
+      "#HistoryOfScience",
+      "#UntoldStories",
+      "#CancerResearch",
+      "#ScienceHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/subbarow.mp4",
+    "cover": "reels/subbarow-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "subbarow"
+  },
+  {
+    "id": "wu-lien-teh-manchurian-plague-short1",
+    "type": "reel",
+    "date": "2026-12-17",
+    "time": "11:00",
+    "figure": "Wu Lien-teh",
+    "caption": "Manchuria, 1910. A young doctor reportedly performed a secret autopsy, and concluded the plague travelled through the breath. His answer was almost too simple to believe.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WuLienTeh",
+      "#HistoryOfMedicine",
+      "#ForgottenScientists",
+      "#PlagueHistory",
+      "#ScienceHistory"
+    ],
+    "has_video": true,
+    "video_title": "The Forgotten Doctor Who Fought a Plague With Gauze",
+    "video": "reels/wu-lien-teh-manchurian-plague-short1.mp4",
+    "cover": "reels/wu-lien-teh-manchurian-plague-short1-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "videos/wu-lien-teh-manchurian-plague"
+  },
+  {
+    "id": "wu-lien-teh-manchurian-plague-short2",
+    "type": "reel",
+    "date": "2026-12-17",
+    "time": "21:00",
+    "figure": "Wu Lien-teh",
+    "caption": "Wu Lien-teh designed a cheap gauze mask during the 1910 Manchurian plague. A senior French physician reportedly dismissed masks and visited patients without one. The argument ended at a funeral.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WuLienTeh",
+      "#HistoryOfMedicine",
+      "#ForgottenScientists",
+      "#PlagueHistory",
+      "#ScienceHistory"
+    ],
+    "has_video": true,
+    "video_title": "The Forgotten Doctor Who Fought a Plague With Gauze",
+    "video": "reels/wu-lien-teh-manchurian-plague-short2.mp4",
+    "cover": "reels/wu-lien-teh-manchurian-plague-short2-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "videos/wu-lien-teh-manchurian-plague"
+  },
+  {
     "id": "franklin-reel",
     "type": "reel",
     "slot": "noon",
@@ -220,6 +450,52 @@
     "status": "draft",
     "error": null,
     "slide_count": 6
+  },
+  {
+    "id": "payne-gaposchkin-reel",
+    "type": "reel",
+    "date": "2026-12-18",
+    "time": "09:30",
+    "figure": "Cecilia Payne-Gaposchkin",
+    "caption": "She solved what stars are made of, then was told to doubt it.\nIn 1925, Cecilia Payne showed stars are mostly hydrogen.\nThe field's leading authority called it impossible, so she hedged.\nHe later reached the same answer and credited her.\nHow many right answers are buried under polite doubt?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#CeciliaPayne",
+      "#WomenInScience",
+      "#Astronomy",
+      "#HistoryOfScience",
+      "#Stars"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/payne-gaposchkin.mp4",
+    "cover": "reels/payne-gaposchkin-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "payne-gaposchkin"
+  },
+  {
+    "id": "wu-lien-teh-manchurian-plague-short3",
+    "type": "reel",
+    "date": "2026-12-18",
+    "time": "11:00",
+    "figure": "Wu Lien-teh",
+    "caption": "Wu Lien-teh presided over a plague conference at 32 and was later nominated for the Nobel Prize. The medal went to someone else, and history almost forgot him.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WuLienTeh",
+      "#HistoryOfMedicine",
+      "#ForgottenScientists",
+      "#PlagueHistory",
+      "#ScienceHistory"
+    ],
+    "has_video": true,
+    "video_title": "The Forgotten Doctor Who Fought a Plague With Gauze",
+    "video": "reels/wu-lien-teh-manchurian-plague-short3.mp4",
+    "cover": "reels/wu-lien-teh-manchurian-plague-short3-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "videos/wu-lien-teh-manchurian-plague"
   },
   {
     "id": "meitner-reel",
