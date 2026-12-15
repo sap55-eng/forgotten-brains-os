@@ -95,12 +95,13 @@
       "#Technology"
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "has_video": true,
     "video_url": "https://youtu.be/3alYiWclDG4",
     "video_title": "Hollywood Remembered Her Face. History Forgot Her Mind.",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18112058437967865"
   },
   {
     "id": "semmelweis-reel",
