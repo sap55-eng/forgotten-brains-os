@@ -66,11 +66,13 @@
       "Caption: 'Einstein saved it' softened to 'championed it' and the rejection hedged, to match the sourced facts."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "slide_count": 6,
     "photo_search": 2,
-    "photo_credit": "Unknown authorUnknown author, Public domain (https://commons.wikimedia.org/wiki/File:SatyenBose1925.jpg)"
+    "photo_credit": "Unknown authorUnknown author, Public domain (https://commons.wikimedia.org/wiki/File:SatyenBose1925.jpg)",
+    "media_id": "18102122396394638",
+    "error": null
   },
   {
     "id": "lamarr",
