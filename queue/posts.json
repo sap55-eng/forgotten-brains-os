@@ -51,6 +51,29 @@
     "error": null
   },
   {
+    "id": "semmelweis-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-15",
+    "figure": "Ignaz Semmelweis",
+    "caption": "He saved mothers' lives with soap, and his reward was an asylum. Ignaz Semmelweis was right decades too early. Would you have believed him in 1847?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HistoryFacts",
+      "#Semmelweis",
+      "#MedicalHistory",
+      "#ScienceHistory",
+      "#DidYouKnow"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/semmelweis.mp4",
+    "cover": "reels/semmelweis-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "semmelweis"
+  },
+  {
     "id": "ball",
     "date": "2026-12-16",
     "figure": "Alice Ball",
@@ -73,6 +96,52 @@
     "approved": true,
     "status": "draft",
     "error": null
+  },
+  {
+    "id": "lamarr-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-16",
+    "figure": "Hedy Lamarr",
+    "caption": "The world saw a movie star. She saw a radio signal that couldn't be jammed. Which other celebrity inventor surprised you?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HedyLamarr",
+      "#WomenInSTEM",
+      "#Inventors",
+      "#HistoryFacts",
+      "#Technology"
+    ],
+    "has_video": true,
+    "video_title": "Hollywood Remembered Her Face. History Forgot Her Mind.",
+    "video": "reels/lamarr.mp4",
+    "cover": "reels/lamarr-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "lamarr"
+  },
+  {
+    "id": "ball-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-17",
+    "figure": "Alice Ball",
+    "caption": "One of the biggest medical breakthroughs of her time, and her name nearly vanished. Have you ever heard of Alice Ball?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#AliceBall",
+      "#BlackHistory",
+      "#WomenInScience",
+      "#Chemistry",
+      "#HistoryFacts"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/ball.mp4",
+    "cover": "reels/ball-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "ball"
   },
   {
     "id": "franklin",
@@ -99,6 +168,29 @@
     "error": null
   },
   {
+    "id": "franklin-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-18",
+    "figure": "Rosalind Franklin",
+    "caption": "One photo changed biology forever. The woman who took it was barely mentioned. Who deserves more credit in science?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#RosalindFranklin",
+      "#DNA",
+      "#WomenInSTEM",
+      "#ScienceHistory",
+      "#NobelPrize"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/franklin.mp4",
+    "cover": "reels/franklin-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "franklin"
+  },
+  {
     "id": "meitner",
     "date": "2026-12-18",
     "figure": "Lise Meitner",
@@ -121,6 +213,29 @@
     "approved": true,
     "status": "draft",
     "error": null
+  },
+  {
+    "id": "meitner-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-19",
+    "figure": "Lise Meitner",
+    "caption": "She explained one of the biggest discoveries of the 20th century, then watched someone else collect the prize. Should the Nobel committee correct old mistakes?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#LiseMeitner",
+      "#Physics",
+      "#WomenInSTEM",
+      "#NobelPrize",
+      "#HistoryFacts"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/meitner.mp4",
+    "cover": "reels/meitner-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "meitner"
   },
   {
     "id": "wu",
@@ -172,6 +287,52 @@
     "approved": true,
     "status": "draft",
     "error": null
+  },
+  {
+    "id": "wu-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-20",
+    "figure": "Chien-Shiung Wu",
+    "caption": "The theory needed proof. She delivered it, and the prize went elsewhere. Had you heard of her before today?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#ChienShiungWu",
+      "#Physics",
+      "#WomenInScience",
+      "#AsianHistory",
+      "#ScienceHistory"
+    ],
+    "has_video": true,
+    "video_title": "The Physicist History Left Out of the Nobel Prize",
+    "video": "reels/wu.mp4",
+    "cover": "reels/wu-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "wu"
+  },
+  {
+    "id": "anning-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-21",
+    "figure": "Mary Anning",
+    "caption": "She changed how we understand life on Earth, and science wouldn't let her in the room. Who's your favourite overlooked scientist? Tell us and we might feature them.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MaryAnning",
+      "#Fossils",
+      "#Paleontology",
+      "#WomenInScience",
+      "#HistoryFacts"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/anning.mp4",
+    "cover": "reels/anning-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "anning"
   },
   {
     "id": "johnson",
@@ -226,5 +387,51 @@
     "approved": true,
     "status": "draft",
     "error": null
+  },
+  {
+    "id": "johnson-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-22",
+    "figure": "Katherine Johnson",
+    "caption": "The astronauts got the parades. The woman who checked their math with a pencil got almost no credit for decades. Did you know about Katherine Johnson before Hidden Figures?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#KatherineJohnson",
+      "#NASA",
+      "#HiddenFigures",
+      "#WomenInSTEM",
+      "#SpaceHistory"
+    ],
+    "has_video": true,
+    "video_title": "NASA Trusted Her More Than Computers",
+    "video": "reels/johnson.mp4",
+    "cover": "reels/johnson-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "johnson"
+  },
+  {
+    "id": "dantzig-reel",
+    "type": "reel",
+    "slot": "noon",
+    "date": "2026-12-23",
+    "figure": "George Dantzig",
+    "caption": "He thought it was homework. It was two of statistics' open problems. George Dantzig's later work quietly runs much of the modern economy. What's the hardest \"homework\" you've ever had?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GeorgeDantzig",
+      "#Mathematics",
+      "#HiddenGenius",
+      "#ScienceHistory",
+      "#DidYouKnow"
+    ],
+    "has_video": true,
+    "video_title": "He Solved NASA’s Equation : And No One Noticed",
+    "video": "reels/dantzig.mp4",
+    "cover": "reels/dantzig-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "dantzig"
   }
 ]
