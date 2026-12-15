@@ -49,7 +49,8 @@
     "has_video": true,
     "video_url": "https://youtu.be/3alYiWclDG4",
     "video_title": "Hollywood Remembered Her Face. History Forgot Her Mind.",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "semmelweis-reel",
@@ -98,7 +99,8 @@
     ],
     "approved": true,
     "status": "draft",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "lamarr-reel",
@@ -168,7 +170,8 @@
     ],
     "approved": true,
     "status": "draft",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "franklin-reel",
@@ -215,7 +218,8 @@
     ],
     "approved": true,
     "status": "draft",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "meitner-reel",
@@ -265,7 +269,8 @@
     "has_video": true,
     "video_url": "https://youtu.be/QNHXv6chju8",
     "video_title": "The Physicist History Left Out of the Nobel Prize",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "anning",
@@ -289,7 +294,8 @@
     ],
     "approved": true,
     "status": "draft",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "wu-reel",
@@ -362,7 +368,8 @@
     "video_title": "NASA Trusted Her More Than Computers",
     "approved": true,
     "status": "draft",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "dantzig",
@@ -389,7 +396,8 @@
     "video_title": "He Solved NASA’s Equation : And No One Noticed",
     "approved": true,
     "status": "draft",
-    "error": null
+    "error": null,
+    "slide_count": 6
   },
   {
     "id": "johnson-reel",
