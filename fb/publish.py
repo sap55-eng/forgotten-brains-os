@@ -73,7 +73,23 @@ def _wait_finished(container_id: str, tries: int = 20, delay: int = 6) -> None:
     raise PublishError(f"Container {container_id} not ready after {tries * delay}s")
 
 
+def publish_reel(post: dict) -> str:
+    video = post.get("video")
+    if not video or not (SLIDES_DIR.parent / video).exists():
+        raise PublishError(f"Reel file for '{post['id']}' is missing ({video}). Has the build run?")
+    url = f"{IMAGE_BASE_URL.rsplit('/slides', 1)[0]}/{video}"
+    _check_urls_live([url])
+    params = dict(media_type="REELS", video_url=url, caption=queue.full_caption(post), share_to_feed="true")
+    if post.get("cover"):
+        params["cover_url"] = f"{IMAGE_BASE_URL.rsplit('/slides', 1)[0]}/{post['cover']}"
+    container = _post(f"{IG_USER_ID}/media", **params)["id"]
+    _wait_finished(container, tries=60, delay=10)  # video processing can take a few minutes
+    return _post(f"{IG_USER_ID}/media_publish", creation_id=container)["id"]
+
+
 def publish_post(post: dict) -> str:
+    if post.get("type") == "reel":
+        return publish_reel(post)
     urls = slide_urls(post)
     _check_urls_live(urls)
     children = []
@@ -95,10 +111,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max", type=int, default=1, help="most posts to publish this run (default 1)")
+    ap.add_argument("--slot", choices=["noon", "evening", "any"], default="any",
+                    help="only posts for this time slot (noon = reels, evening = carousels)")
     args = ap.parse_args()
 
     posts = queue.load()
-    due = queue.due_today(posts)[: args.max]
+    due = queue.due_today(posts, slot=None if args.slot == "any" else args.slot)[: args.max]
     if not due:
         print("Nothing approved and due today. Nothing posted.")
         return 0
@@ -110,9 +128,12 @@ def main() -> int:
     failed = False
     for post in due:
         if args.dry_run:
-            print(f"[dry run] would post '{post['id']}' ({post['date']})")
-            for u in slide_urls(post):
-                print("   ", u)
+            print(f"[dry run] would post {post.get('type', 'carousel')} '{post['id']}' ({post['date']})")
+            if post.get("type") == "reel":
+                print("   ", f"{IMAGE_BASE_URL.rsplit('/slides', 1)[0]}/{post.get('video')}")
+            else:
+                for u in slide_urls(post):
+                    print("   ", u)
             print("    caption:", queue.full_caption(post)[:120].replace("\n", " "), "...")
             continue
         try:

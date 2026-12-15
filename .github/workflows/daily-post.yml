@@ -2,7 +2,9 @@ name: Daily Instagram post
 
 on:
   schedule:
-    # 18:00 UTC = 19:00 in Germany in winter (20:00 in summer). GitHub may start a few minutes late.
+    # UTC times. Germany in winter: 11:00 UTC = 12:00 (Reels), 18:00 UTC = 19:00 (carousels).
+    # GitHub may start scheduled runs a few minutes late.
+    - cron: "0 11 * * *"
     - cron: "0 18 * * *"
   workflow_dispatch:
     inputs:
@@ -10,12 +12,17 @@ on:
         description: "Dry run (post nothing)"
         type: boolean
         default: true
+      slot:
+        description: "Which slot to post"
+        type: choice
+        options: [evening, noon, any]
+        default: evening
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-post
+  group: queue-writer
   cancel-in-progress: false
 
 jobs:
@@ -33,12 +40,19 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
+          GRAPH_HOST: ${{ vars.GRAPH_HOST || 'https://graph.instagram.com' }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
-            python -m fb.publish --dry-run
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SLOT="${{ inputs.slot }}"
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              python -m fb.publish --dry-run --slot "$SLOT"; exit 0
+            fi
+          elif [ "${{ github.event.schedule }}" = "0 11 * * *" ]; then
+            SLOT=noon
           else
-            python -m fb.publish
+            SLOT=evening
           fi
+          python -m fb.publish --slot "$SLOT"
 
       - name: Save queue status back to the repo
         if: always()
@@ -46,4 +60,8 @@ jobs:
           git config user.name "forgotten-brains-bot"
           git config user.email "forgotten-brains-bot@users.noreply.github.com"
           git add queue/posts.json
-          git diff --cached --quiet || (git commit -m "Update post status" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Update post status"
+            git pull --rebase origin main
+            git push
+          fi

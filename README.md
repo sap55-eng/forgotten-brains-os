@@ -1,6 +1,6 @@
 # Forgotten Brains OS
 
-Your own posting system for the Forgotten Brains Instagram page. You approve posts, and it publishes one carousel a day at 19:00 German time, even when your laptop is off.
+Your own posting system for the Forgotten Brains Instagram page. You approve posts, and it publishes a carousel every day at 19:00 and a Reel at 12:00 (German time), even when your laptop is off.
 
 ```
  Claude drafts (weekly) ──► queue/posts.json ──► Dashboard: edit, add photo, APPROVE
@@ -23,7 +23,12 @@ Your own posting system for the Forgotten Brains Instagram page. You approve pos
 | `fb/publish.py` | Posts today's approved carousel through the Instagram API |
 | `fb/generate.py` | Asks Claude to draft the next 7 posts (optional, needs an API key) |
 | `fb/refresh_token.py` | Renews your Instagram token, which lasts about 60 days |
-| `.github/workflows/` | The daily poster and the Sunday drafter |
+| `fb/reel.py` | Turns a carousel into a vertical Reel / YouTube Short |
+| `fb/longvideo.py` | Script + pictures + voiceover → YouTube video + captioned Short |
+| `fb/build.py` | Runs after every push: makes missing slides, Reels and videos |
+| `assets/music/` | Background music (an original ambient track is included) |
+| `videos/` | Your long-video projects (`_example` shows the format) |
+| `.github/workflows/` | Daily poster (12:00 Reels, 19:00 carousels), media builder, Sunday drafter |
 
 ## Setup (about 1 hour, once)
 
@@ -62,6 +67,31 @@ git add -A && git commit -m "Approve week 1" && git push
 On GitHub, go to **Actions → Daily Instagram post → Run workflow** with *Dry run* ticked. It lists the image links and caption without posting anything. Open one of the links to check that Pages is serving it.
 
 That's it. Every evening the job posts the approved post for that day. If a day fails, it shows as **failed** in the dashboard with the reason, and it retries the next evening.
+
+## Reels and YouTube Shorts (automatic)
+For every approved carousel, GitHub makes a vertical **Reel** (the slides with slow zoom, film grain and music).
+It's posted on Instagram at **12:00 the day after** the carousel. The same files are your **YouTube Shorts**:
+download them from **Actions → Build videos and Reels → latest run → Artifacts → download-for-youtube**,
+and upload/schedule them yourself in YouTube Studio. (YouTube doesn't allow small apps to publish videos publicly.)
+
+## Make a long YouTube video
+1. In your project, inside the **videos** folder, make a new folder, e.g. `videos/semmelweis`.
+2. Put in it:
+   - `script.md`: your script, split into scenes (copy `videos/_example/script.md` and change it)
+   - `voiceover.mp3`: your recorded voice (.m4a and .wav work too)
+   - your pictures, named the way the script says: `01.jpg`, `02.jpg`, …
+   - optional `music.mp3`: otherwise the built-in archive music is used
+   - optional `carousel.txt`: 5 slide lines + `caption:` + `hashtags:`, which also makes an Instagram carousel
+3. In GitHub Desktop: **Commit** and **Push origin**.
+4. Wait 10–30 minutes. Then go to **Actions → Build videos and Reels → the newest run → Artifacts → download-for-youtube**.
+   Inside: `<name>-youtube.mp4` (1920×1080), `<name>-thumbnail.jpg` and `<name>-short-for-youtube.mp4`.
+5. Upload the long video yourself on YouTube. The Short is **posted on Instagram automatically** at 12:00
+   (on `post_date`, or the next free day). Put `auto_post: false` in script.md if you want to approve it first.
+
+**How the pictures follow your voice:** each scene gets a share of your voiceover based on how many words it has.
+If you pause a lot, pin a scene to a time: `## 04.jpg @1:42`.
+
+**Note:** the repo is public, so your script, pictures and voiceover in `videos/` are visible there too.
 
 ## Every week (about 30 minutes)
 1. On Sunday the drafter adds 7 new drafts. Or press **Draft next 7 posts** in the dashboard, or write them yourself in `queue/posts.json`.

@@ -8,6 +8,9 @@ from .config import HANDLE, QUEUE_FILE, YOUTUBE_HANDLE
 
 # Post fields:
 #   id         short slug, e.g. "semmelweis"
+#   type       "carousel" (slides) or "reel" (a video in docs/reels/)
+#   slot       "evening" (19:00, default for carousels) or "noon" (12:00, default for reels)
+#   video      reels only: path under docs/, e.g. "reels/semmelweis.mp4" (+ "cover")
 #   date       YYYY-MM-DD the post should go out
 #   figure     person's name
 #   slides     list of slide texts; slides[0] is the cover headline
@@ -31,13 +34,19 @@ def save(posts: list[dict]) -> None:
     QUEUE_FILE.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def due_today(posts: list[dict], today: date | None = None) -> list[dict]:
-    """Approved, unpublished posts dated today or earlier (catches up a missed day)."""
+def slot_of(p: dict) -> str:
+    return p.get("slot") or ("noon" if p.get("type") == "reel" else "evening")
+
+
+def due_today(posts: list[dict], today: date | None = None, slot: str | None = None) -> list[dict]:
+    """Approved, unpublished posts dated today or earlier (catches up a missed day), oldest first."""
     today_s = (today or date.today()).isoformat()
-    return [
+    due = [
         p for p in posts
         if p.get("approved") and p.get("status") != "published" and p.get("date", "9999") <= today_s
+        and (slot is None or slot_of(p) == slot)
     ]
+    return sorted(due, key=lambda p: p["date"])
 
 
 def call_to_action(post: dict) -> str:

@@ -1,0 +1,62 @@
+name: Build videos and Reels
+
+# Runs after you push new posts or a new videos/<name>/ folder.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos/**"
+      - "queue/posts.json"
+      - "fb/**"
+      - ".github/workflows/build-media.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: queue-writer
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements-runner.txt
+
+      - name: Build slides, Reels and videos
+        run: python -m fb.build
+
+      - name: Save new Reels and queue to the repo
+        run: |
+          git config user.name "forgotten-brains-bot"
+          git config user.email "forgotten-brains-bot@users.noreply.github.com"
+          git add docs queue
+          if ! git diff --cached --quiet; then
+            git commit -m "Build Reels and videos"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Publish the new files on GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will update on its own."
+
+      - name: Make the videos downloadable
+        if: hashFiles('out/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: download-for-youtube
+          path: out/
+          retention-days: 30

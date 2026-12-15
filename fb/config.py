@@ -22,8 +22,9 @@ HANDLE = os.getenv("IG_HANDLE", "forgottenbrains")
 YOUTUBE_HANDLE = os.getenv("YOUTUBE_HANDLE", "ForgottenBrains")
 
 # Instagram API (with Instagram Login): needs a professional (Creator/Business) account.
-IG_USER_ID = os.getenv("IG_USER_ID", "")
-IG_ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN", "")
+IG_USER_ID = os.getenv("IG_USER_ID", "").strip().strip('"').strip()
+# Tokens pasted with a stray space, line break or quotes are cleaned up here.
+IG_ACCESS_TOKEN = "".join(os.getenv("IG_ACCESS_TOKEN", "").split()).strip('"').strip("'")
 GRAPH_HOST = os.getenv("GRAPH_HOST", "https://graph.instagram.com")
 GRAPH_VERSION = os.getenv("GRAPH_VERSION", "v21.0")
 

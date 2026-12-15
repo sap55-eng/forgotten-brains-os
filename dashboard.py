@@ -84,6 +84,23 @@ def save_all():
 
 
 for p in shown:
+    if p.get("type") == "reel":
+        with st.expander(f"{p['date']} 12:00  ·  🎬 Reel  ·  {p['figure']}", expanded=False):
+            st.markdown(status_pill(p), unsafe_allow_html=True)
+            vid = SLIDES_DIR.parent / p.get("video", "")
+            if vid.exists():
+                st.video(str(vid))
+            p["caption"] = st.text_area("Caption", p["caption"], key=f"c-{p['id']}")
+            c1, c2 = st.columns(2)
+            if p.get("status") != "published":
+                if c1.button("Unapprove" if p.get("approved") else "✅ Approve", key=f"a-{p['id']}"):
+                    p["approved"] = not p.get("approved")
+                    save_all()
+                    st.rerun()
+                if c2.button("💾 Save", key=f"sv-{p['id']}"):
+                    save_all()
+                    st.success("Saved.")
+        continue
     label = f"{p['date']}  ·  {p['figure']}"
     with st.expander(label, expanded=False):
         st.markdown(status_pill(p) + (f" <code>{p.get('error')}</code>" if p.get("error") else ""),
