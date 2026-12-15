@@ -71,8 +71,10 @@
     "video": "reels/semmelweis.mp4",
     "cover": "reels/semmelweis-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "semmelweis"
+    "status": "published",
+    "source": "semmelweis",
+    "media_id": "17890708497504939",
+    "error": null
   },
   {
     "id": "ball",
