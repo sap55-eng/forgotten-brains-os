@@ -68,7 +68,9 @@
     "approved": true,
     "status": "draft",
     "written_by": "claude",
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_search": 2,
+    "photo_credit": "Unknown authorUnknown author, Public domain (https://commons.wikimedia.org/wiki/File:SatyenBose1925.jpg)"
   },
   {
     "id": "lamarr",
@@ -238,7 +240,9 @@
     "approved": true,
     "status": "draft",
     "written_by": "claude",
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_search": 2,
+    "photo_credit": "UnknownUnknown, Public domain (https://commons.wikimedia.org/wiki/File:Yellapragada_Subbarow_1995.jpg)"
   },
   {
     "id": "ball-reel",
@@ -332,7 +336,9 @@
     "approved": true,
     "status": "draft",
     "written_by": "claude",
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_search": 2,
+    "photo_credit": "Smithsonian Institution/Science Service, restored by Adam Cuerden, Public domain (https://commons.wikimedia.org/wiki/File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg)"
   },
   {
     "id": "subbarow-reel",
