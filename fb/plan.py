@@ -146,7 +146,7 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
     credits = []
     for i, sc in enumerate(scenes, start=1):
         rec = images.fetch(sc.get("picture") or v["figure"], folder / f"{i:02d}.jpg", used,
-                           fallback_text=sc.get("picture") or v["figure"])
+                           fallback_text=sc.get("picture") or v["figure"], figure=v["figure"])
         credits.append(rec)
     (folder / "credits.txt").write_text(images.credits_text(credits) + "\n", encoding="utf-8")
     (folder / "pictures.json").write_text(json.dumps(credits, indent=2, ensure_ascii=False), encoding="utf-8")

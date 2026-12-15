@@ -28,7 +28,37 @@ def _clean(html: str) -> str:
     return re.sub(r"<[^>]+>", "", html or "").strip()
 
 
-def search(query: str, limit: int = 12, allow=FREE_FOR_VIDEO, min_width: int = 700) -> list[dict]:
+# Words that say nothing about WHAT is in the picture (ignored when judging a match).
+GENERIC = set("""portrait photo photograph photography picture image images old vintage historic historical
+archive archival black white the and of in at on with from for a an by to scene view early late
+century era period doctors doctor scientist scientists woman man people group""".split())
+
+
+def key_words(query: str) -> list[str]:
+    """Words a matching picture should mention (names, places, things), lower-case."""
+    out = []
+    for w in re.findall(r"[\w'-]+", query.lower()):
+        w = w.strip("'-")
+        if len(w) < 3 or w in GENERIC or re.fullmatch(r"\d{2,4}s?", w):
+            continue
+        out.append(w)
+    return out
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"[_\-]+", " ", t.lower())
+
+
+def _relevant(p: dict, meta: dict, words: list[str]) -> bool:
+    if not words:
+        return True
+    text = _norm(p.get("title", "") + " " + _clean((meta.get("ObjectName") or {}).get("value", ""))
+                 + " " + _clean((meta.get("ImageDescription") or {}).get("value", ""))[:600])
+    return any(w in text for w in words)
+
+
+def search(query: str, limit: int = 12, allow=FREE_FOR_VIDEO, min_width: int = 700,
+           must: list[str] | None = None) -> list[dict]:
     params = {
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
         "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": limit,
@@ -51,6 +81,8 @@ def search(query: str, limit: int = 12, allow=FREE_FOR_VIDEO, min_width: int = 7
             continue
         if (info.get("width") or 0) < min_width:
             continue
+        if must is not None and not _relevant(p, meta, must):
+            continue  # e.g. a tennis photo for "Wu Lien-teh": skip it
         out.append({
             "title": p.get("title", ""),
             "url": info.get("thumburl") or info.get("url"),
@@ -109,17 +141,66 @@ def archive_card(text: str, dest: Path, w: int = 1600, h: int = 1000) -> None:
     img.save(dest, quality=92)
 
 
+def wiki_portrait(figure: str, allow=FREE_FOR_VIDEO) -> dict | None:
+    """The lead picture of the person's English Wikipedia article, if it is free on Commons."""
+    try:
+        r = requests.get("https://en.wikipedia.org/w/api.php", headers=HEADERS, timeout=30, params={
+            "action": "query", "format": "json", "titles": figure, "redirects": 1,
+            "prop": "pageimages", "piprop": "name"})
+        pages = (r.json().get("query") or {}).get("pages") or {}
+        name = next((p.get("pageimage") for p in pages.values() if p.get("pageimage")), None)
+        if not name:
+            return None
+        r = requests.get(API, headers=HEADERS, timeout=30, params={
+            "action": "query", "format": "json", "titles": "File:" + name,
+            "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 2400})
+        pages = (r.json().get("query") or {}).get("pages") or {}
+    except Exception as e:
+        print("Wikipedia portrait lookup failed:", e)
+        return None
+    for p in pages.values():
+        info = (p.get("imageinfo") or [{}])[0]
+        if not info:
+            return None  # only on English Wikipedia (non-free) -> not usable
+        meta = info.get("extmetadata") or {}
+        lic = _clean((meta.get("LicenseShortName") or {}).get("value", ""))
+        if not any(lic.lower().startswith(a) or a in lic.lower() for a in allow):
+            return None
+        return {"title": p.get("title", ""), "url": info.get("thumburl") or info.get("url"),
+                "page": info.get("descriptionurl"), "license": lic,
+                "artist": _clean((meta.get("Artist") or {}).get("value", ""))[:120] or "Unknown",
+                "width": info.get("width"), "height": info.get("height")}
+    return None
+
+
 def fetch(query: str, dest: Path, used: set[str], allow=FREE_FOR_VIDEO, fallback_text: str = "",
-          fallback: bool = True) -> dict | None:
-    """Best free picture for `query` saved to dest. Returns its credit record."""
+          fallback: bool = True, figure: str = "") -> dict | None:
+    """Best free picture for `query` saved to dest. Returns its credit record.
+
+    Only pictures whose title/description mention a key word of the query are taken.
+    If the query is about the figure (their name is in it), their Wikipedia portrait is tried first.
+    """
+    words = key_words(query)
+    surname = figure.split()[-1].lower() if figure else ""
+    if figure and surname and surname in query.lower():
+        item = wiki_portrait(figure, allow)
+        if item and item["url"] not in used and download(item, dest):
+            used.add(item["url"])
+            return {"file": dest.name, "query": query, **item}
+    core = " ".join(words)
     tries = [query]
-    words = query.split()
-    if len(words) > 3:
-        tries.append(" ".join(words[:3]))
-    if len(words) > 1:
-        tries.append(words[0] + " " + words[-1])
+    if core and core != query.lower():
+        tries.append(core)
+    if len(words) > 2:
+        tries.append(" ".join(words[:2]))
+    if figure and surname and surname in query.lower():
+        tries.append(figure)
+    seen = set()
     for q in tries:
-        for item in search(q, allow=allow):
+        if q in seen:
+            continue
+        seen.add(q)
+        for item in search(q, allow=allow, must=words):
             if item["url"] in used:
                 continue
             if download(item, dest):

@@ -34,6 +34,9 @@ def _hash(folder) -> str:
     return h.hexdigest()[:16]
 
 
+PHOTO_SEARCH_VERSION = 2  # raise to search again for carousels that still have no photo
+
+
 def _upsert(posts: list[dict], item: dict) -> None:
     for i, p in enumerate(posts):
         if p["id"] == item["id"]:
@@ -52,20 +55,32 @@ def carousels(posts: list[dict]) -> tuple[int, list]:
     for p in list(posts):
         if p.get("type", "carousel") != "carousel" or not p.get("approved") or p.get("status") == "published":
             continue
-        if p.get("picture_query") and not any(PHOTOS_DIR.glob(f"{p['id']}.*")):
+        redo = False
+        if (p.get("picture_query") and not any(PHOTOS_DIR.glob(f"{p['id']}.*"))
+                and p.get("photo_search", 0) < PHOTO_SEARCH_VERSION):
+            p["photo_search"] = PHOTO_SEARCH_VERSION  # don't search again every run
             PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
             got = images.fetch(p["picture_query"], PHOTOS_DIR / f"{p['id']}.jpg", set(),
-                               allow=images.FREE_FOR_INSTAGRAM, fallback=False)
+                               allow=images.FREE_FOR_INSTAGRAM, fallback=False,
+                               figure=p.get("figure", ""))
             if got:
                 p["photo_credit"] = f"{got['artist']}, {got['license']} ({got['page']})"
                 print("Photo for", p["id"], "->", got["title"])
-        if not (SLIDES_DIR / p["id"] / "1.jpg").exists():
+                redo = (SLIDES_DIR / p["id"] / "1.jpg").exists()  # slides were made without it
+        if redo or not (SLIDES_DIR / p["id"] / "1.jpg").exists():
             p["slide_count"] = len(render.render_post(p))
             slides_made += 1
             print("Rendered slides for", p["id"])
         elif not p.get("slide_count"):
             p["slide_count"] = len(list((SLIDES_DIR / p["id"]).glob("*.jpg")))
         rid = f"{p['id']}-reel"
+        if redo and rid in ids:
+            r = next(x for x in posts if x["id"] == rid)
+            if r.get("status") != "published":
+                video, cover = reel.render(p)  # same file names, now with the photo
+                reels.append(video)
+                print("Re-rendered reel", video.name, "with the new photo")
+            continue
         if p.get("make_reel") is False or rid in ids:
             continue
         video, cover = reel.render(p)
