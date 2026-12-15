@@ -1,22 +1,16 @@
 name: Daily Instagram post
 
+# Every hour: posts the next approved post whose time has come (times are set per post, Berlin time).
+# GitHub may start scheduled runs late; a late post simply goes out at the next run.
 on:
   schedule:
-    # UTC times. Germany in winter: 11:00 UTC = 12:00 (Reels), 18:00 UTC = 19:00 (carousels).
-    # GitHub may start scheduled runs a few minutes late.
-    - cron: "0 11 * * *"
-    - cron: "0 18 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Dry run (post nothing)"
         type: boolean
         default: true
-      slot:
-        description: "Which slot to post"
-        type: choice
-        options: [evening, noon, any]
-        default: evening
 
 permissions:
   contents: write
@@ -35,24 +29,18 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-runner.txt
 
-      - name: Publish today's approved post
+      - name: Publish the next due post
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
           GRAPH_HOST: ${{ vars.GRAPH_HOST || 'https://graph.instagram.com' }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            SLOT="${{ inputs.slot }}"
-            if [ "${{ inputs.dry_run }}" = "true" ]; then
-              python -m fb.publish --dry-run --slot "$SLOT"; exit 0
-            fi
-          elif [ "${{ github.event.schedule }}" = "0 11 * * *" ]; then
-            SLOT=noon
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m fb.publish --dry-run
           else
-            SLOT=evening
+            python -m fb.publish
           fi
-          python -m fb.publish --slot "$SLOT"
 
       - name: Save queue status back to the repo
         if: always()

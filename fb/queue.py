@@ -38,15 +38,45 @@ def slot_of(p: dict) -> str:
     return p.get("slot") or ("noon" if p.get("type") == "reel" else "evening")
 
 
-def due_today(posts: list[dict], today: date | None = None, slot: str | None = None) -> list[dict]:
-    """Approved, unpublished posts dated today or earlier (catches up a missed day), oldest first."""
-    today_s = (today or date.today()).isoformat()
-    due = [
-        p for p in posts
-        if p.get("approved") and p.get("status") != "published" and p.get("date", "9999") <= today_s
-        and (slot is None or slot_of(p) == slot)
-    ]
-    return sorted(due, key=lambda p: p["date"])
+def time_of(p: dict) -> str:
+    """Posting time HH:MM (Berlin). Old posts without a time: Reels 12:00, carousels 19:00."""
+    return p.get("time") or ("12:00" if slot_of(p) == "noon" else "19:00")
+
+
+def when(p: dict):
+    from .settings import at
+    return at(p["date"], time_of(p))
+
+
+def due_today(posts: list[dict], today: date | None = None, slot: str | None = None, now=None) -> list[dict]:
+    """Approved, unpublished posts whose date+time has come (catches up missed ones), oldest first.
+    `today` given (tests/manual): everything dated up to that day counts as due."""
+    from .settings import now as _now
+    due = []
+    for p in posts:
+        if not p.get("approved") or p.get("status") == "published" or p.get("skip"):
+            continue
+        if slot is not None and slot_of(p) != slot:
+            continue
+        if today is not None:
+            ok = p.get("date", "9999") <= today.isoformat()
+        else:
+            ok = when(p) <= (now or _now())
+        if ok:
+            due.append(p)
+    return sorted(due, key=lambda p: (p["date"], time_of(p)))
+
+
+def next_free(posts: list[dict], times: list[str], start: date, days: int = 60) -> tuple[str, str]:
+    """First (date, time) from `times`, on or after `start`, that no other post uses."""
+    from datetime import timedelta
+    taken = {(p["date"], time_of(p)) for p in posts}
+    for i in range(days):
+        d = (start + timedelta(days=i)).isoformat()
+        for t in times:
+            if (d, t) not in taken:
+                return d, t
+    return (start + timedelta(days=days)).isoformat(), times[0]
 
 
 def call_to_action(post: dict) -> str:

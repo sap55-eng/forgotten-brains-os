@@ -15,8 +15,11 @@ if _env.exists():
 
 QUEUE_FILE = ROOT / "queue" / "posts.json"
 PHOTOS_DIR = ROOT / "assets" / "photos"
-# Rendered slides live under docs/ so GitHub Pages can serve them as public image links.
-SLIDES_DIR = ROOT / "docs" / "slides"
+# Slides and Reels are served by GitHub Pages. MEDIA_DIR is where they are written:
+# "docs" (old setup, on main) or "site" (the separate "media" branch, keeps the repo small).
+MEDIA_DIR = ROOT / os.getenv("MEDIA_DIR", "docs")
+SLIDES_DIR = MEDIA_DIR / "slides"
+REELS_DIR = MEDIA_DIR / "reels"
 
 HANDLE = os.getenv("IG_HANDLE", "forgottenbrains")
 YOUTUBE_HANDLE = os.getenv("YOUTUBE_HANDLE", "ForgottenBrains")

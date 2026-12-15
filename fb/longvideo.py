@@ -46,7 +46,7 @@ from .media import FPS, GRADE, X264
 
 VIDEOS_DIR = ROOT / "videos"
 OUT_DIR = ROOT / "out"
-REELS_DIR = ROOT / "docs" / "reels"
+from .config import REELS_DIR
 IMG_EXT = (".jpg", ".jpeg", ".png", ".webp")
 AUDIO_EXT = (".mp3", ".m4a", ".wav", ".aac")
 
@@ -302,12 +302,35 @@ def render_segments(scenes: list[Scene], imgs: dict, w: int, h: int, tmp: Path, 
     return parts
 
 
-def build(folder: Path) -> dict:
+def scene_audio(folder: Path, n: int) -> list[Path] | None:
+    """audio/scene01.mp3 ... one file per scene (made by the voice step), if all are there."""
+    files = [folder / "audio" / f"scene{i + 1:02d}.mp3" for i in range(n)]
+    return files if all(f.exists() for f in files) else None
+
+
+def parse_shorts(meta: dict, n_scenes: int) -> list[dict]:
+    """short1: 1-4 | HOOK TITLE | caption   (scene numbers start at 1)"""
+    out = []
+    for k in sorted(k for k in meta if re.fullmatch(r"short\d+", k)):
+        parts = [x.strip() for x in meta[k].split("|")]
+        m = re.match(r"(\d+)\s*-\s*(\d+)", parts[0])
+        if not m:
+            continue
+        a, b = sorted((int(m.group(1)), int(m.group(2))))
+        a, b = max(a, 1), min(b, n_scenes)
+        if a > b:
+            continue
+        out.append({"from": a, "to": b, "title": parts[1] if len(parts) > 1 and parts[1] else "",
+                    "caption": parts[2] if len(parts) > 2 else ""})
+    return out
+
+
+GAP = 0.35  # breath between scenes when the voice comes scene by scene
+
+
+def build(folder: Path, reels_dir: Path = REELS_DIR, out_dir: Path = OUT_DIR) -> dict:
     slug = folder.name
     meta, scenes = parse_script(folder / "script.md")
-    voice = find(folder, ("voiceover", "voice", "vo"), AUDIO_EXT)
-    if not voice:
-        raise ValueError(f"{folder}: add your voiceover as voiceover.mp3 (or .m4a/.wav).")
     music = media.music_track(find(folder, ("music",), AUDIO_EXT))
     imgs = {}
     for s in scenes:
@@ -316,18 +339,39 @@ def build(folder: Path) -> dict:
             if not p.exists():
                 raise ValueError(f"{folder}: picture '{name}' is named in script.md but not in the folder.")
             imgs[name] = p
-    total_voice = media.duration(voice)
-    time_scenes(scenes, total_voice)
 
-    out = OUT_DIR / slug
+    out = out_dir / slug
     out.mkdir(parents=True, exist_ok=True)
-    REELS_DIR.mkdir(parents=True, exist_ok=True)
+    reels_dir.mkdir(parents=True, exist_ok=True)
     figure = meta.get("figure", slug.replace("-", " ").title())
     title = meta.get("title", figure)
-    result = {"slug": slug, "meta": meta, "scenes": len(scenes)}
+    result = {"slug": slug, "meta": meta, "scenes": len(scenes), "shorts": []}
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
+
+        # ---------- voice + timing ----------
+        per_scene = scene_audio(folder, len(scenes))
+        if per_scene:
+            t = 0.0
+            ins, fc = [], []
+            for i, (s, f) in enumerate(zip(scenes, per_scene)):
+                d = media.duration(f) + GAP
+                s.start, s.end = t, t + d
+                t += d
+                ins += ["-i", f]
+                fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,apad=whole_dur={d:.3f}[a{i}]")
+            fc.append("".join(f"[a{i}]" for i in range(len(scenes))) + f"concat=n={len(scenes)}:v=0:a=1[out]")
+            voice = tmp / "voice.wav"
+            media.run([*ins, "-filter_complex", ";".join(fc), "-map", "[out]", voice])
+            total_voice = t
+        else:
+            voice = find(folder, ("voiceover", "voice", "vo"), AUDIO_EXT)
+            if not voice:
+                raise ValueError(f"{folder}: add your voiceover as voiceover.mp3 (or .m4a/.wav), "
+                                 "or let the system make audio/scene01.mp3 ... with your cloned voice.")
+            total_voice = media.duration(voice)
+            time_scenes(scenes, total_voice)
 
         # ---------- 1. long-form 1920x1080 ----------
         W, H = 1920, 1080
@@ -354,52 +398,84 @@ def build(folder: Path) -> dict:
         long_out = out / f"{slug}-youtube.mp4"
         media.mux(titled, audio, long_out)
         result["long"] = long_out
+        result["long_seconds"] = round(total, 1)
         thumb = out / f"{slug}-thumbnail.jpg"
-        thumbnail(imgs[scenes[0].images[0]], figure, title, thumb)
+        thumbnail(imgs[scenes[0].images[0]], figure, meta.get("thumbnail_text") or title, thumb)
         result["thumbnail"] = thumb
 
-        # ---------- 2. vertical Short / Reel with captions ----------
+        # ---------- 2. vertical Shorts / Reels with captions ----------
         SW, SH = 1080, 1920
-        limit = parse_time(meta["short_end"]) if meta.get("short_end") else 55.0
-        cut = 0.0
-        for s in scenes:  # stop at a scene boundary when possible
-            if s.end <= limit:
-                cut = s.end
-        if cut < 20:
-            cut = min(limit, total_voice)
         vimgs = {}
         for name, p in imgs.items():
             vimgs[name] = (tmp / f"vb_{Path(name).stem}.jpg", tmp / f"vf_{Path(name).stem}.jpg")
             prepare_vertical(p, SW, SH, 1180, *vimgs[name])
-        hdr = tmp / "header.png"
-        short_header(figure, title, SW, SH, hdr)
-        vparts = render_segments(scenes, vimgs, SW, SH, tmp, vertical=True, until=cut,
-                                 overlay=(hdr, 0.0, 99999.0), captions=caption_chunks(scenes, cut))
         outro = tmp / "outro.jpg"
         short_outro(SW, SH, outro)
         o_sec = 3.5
-        opart = tmp / "v999.mp4"
+        opart = tmp / "v_outro.mp4"
         media.run(["-loop", "1", "-framerate", FPS, "-i", outro, "-frames:v", int(o_sec * FPS),
                    "-vf", f"{GRADE},fade=t=in:d=0.4,format=yuv420p", *X264, "-an", opart])
-        vparts.append(opart)
-        vcap = tmp / "short_silent.mp4"
-        media.concat(vparts, vcap)
-        s_total = media.duration(vcap)
-        cut_voice = tmp / "voice_cut.m4a"
-        media.run(["-i", voice, "-t", f"{cut:.3f}", "-af", "afade=t=out:st=%.3f:d=0.4" % max(cut - 0.4, 0),
-                   "-c:a", "aac", "-b:a", "192k", cut_voice])
-        saudio = tmp / "short.m4a"
-        media.mix_audio(cut_voice, music, s_total, saudio, music_vol=0.14)
-        short_out = REELS_DIR / f"{slug}-short.mp4"
-        media.mux(vcap, saudio, short_out)
-        cover = REELS_DIR / f"{slug}-short-cover.jpg"
-        cover_img = tmp / "cover_src.jpg"
-        media.run(["-ss", "1.0", "-i", short_out, "-frames:v", "1", cover_img])
-        Image.open(cover_img).save(cover, quality=90)
-        result["short"] = short_out
-        result["short_cover"] = cover
-        result["short_seconds"] = round(s_total, 1)
-        result["long_seconds"] = round(total, 1)
+
+        plans = parse_shorts(meta, len(scenes))
+        if not plans:  # default: the opening, up to ~55 s, cut at a scene boundary
+            limit = parse_time(meta["short_end"]) if meta.get("short_end") else 55.0
+            last = 1
+            for i, s in enumerate(scenes, start=1):
+                if s.end <= limit:
+                    last = i
+            plans = [{"from": 1, "to": last, "title": title, "caption": meta.get("reel_caption", "")}]
+
+        for k, plan in enumerate(plans, start=1):
+            sub_src = scenes[plan["from"] - 1: plan["to"]]
+            offset = sub_src[0].start
+            sub = []
+            for s in sub_src:
+                c = Scene(images=s.images, text=s.text)
+                c.start, c.end = s.start - offset, s.end - offset
+                sub.append(c)
+            cut = min(sub[-1].end, 85.0)
+            stmp = tmp / f"short{k}"
+            stmp.mkdir()
+            hdr = stmp / "header.png"
+            short_header(figure, plan["title"] or title, SW, SH, hdr)
+            vparts = render_segments(sub, vimgs, SW, SH, stmp, vertical=True, until=cut,
+                                     overlay=(hdr, 0.0, 99999.0), captions=caption_chunks(sub, cut))
+            vparts.append(opart)
+            vcap = stmp / "silent.mp4"
+            media.concat(vparts, vcap)
+            s_total = media.duration(vcap)
+            cut_voice = stmp / "voice.m4a"
+            media.run(["-ss", f"{offset:.3f}", "-i", voice, "-t", f"{cut:.3f}",
+                       "-af", "afade=t=in:d=0.05,afade=t=out:st=%.3f:d=0.4" % max(cut - 0.4, 0),
+                       "-c:a", "aac", "-b:a", "192k", cut_voice])
+            saudio = stmp / "mix.m4a"
+            media.mix_audio(cut_voice, music, s_total, saudio, music_vol=0.14)
+            name = f"{slug}-short.mp4" if len(plans) == 1 and not parse_shorts(meta, len(scenes)) else f"{slug}-short{k}.mp4"
+            short_out = reels_dir / name
+            media.mux(vcap, saudio, short_out)
+            cover = reels_dir / name.replace(".mp4", "-cover.jpg")
+            cover_img = stmp / "cover.jpg"
+            media.run(["-ss", "1.0", "-i", short_out, "-frames:v", "1", cover_img])
+            Image.open(cover_img).save(cover, quality=90)
+            result["shorts"].append({"file": short_out, "cover": cover, "title": plan["title"] or title,
+                                     "caption": plan["caption"], "seconds": round(s_total, 1)})
+
+    # backwards compatible keys (first short)
+    result["short"] = result["shorts"][0]["file"]
+    result["short_cover"] = result["shorts"][0]["cover"]
+    result["short_seconds"] = result["shorts"][0]["seconds"]
+
+    # YouTube upload text
+    yt = folder / "youtube.txt"
+    if yt.exists():
+        text = yt.read_text(encoding="utf-8")
+    else:
+        text = f"TITLE:\n{title}\n\nDESCRIPTION:\nThe story of {figure}" + (f" ({meta['years']})" if meta.get("years") else "") + \
+               f", one of history's forgotten minds.\n\nSubscribe to Forgotten Brains for more.\n"
+        credits = folder / "credits.txt"
+        if credits.exists():
+            text += "\n" + credits.read_text(encoding="utf-8")
+    (out / f"{slug}-youtube-text.txt").write_text(text, encoding="utf-8")
     return result
 
 

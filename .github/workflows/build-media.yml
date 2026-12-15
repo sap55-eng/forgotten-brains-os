@@ -1,15 +1,25 @@
-name: Build videos and Reels
+name: Plan and build content
 
-# Runs after you push new posts or a new videos/<name>/ folder.
+# Every night: Claude plans the next days (carousels + long videos), then everything is rendered.
+# Also runs after you push (your own videos/ folders, edits to the queue) - then without planning.
 on:
+  schedule:
+    - cron: "41 1 * * *"   # 02:41 in Germany (winter)
   push:
     branches: [main]
     paths:
       - "videos/**"
       - "queue/posts.json"
+      - "queue/ideas.txt"
+      - "settings.json"
       - "fb/**"
       - ".github/workflows/build-media.yml"
   workflow_dispatch:
+    inputs:
+      plan:
+        description: "Also plan new content with Claude"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -22,9 +32,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
+    env:
+      MEDIA_DIR: site
     steps:
       - uses: actions/checkout@v4
+
+      - name: Get the media branch (slides and Reels served by Pages)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: media
+          path: site
+
+      - name: First run - start the media branch from docs/
+        run: |
+          if [ ! -d site/slides ]; then
+            mkdir -p site
+            cp -r docs/. site/ 2>/dev/null || true
+          fi
+          rm -rf site/.git
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,29 +62,59 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           pip install -r requirements-runner.txt
 
-      - name: Build slides, Reels and videos
+      - name: Plan new content (Claude, Wikimedia, ElevenLabs)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.plan)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: python -m fb.plan
+
+      - name: Build slides, Reels, videos and Shorts
         run: python -m fb.build
 
-      - name: Save new Reels and queue to the repo
+      - name: Tidy the media site and write the review page
+        run: python -m fb.site
+
+      - name: Put videos on the Releases page (to download for YouTube)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m fb.release
+
+      - name: Publish the media branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd site
+          git init -q -b media
+          git config user.name "forgotten-brains-bot"
+          git config user.email "forgotten-brains-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Media $(date -u +%F-%H%M)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" media
+
+      - name: Save the queue and scripts to main
         run: |
           git config user.name "forgotten-brains-bot"
           git config user.email "forgotten-brains-bot@users.noreply.github.com"
-          git add docs queue
+          git add queue videos assets/photos
           if ! git diff --cached --quiet; then
-            git commit -m "Build Reels and videos"
+            git commit -m "Plan and build content"
             git pull --rebase origin main
             git push
           fi
 
-      - name: Publish the new files on GitHub Pages
+      - name: Refresh GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will update on its own."
 
-      - name: Make the videos downloadable
-        if: hashFiles('out/**') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: download-for-youtube
-          path: out/
-          retention-days: 30
+      - name: Alerts (credits empty, missing keys, failed planning)
+        run: |
+          if [ -s out/alerts.txt ]; then
+            echo "::error::Something needs your attention:"
+            cat out/alerts.txt
+            while IFS= read -r l; do echo "::error::$l"; done < out/alerts.txt
+            exit 1
+          fi
+          echo "All good."

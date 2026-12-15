@@ -47,12 +47,12 @@ def _get(path: str, **params) -> dict:
 
 
 def slide_urls(post: dict) -> list[str]:
-    files = sorted((SLIDES_DIR / post["id"]).glob("*.jpg"), key=lambda p: int(p.stem))
-    if not files:
-        raise PublishError(f"No rendered slides for '{post['id']}'. Approve it in the dashboard (or run fb.render) and push.")
-    if not 2 <= len(files) <= 10:
-        raise PublishError(f"A carousel needs 2-10 images, '{post['id']}' has {len(files)}.")
-    return [f"{IMAGE_BASE_URL}/{post['id']}/{f.name}" for f in files]
+    n = post.get("slide_count")
+    if not n:
+        n = len(list((SLIDES_DIR / post["id"]).glob("*.jpg"))) or len(post.get("slides", [])) + 1
+    if not 2 <= n <= 10:
+        raise PublishError(f"A carousel needs 2-10 images, '{post['id']}' has {n}.")
+    return [f"{IMAGE_BASE_URL}/{post['id']}/{i}.jpg" for i in range(1, n + 1)]
 
 
 def _check_urls_live(urls: list[str]) -> None:
@@ -75,8 +75,8 @@ def _wait_finished(container_id: str, tries: int = 20, delay: int = 6) -> None:
 
 def publish_reel(post: dict) -> str:
     video = post.get("video")
-    if not video or not (SLIDES_DIR.parent / video).exists():
-        raise PublishError(f"Reel file for '{post['id']}' is missing ({video}). Has the build run?")
+    if not video:
+        raise PublishError(f"Reel '{post['id']}' has no video yet. Has the build run?")
     url = f"{IMAGE_BASE_URL.rsplit('/slides', 1)[0]}/{video}"
     _check_urls_live([url])
     params = dict(media_type="REELS", video_url=url, caption=queue.full_caption(post), share_to_feed="true")

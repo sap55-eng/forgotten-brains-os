@@ -68,6 +68,29 @@ On GitHub, go to **Actions → Daily Instagram post → Run workflow** with *Dry
 
 That's it. Every evening the job posts the approved post for that day. If a day fails, it shows as **failed** in the dashboard with the reason, and it retries the next evening.
 
+## The daily content machine (automatic)
+Every night (about 02:40, German time) GitHub runs **Plan and build content**:
+
+1. **Claude writes** 2 carousels a day for the next 3 days, using the **Story Loop**
+   (stakes → big question → head fake → re-hook). A second Claude pass fact-checks and corrects them.
+2. On **long-video days** (Mon + Thu), Claude writes a ~900-word script split into scenes, the system
+   finds a **public-domain / free picture on Wikimedia Commons** for each scene, and **your cloned
+   voice (ElevenLabs)** reads it.
+3. Everything is rendered: slides, a Reel per carousel, the YouTube video, its thumbnail, upload text
+   (title, description, sources, picture credits, tags) and **3 Shorts**.
+4. Instagram posts go out by themselves (hourly check, each post has its own time).
+   **YouTube:** download from your repo's **Releases** page and upload yourself.
+
+**Change the plan** in `settings.json` on GitHub (pencil ✏️ to edit): posts per day, times, video days,
+video length. **Your own ideas go first:** one name per line in `queue/ideas.txt`.
+**Stop a post:** add its id as a line in `queue/skip.txt`.
+**Check what's coming:** `https://<your-name>.github.io/forgotten-brains-os/review.html`
+**Problems** (e.g. ElevenLabs credits running low) are written to `queue/notices.txt`.
+
+Secrets needed (Settings → Secrets and variables → Actions):
+`ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` (plus the Instagram ones).
+Pages must serve the **media** branch (Settings → Pages → Branch: `media`, folder `/ (root)`).
+
 ## Reels and YouTube Shorts (automatic)
 For every approved carousel, GitHub makes a vertical **Reel** (the slides with slow zoom, film grain and music).
 It's posted on Instagram at **12:00 the day after** the carousel. The same files are your **YouTube Shorts**:

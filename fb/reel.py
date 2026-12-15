@@ -15,11 +15,10 @@ from pathlib import Path
 from PIL import Image, ImageFilter, ImageEnhance
 
 from . import media
-from .config import SLIDES_DIR, ROOT
+from .config import SLIDES_DIR, ROOT, REELS_DIR
 from .media import FPS, GRADE, X264
 
 W, H = 1080, 1920
-REELS_DIR = ROOT / "docs" / "reels"
 
 
 def slide_seconds(post: dict, idx: int, total: int) -> float:
