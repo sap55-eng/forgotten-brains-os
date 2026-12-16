@@ -149,9 +149,10 @@
       "#HistoryFacts"
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18067383308798831"
   },
   {
     "id": "bose-reel",
