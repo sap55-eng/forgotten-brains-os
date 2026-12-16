@@ -173,8 +173,10 @@
     "video": "reels/bose.mp4",
     "cover": "reels/bose-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "bose"
+    "status": "published",
+    "source": "bose",
+    "media_id": "18127419925821864",
+    "error": null
   },
   {
     "id": "lamarr-reel",
