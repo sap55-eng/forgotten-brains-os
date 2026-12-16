@@ -245,11 +245,13 @@
       "Caption: 'the energy molecule of life' softened to 'a key energy molecule in cells', and 'helped uncover' kept because the discovery was shared with Lohmann."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "slide_count": 6,
     "photo_search": 2,
-    "photo_credit": "UnknownUnknown, Public domain (https://commons.wikimedia.org/wiki/File:Yellapragada_Subbarow_1995.jpg)"
+    "photo_credit": "UnknownUnknown, Public domain (https://commons.wikimedia.org/wiki/File:Yellapragada_Subbarow_1995.jpg)",
+    "media_id": "18138529667505303",
+    "error": null
   },
   {
     "id": "ball-reel",
