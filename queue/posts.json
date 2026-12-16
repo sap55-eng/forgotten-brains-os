@@ -436,6 +436,57 @@
     "source": "franklin"
   },
   {
+    "id": "lehmann",
+    "type": "carousel",
+    "date": "2026-12-18",
+    "time": "12:30",
+    "figure": "Inge Lehmann",
+    "slides": [
+      "SHE FOUND A HIDDEN CORE INSIDE EARTH'S CORE. HER PAPER WAS TITLED JUST 'P′'.",
+      "Copenhagen, 1930s. Inge Lehmann heads seismology at Denmark's Geodetic Institute. Seismologists believe Earth's core is one liquid ball. But some earthquake waves keep appearing where that theory says they never should.",
+      "Lehmann studied earthquake records, reportedly sorted on index cards, including a 1929 New Zealand quake. Her question: what if a separate inner core was bending those stray waves?",
+      "A planet-changing idea deserves a grand title, right? Instead, her 1936 paper was called just \"P′\". Yet within a few years, leading seismologists such as Gutenberg and Richter accepted that Earth's core has a core.",
+      "Better instruments confirmed it in 1970. Today we know the inner core is solid, nested inside the liquid outer core that generates Earth's magnetic field. Lehmann lived to 104. Next puzzle: does the inner core spin differently from the planet above?"
+    ],
+    "caption": "She found a hidden core inside Earth's core, and titled the paper just \"P′\".\nInge Lehmann read the planet's heartbeat from earthquake records in Copenhagen.\nHer idea was accepted within years and confirmed decades later.\nA tiny title for a huge discovery.\nWhich quiet discovery deserves a louder title?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#IngeLehmann",
+      "#WomenInScience",
+      "#Seismology",
+      "#HistoryOfScience",
+      "#EarthScience"
+    ],
+    "sources": [
+      {
+        "name": "Encyclopaedia Britannica: Inge Lehmann",
+        "url": "https://www.britannica.com/biography/Inge-Lehmann"
+      },
+      {
+        "name": "Wikipedia: Inge Lehmann",
+        "url": "https://en.wikipedia.org/wiki/Inge_Lehmann"
+      }
+    ],
+    "picture_query": "Inge Lehmann seismologist portrait",
+    "factcheck": [
+      "Slide 2: 'Textbooks say Earth's core is one molten ball' was loose. It now says seismologists of the day believed the core was a single liquid body, which is the documented position.",
+      "Slide 2: 'heads seismology' is kept but made precise. She was chief of the seismology department at the Royal Danish Geodetic Institute, founded in 1928.",
+      "Slide 4: 'Everyone expected a dramatic claim' was an unsupported generalisation about what people expected. It is now framed as what a viewer would expect, so no one is credited with an expectation they may not have had.",
+      "Slide 4: 'no famous lab' was unsupported and subjective, so I removed it.",
+      "Slide 4: 'leading seismologists accepted' is kept but tied to documented names. Gutenberg and Richter adopted her inner core by 1938, and Jeffreys's work supported it soon after.",
+      "Slide 5: 'a clue to Earth's magnetic field' was vague and misleading, because the magnetic field is generated in the liquid outer core. It now says the solid inner core sits inside the liquid outer core that generates the field.",
+      "Slide 5: the spin question is documented as still debated (the 'super-rotation' hypothesis is contested), so it is now phrased as an open question rather than an implied fact.",
+      "Caption: 'the most understated title in geophysics' was an unverifiable superlative, so it is now a modest claim. 'Read the planet's heartbeat' is kept as clearly figurative language.",
+      "Checked and kept: the 1936 paper title 'P′', the 1929 New Zealand (Murchison) quake, 'reportedly' for the index cards, confirmation in 1970 with more sensitive seismographs, and a lifespan of 104 years (1888–1993)."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_search": 2,
+    "photo_credit": "Even Neuhaus (6.2.1863-20.4.1946), Public domain (https://commons.wikimedia.org/wiki/File:Inge_Lehman.jpg)",
+    "slide_count": 6
+  },
+  {
     "id": "meitner",
     "date": "2026-12-18",
     "figure": "Lise Meitner",
@@ -505,6 +556,29 @@
     "approved": true,
     "status": "draft",
     "source": "videos/wu-lien-teh-manchurian-plague"
+  },
+  {
+    "id": "lehmann-reel",
+    "type": "reel",
+    "date": "2026-12-19",
+    "time": "09:30",
+    "figure": "Inge Lehmann",
+    "caption": "She found a hidden core inside Earth's core, and titled the paper just \"P′\".\nInge Lehmann read the planet's heartbeat from earthquake records in Copenhagen.\nHer idea was accepted within years and confirmed decades later.\nA tiny title for a huge discovery.\nWhich quiet discovery deserves a louder title?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#IngeLehmann",
+      "#WomenInScience",
+      "#Seismology",
+      "#HistoryOfScience",
+      "#EarthScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/lehmann.mp4",
+    "cover": "reels/lehmann-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "lehmann"
   },
   {
     "id": "meitner-reel",
