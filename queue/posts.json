@@ -198,8 +198,10 @@
     "video": "reels/lamarr.mp4",
     "cover": "reels/lamarr-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "lamarr"
+    "status": "published",
+    "source": "lamarr",
+    "media_id": "18123342934998969",
+    "error": null
   },
   {
     "id": "subbarow",
