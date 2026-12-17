@@ -565,6 +565,54 @@
     "source": "videos/wu-lien-teh-manchurian-plague"
   },
   {
+    "id": "leavitt",
+    "type": "carousel",
+    "date": "2026-12-19",
+    "time": "12:30",
+    "figure": "Henrietta Swan Leavitt",
+    "slides": [
+      "REPORTEDLY 30 CENTS AN HOUR. HER DISCOVERY MEASURED THE UNIVERSE.",
+      "Harvard College Observatory, early 1900s. Henrietta Swan Leavitt was a \"computer\": a woman hired to measure stars on photographic plates, reportedly for 30 cents an hour. Her job was measurement, not discovery.",
+      "She catalogued nearly 1,800 pulsing stars in the Magellanic Clouds. Then, among 25 of them in the Small Magellanic Cloud, she noticed a pattern: the longer a star's pulse, the brighter it truly was. Could a star's blink reveal its distance?",
+      "Everyone expected a tidy catalogue entry. Instead, because the stars sat at roughly the same distance, comparing them gave astronomers a ruler for the cosmos: once calibrated, time a pulse, learn true brightness, and the distance follows.",
+      "In the 1920s, Edwin Hubble used her method to prove Andromeda lies beyond our galaxy. Leavitt died in 1921; Mittag-Leffler's planned 1925 Nobel nomination came too late. What else did her ruler reveal?"
+    ],
+    "caption": "Reportedly 30 cents an hour. Her discovery measured the universe.\nHenrietta Leavitt was hired to measure stars on photographic plates.\nShe found the pattern that let astronomers measure distances across space.\nA Nobel nomination was planned in 1925, four years after she died.\nWhose work do we still rely on without knowing their name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HenriettaLeavitt",
+      "#WomenInScience",
+      "#Astronomy",
+      "#HistoryOfScience",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Encyclopaedia Britannica: Henrietta Swan Leavitt",
+        "url": "https://www.britannica.com/biography/Henrietta-Swan-Leavitt"
+      },
+      {
+        "name": "Wikipedia: Henrietta Swan Leavitt",
+        "url": "https://en.wikipedia.org/wiki/Henrietta_Swan_Leavitt"
+      }
+    ],
+    "picture_query": "Henrietta Swan Leavitt portrait Harvard astronomer Wikimedia Commons",
+    "factcheck": [
+      "Headline and caption stated the 30 cents an hour pay as flat fact, but sources differ (some give 25 cents). Added 'reportedly' to both, matching slide 2.",
+      "Slide 3 said she tracked 'thousands' of pulsing stars. The documented figure is 1,777 variable stars catalogued in the Magellanic Clouds, so I replaced it with 'nearly 1,800'. The period-luminosity pattern itself was found in a small sample of 25 Cepheids in the Small Magellanic Cloud, so I made that distinction.",
+      "Slide 3 said 'the longer a star's pulse, the brighter it truly was'. It is accurate, but I clarified that the brightness was apparent brightness at a common distance, which is what made the relation visible.",
+      "Slide 4: 'time a pulse, learn true brightness, and the distance follows' skipped a step. The ruler only gives absolute distances once a few nearby Cepheids have been calibrated, which others did later. Added 'once calibrated'.",
+      "Slide 2: 'Nobody asked her for a discovery' was an unsourced rhetorical claim. Reworded to the documented job description: measurement, not discovery.",
+      "Slide 5: Hubble's Andromeda result dates to 1923-24 (announced 1924-25). 'In the 1920s' is correct, so no change. The 1921 death and Mittag-Leffler's 1925 intended nomination are documented, and the caption's 'four years after she died' checks out. I kept 'planned', since he reportedly learned of her death while preparing to nominate her."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_search": 2,
+    "photo_credit": "Unknown authorUnknown author, Public domain (https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg)",
+    "slide_count": 6
+  },
+  {
     "id": "lehmann-reel",
     "type": "reel",
     "date": "2026-12-19",
@@ -662,6 +710,29 @@
     "status": "draft",
     "error": null,
     "slide_count": 6
+  },
+  {
+    "id": "leavitt-reel",
+    "type": "reel",
+    "date": "2026-12-20",
+    "time": "09:30",
+    "figure": "Henrietta Swan Leavitt",
+    "caption": "Reportedly 30 cents an hour. Her discovery measured the universe.\nHenrietta Leavitt was hired to measure stars on photographic plates.\nShe found the pattern that let astronomers measure distances across space.\nA Nobel nomination was planned in 1925, four years after she died.\nWhose work do we still rely on without knowing their name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HenriettaLeavitt",
+      "#WomenInScience",
+      "#Astronomy",
+      "#HistoryOfScience",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/leavitt.mp4",
+    "cover": "reels/leavitt-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "leavitt"
   },
   {
     "id": "wu-reel",
