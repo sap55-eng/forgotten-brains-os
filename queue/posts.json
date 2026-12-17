@@ -425,8 +425,10 @@
     "video": "reels/wu-lien-teh-manchurian-plague-short2.mp4",
     "cover": "reels/wu-lien-teh-manchurian-plague-short2-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/wu-lien-teh-manchurian-plague"
+    "status": "published",
+    "source": "videos/wu-lien-teh-manchurian-plague",
+    "media_id": "18406823911160966",
+    "error": null
   },
   {
     "id": "franklin-reel",
