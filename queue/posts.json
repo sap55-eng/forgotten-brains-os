@@ -395,8 +395,10 @@
     "video": "reels/wu-lien-teh-manchurian-plague-short1.mp4",
     "cover": "reels/wu-lien-teh-manchurian-plague-short1-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/wu-lien-teh-manchurian-plague"
+    "status": "published",
+    "source": "videos/wu-lien-teh-manchurian-plague",
+    "media_id": "18448690651180780",
+    "error": null
   },
   {
     "id": "wu-lien-teh-manchurian-plague-short2",
