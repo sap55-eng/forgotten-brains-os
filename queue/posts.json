@@ -346,11 +346,13 @@
       "Caption: 'top authority' changed to 'leading authority' for consistency. Otherwise left as is."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "slide_count": 6,
     "photo_search": 2,
-    "photo_credit": "Smithsonian Institution/Science Service, restored by Adam Cuerden, Public domain (https://commons.wikimedia.org/wiki/File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg)"
+    "photo_credit": "Smithsonian Institution/Science Service, restored by Adam Cuerden, Public domain (https://commons.wikimedia.org/wiki/File:Cecilia_Helena_Payne-Gaposchkin_(1900-1979)_-_Science_Service.jpg)",
+    "media_id": "17970732587984706",
+    "error": null
   },
   {
     "id": "subbarow-reel",
