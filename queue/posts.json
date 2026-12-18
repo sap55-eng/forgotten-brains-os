@@ -450,8 +450,10 @@
     "video": "reels/franklin.mp4",
     "cover": "reels/franklin-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "franklin"
+    "status": "published",
+    "source": "franklin",
+    "media_id": "17924373930545374",
+    "error": null
   },
   {
     "id": "lehmann",
