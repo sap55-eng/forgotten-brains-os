@@ -549,8 +549,10 @@
     "video": "reels/payne-gaposchkin.mp4",
     "cover": "reels/payne-gaposchkin-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "payne-gaposchkin"
+    "status": "published",
+    "source": "payne-gaposchkin",
+    "media_id": "18133079863633231",
+    "error": null
   },
   {
     "id": "wu-lien-teh-manchurian-plague-short3",
