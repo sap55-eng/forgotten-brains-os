@@ -746,6 +746,55 @@
     "source": "leavitt"
   },
   {
+    "id": "stevens",
+    "type": "carousel",
+    "date": "2026-12-20",
+    "time": "12:30",
+    "figure": "Nettie Maria Stevens",
+    "slides": [
+      "SHE WAS A SCHOOLTEACHER AND LIBRARIAN. SHE HELPED SOLVE BOY-OR-GIRL. TEXTBOOKS CREDITED OTHERS.",
+      "New England, 1890s. Nettie Stevens works as a teacher and librarian, saving for university. She enrols at Stanford in 1896, around age 35. By 1903 she holds a Bryn Mawr PhD and has a microscope aimed at a huge question.",
+      "The question: what decides whether a baby is male or female? Around 1900, many biologists suspected outside influences like nutrition or temperature. Stevens turned to a different kind of evidence: the chromosomes inside beetle cells.",
+      "Many expected the answer to be environment. Instead, in mealworm beetles, Stevens saw males make two kinds of sperm: one with a smaller chromosome. Eggs fertilised by that kind became male. Sex was in the cells.",
+      "Her 1905 work helped found the idea of X and Y chromosomes. E. B. Wilson reached similar findings in the same period, and he often received more of the credit. Stevens died in 1912, aged 50. Why is she the footnote?"
+    ],
+    "caption": "A librarian-turned-biologist helped work out what decides boy or girl, and textbooks often credited others.\nNettie Stevens studied mealworm beetles in 1905 and found sex is tied to chromosomes.\nShe died in 1912, aged 50.\nWhich other discoveries are hiding behind a more famous name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#NettieStevens",
+      "#WomenInScience",
+      "#Genetics",
+      "#HistoryOfScience",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Encyclopaedia Britannica: Nettie Maria Stevens",
+        "url": "https://www.britannica.com/biography/Nettie-Maria-Stevens"
+      },
+      {
+        "name": "Wikipedia: Nettie Stevens",
+        "url": "https://en.wikipedia.org/wiki/Nettie_Stevens"
+      }
+    ],
+    "picture_query": "Nettie Stevens geneticist portrait Bryn Mawr",
+    "factcheck": [
+      "Slide 2: 'Vermont, 1890s' was wrong. Stevens was born in Cavendish, Vermont, but her family moved to Westford, Massachusetts, where she taught and worked as a librarian before Stanford. Changed to 'New England, 1890s'.",
+      "Slide 2: made the Stanford enrolment explicit as 1896, at about 35, which is well documented. Kept the 1903 Bryn Mawr PhD, which is correct.",
+      "Slide 3: 'stop guessing and count chromosomes' was an invented motivation and a simplification. She examined chromosomes in beetle cells. Reworded to what is documented.",
+      "Slide 4: 'Everyone expected the answer to be environment' was an exaggeration. Many biologists favoured environmental explanations, but others, notably Clarence McClung, were already linking a special chromosome to sex. Changed to 'Many expected'.",
+      "Slide 1 and caption: 'solved boy-or-girl' / 'worked out' overstated it. Wilson reached similar conclusions independently in the same period, and McClung had earlier work on an accessory chromosome. Changed to 'helped solve' / 'helped work out'.",
+      "Slide 5: 'helped found' kept. 'Aged about 50' changed to 'aged 50' (born July 1861, died May 1912). Softened the claim about Wilson's credit to 'often received more of the credit'.",
+      "Caption: removed 'just as her field was taking off', a vague, undocumented framing. Replaced it with the documented fact that she died in 1912 at 50."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_search": 2,
+    "photo_credit": "Carnegie Institution of Washington (according to the back of the photograph, visible at the download page)\n\nRestored by , Public domain (https://commons.wikimedia.org/wiki/File:Nettie_Maria_Stevens.jpg)",
+    "slide_count": 6
+  },
+  {
     "id": "wu-reel",
     "type": "reel",
     "slot": "noon",
@@ -818,6 +867,29 @@
     "status": "draft",
     "error": null,
     "slide_count": 6
+  },
+  {
+    "id": "stevens-reel",
+    "type": "reel",
+    "date": "2026-12-21",
+    "time": "09:30",
+    "figure": "Nettie Maria Stevens",
+    "caption": "A librarian-turned-biologist helped work out what decides boy or girl, and textbooks often credited others.\nNettie Stevens studied mealworm beetles in 1905 and found sex is tied to chromosomes.\nShe died in 1912, aged 50.\nWhich other discoveries are hiding behind a more famous name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#NettieStevens",
+      "#WomenInScience",
+      "#Genetics",
+      "#HistoryOfScience",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/stevens.mp4",
+    "cover": "reels/stevens-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "stevens"
   },
   {
     "id": "dantzig",
