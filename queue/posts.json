@@ -500,11 +500,13 @@
       "Checked and kept: the 1936 paper title 'P′', the 1929 New Zealand (Murchison) quake, 'reportedly' for the index cards, confirmation in 1970 with more sensitive seismographs, and a lifespan of 104 years (1888–1993)."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "Even Neuhaus (6.2.1863-20.4.1946), Public domain (https://commons.wikimedia.org/wiki/File:Inge_Lehman.jpg)",
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "17912648199671632",
+    "error": null
   },
   {
     "id": "meitner",
