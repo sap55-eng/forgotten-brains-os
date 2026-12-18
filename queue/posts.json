@@ -574,8 +574,10 @@
     "video": "reels/wu-lien-teh-manchurian-plague-short3.mp4",
     "cover": "reels/wu-lien-teh-manchurian-plague-short3-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/wu-lien-teh-manchurian-plague"
+    "status": "published",
+    "source": "videos/wu-lien-teh-manchurian-plague",
+    "media_id": "18085076231559039",
+    "error": null
   },
   {
     "id": "leavitt",
