@@ -626,11 +626,13 @@
       "Slide 5: Hubble's Andromeda result dates to 1923-24 (announced 1924-25). 'In the 1920s' is correct, so no change. The 1921 death and Mittag-Leffler's 1925 intended nomination are documented, and the caption's 'four years after she died' checks out. I kept 'planned', since he reportedly learned of her death while preparing to nominate her."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "Unknown authorUnknown author, Public domain (https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg)",
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "17970729906251518",
+    "error": null
   },
   {
     "id": "lehmann-reel",
