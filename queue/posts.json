@@ -901,6 +901,99 @@
     "source": "stevens"
   },
   {
+    "id": "takaki",
+    "type": "carousel",
+    "date": "2026-12-21",
+    "time": "12:30",
+    "figure": "Takaki Kanehiro",
+    "slides": [
+      "HE CURED BERIBERI WITH A WRONG THEORY. THE NOBEL WENT ELSEWHERE.",
+      "Japan, early 1880s. Navy surgeon Takaki Kanehiro watches beriberi cripple his sailors: swollen legs, failing hearts. Most doctors hunt for a germ. Meanwhile, crews keep falling sick at sea.",
+      "Trained in London, Takaki compares diets and suspects food, not a germ. In 1884 the training ship Tsukuba sails a route that earlier crews had suffered on, with a new menu: more meat, barley and other additions, less rice.",
+      "Many expected failure, or a germ. Instead the Tsukuba returned with beriberi nearly gone. The twist: Takaki's explanation, too little protein, was wrong. His experiment worked anyway. The missing vitamin had no name yet.",
+      "The Navy adopted the diet and beriberi faded. The Army kept polished rice, and in the Russo-Japanese War tens of thousands reportedly died. The 1929 Nobel went to others. Who first isolated the missing ingredient?"
+    ],
+    "caption": "He cured beriberi with a wrong theory, and the Nobel went elsewhere.\nTakaki Kanehiro tested a new diet against disease on the Tsukuba's voyage in 1884.\nThe cure worked years before anyone could explain why.\nHis own explanation was mistaken, and his fix was right.\nWhen a result works but the reason is wrong, who deserves the credit?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HistoryOfMedicine",
+      "#Vitamins",
+      "#JapaneseHistory",
+      "#UnsungHeroes",
+      "#ScienceHistory"
+    ],
+    "sources": [
+      {
+        "name": "Takaki Kanehiro - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Takaki_Kanehiro"
+      },
+      {
+        "name": "The Nobel Prize in Physiology or Medicine 1929 - Christiaan Eijkman, Facts",
+        "url": "https://www.nobelprize.org/prizes/medicine/1929/eijkman/facts/"
+      }
+    ],
+    "picture_query": "Takaki Kanehiro portrait",
+    "factcheck": [
+      "Slide 4: 'Everyone expected failure, or a germ' was an unsupported generalisation. Softened to 'Many expected failure, or a germ.' The germ theory was dominant, but 'everyone' is not documented.",
+      "Slide 4: tightened the Tsukuba result to 'nearly gone' with no figures. Casualty counts differ between sources, but the sharp drop from the earlier Ryujo voyage is well documented.",
+      "Slide 3: reworded the diet change to 'more meat, barley and other additions, less rice'. The new menu also included condensed milk, bread and vegetables, so 'more meat and barley' alone was incomplete.",
+      "Caption: 'a single ship's voyage' was misleading, since Takaki's test followed the earlier Ryujo disaster. Reworded to say he tested the diet on the 1884 Tsukuba voyage.",
+      "Checked and kept: Takaki's London training, his protein-deficiency theory (wrong), the 1884 Tsukuba voyage, the Navy adopting the diet, the Army keeping polished rice, the 'reportedly' on Russo-Japanese War deaths, and the 1929 Nobel going to Eijkman and Hopkins rather than Takaki. The closing question stays a question and does not assert a contested 'first isolation' claim."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_search": 2,
+    "photo_credit": "Unknown, Public domain (https://commons.wikimedia.org/wiki/File:Takaki_Kanehiro.jpg)",
+    "slide_count": 6
+  },
+  {
+    "id": "tharp-mid-atlantic-ridge-short1",
+    "type": "reel",
+    "date": "2026-12-21",
+    "time": "11:00",
+    "figure": "Marie Tharp",
+    "caption": "Marie Tharp wasn't allowed on the research ships that measured the Atlantic. So she stayed ashore, turned their depth readings into profiles, and spotted the same strange notch in every one. A quiet detail with enormous consequences.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MarieTharp",
+      "#WomenInScience",
+      "#HistoryOfScience",
+      "#Oceanography",
+      "#PlateTectonics"
+    ],
+    "has_video": true,
+    "video_title": "The Woman Who Found a Valley Under the Atlantic",
+    "video": "reels/tharp-mid-atlantic-ridge-short1.mp4",
+    "cover": "reels/tharp-mid-atlantic-ridge-short1-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "videos/tharp-mid-atlantic-ridge"
+  },
+  {
+    "id": "tharp-mid-atlantic-ridge-short2",
+    "type": "reel",
+    "date": "2026-12-21",
+    "time": "21:00",
+    "figure": "Marie Tharp",
+    "caption": "Her boss dismissed her discovery of a giant Atlantic rift valley. Marie Tharp responded with earthquake data, plotted on a map. The dots lined up along the valley she had drawn.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MarieTharp",
+      "#WomenInScience",
+      "#HistoryOfScience",
+      "#Oceanography",
+      "#PlateTectonics"
+    ],
+    "has_video": true,
+    "video_title": "The Woman Who Found a Valley Under the Atlantic",
+    "video": "reels/tharp-mid-atlantic-ridge-short2.mp4",
+    "cover": "reels/tharp-mid-atlantic-ridge-short2-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "videos/tharp-mid-atlantic-ridge"
+  },
+  {
     "id": "dantzig",
     "date": "2026-12-22",
     "figure": "George Dantzig",
@@ -950,6 +1043,52 @@
     "approved": true,
     "status": "draft",
     "source": "johnson"
+  },
+  {
+    "id": "takaki-reel",
+    "type": "reel",
+    "date": "2026-12-22",
+    "time": "09:30",
+    "figure": "Takaki Kanehiro",
+    "caption": "He cured beriberi with a wrong theory, and the Nobel went elsewhere.\nTakaki Kanehiro tested a new diet against disease on the Tsukuba's voyage in 1884.\nThe cure worked years before anyone could explain why.\nHis own explanation was mistaken, and his fix was right.\nWhen a result works but the reason is wrong, who deserves the credit?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#HistoryOfMedicine",
+      "#Vitamins",
+      "#JapaneseHistory",
+      "#UnsungHeroes",
+      "#ScienceHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/takaki.mp4",
+    "cover": "reels/takaki-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "takaki"
+  },
+  {
+    "id": "tharp-mid-atlantic-ridge-short3",
+    "type": "reel",
+    "date": "2026-12-22",
+    "time": "11:00",
+    "figure": "Marie Tharp",
+    "caption": "Near New York in the early 1950s, a draftswoman drew a rift valley down the middle of the Atlantic from numbers collected on ships she couldn't board. This is the story of Marie Tharp.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MarieTharp",
+      "#WomenInScience",
+      "#HistoryOfScience",
+      "#Oceanography",
+      "#PlateTectonics"
+    ],
+    "has_video": true,
+    "video_title": "The Woman Who Found a Valley Under the Atlantic",
+    "video": "reels/tharp-mid-atlantic-ridge-short3.mp4",
+    "cover": "reels/tharp-mid-atlantic-ridge-short3-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "videos/tharp-mid-atlantic-ridge"
   },
   {
     "id": "dantzig-reel",
