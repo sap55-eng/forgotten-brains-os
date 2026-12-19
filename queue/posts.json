@@ -652,8 +652,10 @@
     "video": "reels/lehmann.mp4",
     "cover": "reels/lehmann-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "lehmann"
+    "status": "published",
+    "source": "lehmann",
+    "media_id": "18176874796482546",
+    "error": null
   },
   {
     "id": "meitner-reel",
