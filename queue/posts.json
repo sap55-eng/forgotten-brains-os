@@ -705,12 +705,13 @@
       "#ScienceHistory"
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "has_video": true,
     "video_url": "https://youtu.be/QNHXv6chju8",
     "video_title": "The Physicist History Left Out of the Nobel Prize",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18143150635638989"
   },
   {
     "id": "anning",
