@@ -1,20 +1,41 @@
 {
   "timezone": "Europe/Berlin",
-
   "carousels_per_day": 2,
-  "carousel_times": ["12:30", "19:00"],
-  "carousel_reel_times": ["09:30", "16:30"],
-
-  "long_video_days": ["mon", "thu"],
-  "long_video_words": 900,
+  "carousel_times": [
+    "12:30",
+    "19:00"
+  ],
+  "carousel_reel_times": [
+    "09:30",
+    "16:30"
+  ],
+  "long_video_days": [
+    "mon",
+    "thu"
+  ],
+  "long_video_words": 1500,
   "shorts_per_video": 3,
-  "short_times": ["11:00", "21:00"],
-
-  "plan_days_ahead": 3,
+  "short_times": [
+    "11:00",
+    "21:00"
+  ],
+  "plan_days_ahead": 4,
   "auto_approve": true,
-
-  "pictures": "wikimedia",
+  "pictures": "chatgpt",
   "voice": "elevenlabs",
   "elevenlabs_model": "eleven_multilingual_v2",
-  "claude_model": "claude-sonnet-5-5"
+  "claude_model": "claude-sonnet-5-5",
+  "picture_style": "cinematic photorealistic historical documentary still, 16:9 landscape, dramatic chiaroscuro lighting, desaturated sepia and teal grade with warm gold highlights, subtle film grain, rich period detail (old documents, letters, formulas, instruments, newspapers), no text, no captions, no logos",
+  "openai_image_model": "gpt-image-2.5-flare",
+  "openai_image_quality": "medium",
+  "signature": "History forgot them. We won't.",
+  "series": {
+    "mon": "The Missing Nobel - scientists the Nobel Prize overlooked",
+    "tue": "Forgotten Inventors - people behind things we use every day",
+    "wed": "Ahead of Their Time - ideas that were rejected, then proven right",
+    "thu": "Women History Overlooked",
+    "fri": "The Price of Genius - extraordinary sacrifice and stubbornness",
+    "sat": "Accidental Discoveries - happy accidents that changed the world",
+    "sun": "What If They Never Existed? - how everyday life depends on one forgotten person"
+  }
 }

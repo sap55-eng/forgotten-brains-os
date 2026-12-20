@@ -400,7 +400,12 @@ def build(folder: Path, reels_dir: Path = REELS_DIR, out_dir: Path = OUT_DIR) ->
         result["long"] = long_out
         result["long_seconds"] = round(total, 1)
         thumb = out / f"{slug}-thumbnail.jpg"
-        thumbnail(imgs[scenes[0].images[0]], figure, meta.get("thumbnail_text") or title, thumb)
+        own = folder / "thumbnail-upload.jpg"
+        if own.exists():  # your ChatGPT thumbnail, fitted to 1280x720
+            from PIL import Image, ImageOps
+            ImageOps.fit(Image.open(own).convert("RGB"), (1280, 720)).save(thumb, quality=92)
+        else:
+            thumbnail(imgs[scenes[0].images[0]], figure, meta.get("thumbnail_text") or title, thumb)
         result["thumbnail"] = thumb
 
         # ---------- 2. vertical Shorts / Reels with captions ----------

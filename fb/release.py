@@ -24,6 +24,25 @@ def gh(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
 
 
+def picture_pages(state: dict) -> None:
+    """A '🖼️ Make pictures' release (with the ChatGPT prompts) for every video waiting for pictures."""
+    for slug, st in state.items():
+        if not isinstance(st, dict) or st.get("waiting") != "pictures" or st.get("page"):
+            continue
+        prompts = ROOT / "videos" / "auto" / slug / "prompts.md"
+        if not prompts.exists():
+            continue
+        tag = f"pictures-{slug}"
+        if gh("release", "view", tag, check=False).returncode != 0:
+            res = gh("release", "create", tag, "--prerelease", "--title", f"🖼️ Make pictures: {st.get('title', slug)}",
+                     "--notes-file", str(prompts), check=False)
+            if res.returncode != 0:
+                print("Pictures page failed:", res.stderr[-400:])
+                continue
+        st["page"] = True
+        print("Pictures page ready:", tag)
+
+
 def main() -> int:
     built_file = OUT / "built.json"
     built = json.loads(built_file.read_text()) if built_file.exists() else []
@@ -39,6 +58,8 @@ def main() -> int:
                  "--notes-file", str(notes) if notes else "/dev/null", check=False)
         if res.returncode == 0:
             ok += 1
+            if b.get("pictures_release"):
+                gh("release", "delete", f"pictures-{b['slug']}", "--yes", "--cleanup-tag", check=False)
             st = state.get(b["slug"], {})
             st["released"] = True
             state[b["slug"]] = st
@@ -50,6 +71,7 @@ def main() -> int:
             gh("release", "create", "reels", "--title", "📱 Reels from carousels (for YouTube Shorts)",
                "--notes", "Every carousel Reel, to upload as a YouTube Short.", check=False)
         gh("release", "upload", "reels", *reels, "--clobber", check=False)
+    picture_pages(state)
     STATE.write_text(json.dumps(state, indent=2) + "\n")
     print(f"Released {ok} videos, {len(reels)} carousel reels.")
     return 0

@@ -138,7 +138,8 @@ def main() -> int:
             continue
         try:
             media_id = publish_post(post)
-            post.update(status="published", media_id=media_id, error=None)
+            post.update(status="published", media_id=media_id, error=None,
+                        published_at=__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="minutes"))
             print(f"Published '{post['id']}' -> {media_id}")
         except Exception as e:  # keep the queue file honest about what happened
             post.update(status="failed", error=str(e))

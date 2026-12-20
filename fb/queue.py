@@ -70,7 +70,7 @@ def due_today(posts: list[dict], today: date | None = None, slot: str | None = N
 def next_free(posts: list[dict], times: list[str], start: date, days: int = 60) -> tuple[str, str]:
     """First (date, time) from `times`, on or after `start`, that no other post uses."""
     from datetime import timedelta
-    taken = {(p["date"], time_of(p)) for p in posts}
+    taken = {(p["date"], time_of(p)) for p in posts if not p.get("skip")}
     for i in range(days):
         d = (start + timedelta(days=i)).isoformat()
         for t in times:
@@ -92,4 +92,8 @@ def call_to_action(post: dict) -> str:
 
 def full_caption(post: dict) -> str:
     tags = " ".join(post.get("hashtags", []))
-    return f"{post['caption']}\n\n{call_to_action(post)}\n\n{tags}".strip()
+    credit = f"\n\n📷 {post['photo_credits']}" if post.get("photo_credits") else ""
+    from .settings import S
+    sig = S.get("signature", "")
+    sign = f"\n\n🧠 {sig}" if sig and sig.lower() not in post["caption"].lower() else ""
+    return f"{post['caption']}{sign}\n\n{call_to_action(post)}{credit}\n\n{tags}".strip()[:2150]

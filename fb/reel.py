@@ -77,7 +77,7 @@ def render(post: dict, out_dir: Path = REELS_DIR) -> tuple[Path, Path]:
         silent = tmp / "silent.mp4"
         media.concat(parts, silent)
         audio = tmp / "a.m4a"
-        media.mix_audio(None, media.music_track(), total, audio, music_vol=0.25)
+        media.mix_audio(None, media.music_track(post.get("mood") or "wonder"), total, audio, music_vol=0.32)
         media.mux(silent, audio, video_out)
         Image.open(frame_cover).save(cover_out, quality=90)
     return video_out, cover_out

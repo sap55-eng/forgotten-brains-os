@@ -19,7 +19,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import queue, story, images, voice
+from . import queue, story, images, voice, pictures, stats
 from .config import ROOT
 from .settings import S, next_days, is_video_day
 
@@ -29,6 +29,7 @@ NOTICES = ROOT / "queue" / "notices.txt"
 ALERTS = ROOT / "out" / "alerts.txt"   # if this exists, the workflow ends red so GitHub emails you
 AUTO = ROOT / "videos" / "auto"
 STATE = ROOT / "queue" / "videos.json"
+REDO = ROOT / "queue" / "redo.txt"   # one video slug per line -> remade with new pictures
 
 
 def slugify(s: str) -> str:
@@ -82,14 +83,16 @@ def apply_skips(posts: list[dict]) -> None:
 
 
 def plan_carousels(posts: list[dict], day, dry: bool) -> int:
-    have = [p for p in posts if p.get("type", "carousel") == "carousel" and p["date"] == day.isoformat()]
+    have = [p for p in posts if p.get("type", "carousel") == "carousel" and p["date"] == day.isoformat()
+            and not p.get("skip")]
     need = int(S["carousels_per_day"]) - len(have)
     made = 0
     for _ in range(max(need, 0)):
         if dry:
             print(f"[dry run] would write a carousel for {day}")
             continue
-        c = story.carousel(used_figures(posts), pop_idea())
+        series = (S.get("series") or {}).get(day.strftime("%a").lower(), "")
+        c = story.carousel(used_figures(posts), pop_idea(), series=series, learned=stats.lessons(posts))
         pid = slugify(c.get("id") or c["figure"].split()[-1])
         while any(p["id"] == pid for p in posts):
             pid += "-2"
@@ -99,7 +102,10 @@ def plan_carousels(posts: list[dict], day, dry: bool) -> int:
         posts.append({
             "id": pid, "type": "carousel", "date": d, "time": t, "figure": c["figure"],
             "slides": c["slides"][:5], "caption": c["caption"], "hashtags": c.get("hashtags", [])[:8],
-            "sources": c.get("sources", []), "picture_query": c.get("picture_query", c["figure"]),
+            "sources": c.get("sources", []), "picture_query": (c.get("pictures") or [c["figure"]])[0],
+            "pictures": c.get("pictures", [])[:5], "kickers": c.get("kickers", [])[:5],
+            "outro": c.get("outro", ""), "mood": c.get("mood", "wonder"), "hooks": c.get("hooks", []),
+            "series": series,
             "factcheck": c.get("_factcheck", []), "approved": bool(S["auto_approve"]), "status": "draft",
             "written_by": "claude",
         })
@@ -113,6 +119,108 @@ def video_planned_for(day) -> bool:
         if re.search(rf"^post_date:\s*{day.isoformat()}\s*$", f.read_text(encoding="utf-8"), re.M):
             return True
     return False
+
+
+def get_pictures(folder: Path, figure: str, queries: list[str]) -> list[dict]:
+    picker = images.Picker(figure)
+    credits = [picker.pick(q, folder / f"{i:02d}.jpg") for i, q in enumerate(queries, start=1)]
+    picker.fill_cards(credits, folder)
+    real = sum(1 for c in credits if c.get("license") != "own work" and not c.get("reused"))
+    print(f"  pictures: {real} different real pictures for {len(queries)} scenes")
+    (folder / "credits.txt").write_text(images.credits_text(credits) + "\n", encoding="utf-8")
+    (folder / "pictures.json").write_text(json.dumps(credits, indent=2, ensure_ascii=False), encoding="utf-8")
+    return credits
+
+
+def ai_note(folder: Path) -> None:
+    """youtube.txt: no Wikimedia credits, say the pictures are AI illustrations."""
+    yt = folder / "youtube.txt"
+    if not yt.exists():
+        return
+    t = re.sub(r"\n*Picture credits:.*?(?=\n\nNarration|\Z)", "", yt.read_text(encoding="utf-8"), flags=re.S)
+    if "AI-generated illustrations" not in t:
+        t = t.replace("Narration voice: AI voice clone of the creator.",
+                      "Narration voice: AI voice clone of the creator.\nPictures: AI-generated illustrations.")
+    yt.write_text(t, encoding="utf-8")
+
+
+def hold_shorts(slug: str) -> None:
+    """Old Shorts of a video being remade must not post; the rebuild queues the new ones."""
+    posts = queue.load()
+    for p in posts:
+        if p.get("source") == f"videos/{slug}" and p.get("status") != "published":
+            p["approved"] = False
+    queue.save(posts)
+
+
+def set_waiting(slug: str, title: str, n: int) -> None:
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    state[slug] = {"waiting": "pictures", "scenes": n, "title": title}
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=2) + "\n")
+
+
+def redo_videos() -> None:
+    """Remake videos listed in queue/redo.txt: new pictures + fresh voice, same script.
+    The line is removed afterwards. Costs ElevenLabs credits like a new video."""
+    if not REDO.exists():
+        return
+    from . import longvideo
+    left_lines = []
+    for slug in [l.strip() for l in REDO.read_text(encoding="utf-8").splitlines()]:
+        if not slug or slug.startswith("#"):
+            left_lines.append(slug)
+            continue
+        folder = AUTO / slug
+        if not (folder / "script.md").exists():
+            notice(f"Redo: no video folder videos/auto/{slug}")
+            continue
+        meta, scenes = longvideo.parse_script(folder / "script.md")
+        figure = meta.get("figure", slug)
+        old = json.loads((folder / "pictures.json").read_text()) if (folder / "pictures.json").exists() else []
+        queries = [o.get("query") or figure for o in old] or [figure] * len(scenes)
+        queries += [figure] * (len(scenes) - len(queries))
+        print("Redo video", slug)
+        if S.get("pictures") == "openai":
+            if not pictures.openai_key():
+                notice(f"Redo {slug}: the OPENAI_API_KEY secret is missing.")
+                left_lines.append(slug)
+                continue
+            texts = [s.text for s in scenes]
+            pp = story.picture_prompts(meta, texts)
+            prom = list(pp.get("picture_prompts", [])) + [figure] * len(texts)
+            credits = pictures.generate(folder, figure, prom[:len(texts)], pp.get("character_prompt", ""),
+                                        pp.get("thumbnail_prompt", ""), images.wiki_portrait(figure))
+            ai_note(folder)
+            hold_shorts(slug)
+        elif S.get("pictures") == "chatgpt":
+            texts = [s.text for s in scenes]
+            pp = story.picture_prompts(meta, texts)
+            prom = list(pp.get("picture_prompts", [])) + [figure] * len(texts)
+            v = {"figure": figure, "years": meta.get("years", ""), "title": meta.get("title", slug),
+                 "thumbnail_text": meta.get("thumbnail_text", ""),
+                 "scenes": [{"text": t, "picture_prompt": prom[i]} for i, t in enumerate(texts)],
+                 "character_prompt": pp.get("character_prompt"), "thumbnail_prompt": pp.get("thumbnail_prompt")}
+            (folder / "prompts.md").write_text(pictures.prompts_md(v, images.wiki_portrait(figure)), encoding="utf-8")
+            ai_note(folder)
+            hold_shorts(slug)
+            set_waiting(slug, meta.get("title", slug), len(texts))
+            print("Redo: waiting for your pictures:", slug)
+            continue
+        else:
+            credits = get_pictures(folder, figure, queries[:len(scenes)])
+        yt = folder / "youtube.txt"
+        if yt.exists():
+            t = yt.read_text(encoding="utf-8")
+            t = re.sub(r"Picture credits:.*?(?=\n\nNarration|\Z)", images.credits_text(credits), t, flags=re.S)
+            yt.write_text(t, encoding="utf-8")
+        if S["voice"] == "elevenlabs":
+            voice.speak_scenes([s.text for s in scenes], folder / "audio")
+        state = json.loads(STATE.read_text()) if STATE.exists() else {}
+        state.pop(slug, None)  # build.py makes it again and replaces the release
+        STATE.write_text(json.dumps(state, indent=2) + "\n")
+        print("Redo ready:", slug)
+    REDO.write_text("\n".join(l for l in left_lines if l) + ("\n" if left_lines else ""), encoding="utf-8")
 
 
 def plan_video(posts: list[dict], day, dry: bool) -> bool:
@@ -142,14 +250,20 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
     scenes = v["scenes"]
 
     # pictures
-    used: set[str] = set()
-    credits = []
-    for i, sc in enumerate(scenes, start=1):
-        rec = images.fetch(sc.get("picture") or v["figure"], folder / f"{i:02d}.jpg", used,
-                           fallback_text=sc.get("picture") or v["figure"], figure=v["figure"])
-        credits.append(rec)
-    (folder / "credits.txt").write_text(images.credits_text(credits) + "\n", encoding="utf-8")
-    (folder / "pictures.json").write_text(json.dumps(credits, indent=2, ensure_ascii=False), encoding="utf-8")
+    chatgpt = S.get("pictures") == "chatgpt"
+    if S.get("pictures") == "openai":
+        if not pictures.openai_key():
+            notice("Video skipped: pictures are set to 'openai' but the OPENAI_API_KEY secret is missing.")
+            return False
+        credits = pictures.generate(folder, v["figure"], [sc.get("picture_prompt") or v["figure"] for sc in scenes],
+                                    v.get("character_prompt", ""), v.get("thumbnail_prompt", ""),
+                                    images.wiki_portrait(v["figure"]))
+    elif chatgpt:
+        credits = []
+        portrait = images.wiki_portrait(v["figure"])
+        (folder / "prompts.md").write_text(pictures.prompts_md(v, portrait), encoding="utf-8")
+    else:
+        credits = get_pictures(folder, v["figure"], [sc.get("picture") or v["figure"] for sc in scenes])
 
     # script.md
     head = ["---", f"title: {v['title']}", f"figure: {v['figure']}", f"years: {v.get('years', '')}",
@@ -166,11 +280,16 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
     src = "\n".join(f"- {s.get('name', '')}: {s.get('url', '')}" for s in v.get("sources", []))
     yt = (f"TITLE:\n{v['title']}\n\nDESCRIPTION:\n{v.get('description', '').strip()}\n\n"
           f"Sources:\n{src}\n\n{images.credits_text(credits)}\n\n"
-          f"Narration voice: AI voice clone of the creator.\n\nTAGS:\n{', '.join(v.get('tags', []))}\n")
+          f"Narration voice: AI voice clone of the creator."
+          + ("\nPictures: AI-generated illustrations." if S.get("pictures") in ("chatgpt", "openai") else "") + f"\n\nTAGS:\n{', '.join(v.get('tags', []))}\n")
     (folder / "youtube.txt").write_text(yt, encoding="utf-8")
     (folder / "factcheck.json").write_text(json.dumps(v.get("_factcheck", []), indent=2, ensure_ascii=False),
                                            encoding="utf-8")
 
+    if chatgpt:  # voice is recorded when your pictures arrive (fb.build), so no credits are wasted
+        set_waiting(slug, v["title"], len(scenes))
+        print(f"Video {slug} ({v['figure']}) planned for {day}: {len(scenes)} scenes, waiting for your pictures")
+        return True
     # voice
     if S["voice"] == "elevenlabs":
         voice.speak_scenes([sc["text"].strip() for sc in scenes], folder / "audio")
@@ -182,8 +301,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if not args.dry_run:
+        try:
+            redo_videos()
+        except Exception as e:
+            notice(f"Redo failed: {e}")
     posts = queue.load()
     apply_skips(posts)
+    if not args.dry_run:
+        try:
+            print("Insights updated for", stats.collect(posts), "posts")
+        except Exception as e:
+            print("Insights failed:", e)
     made_c = made_v = 0
     for day in next_days(int(S["plan_days_ahead"])):
         try:

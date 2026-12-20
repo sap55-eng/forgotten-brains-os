@@ -14,6 +14,8 @@ on:
       - "settings.json"
       - "fb/**"
       - ".github/workflows/build-media.yml"
+  release:
+    types: [edited]   # you added your ChatGPT pictures to a "Make pictures" release
   workflow_dispatch:
     inputs:
       plan:
@@ -37,6 +39,8 @@ jobs:
       MEDIA_DIR: site
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Get the media branch (slides and Reels served by Pages)
         uses: actions/checkout@v4
@@ -68,9 +72,17 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_HOST: ${{ vars.GRAPH_HOST || 'https://graph.instagram.com' }}
         run: python -m fb.plan
 
       - name: Build slides, Reels, videos and Shorts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: python -m fb.build
 
       - name: Tidy the media site and write the review page

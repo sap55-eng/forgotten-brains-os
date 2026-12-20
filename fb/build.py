@@ -48,40 +48,77 @@ def _upsert(posts: list[dict], item: dict) -> None:
     posts.append(item)
 
 
+def slide_photos(p: dict) -> list | None:
+    """One picture per slide: the person's portrait first, then real archive pictures for the
+    other slides. None = no real photo of the person -> the post is not good enough to publish."""
+    folder = OUT / "photos" / p["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    picker = images.Picker(p.get("figure", ""), allow=images.FREE_FOR_VIDEO)
+    queries = list(p.get("pictures") or [])
+    first = queries[0] if queries else (p.get("picture_query") or f"{p.get('figure', '')} portrait")
+    cover = None
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        if (PHOTOS_DIR / f"{p['id']}.{ext}").exists():
+            cover = PHOTOS_DIR / f"{p['id']}.{ext}"
+    credits = []
+    if cover is None:
+        rec = picker.pick(first, folder / "1.jpg")
+        if rec.get("license") == "own work" or rec.get("reused"):
+            return None
+        PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
+        cover = PHOTOS_DIR / f"{p['id']}.jpg"
+        cover.write_bytes((folder / "1.jpg").read_bytes())
+        credits.append(rec)
+    photos = [str(cover)]
+    n = len(p.get("slides", []))
+    rest = queries[1:n] if len(queries) > 1 else []
+    rest += [p.get("figure", "")] * (n - 1 - len(rest))
+    for k, q in enumerate(rest, start=2):
+        rec = picker.pick(q or p.get("figure", ""), folder / f"{k}.jpg")
+        if rec.get("license") == "own work" or rec.get("reused"):
+            photos.append(None)      # the renderer re-uses the portrait with another crop
+        else:
+            photos.append(str(folder / f"{k}.jpg"))
+            credits.append(rec)
+    free = [c for c in credits if not any(x in c.get("license", "").lower() for x in ("public domain", "pd", "cc0", "no restrictions"))]
+    p["photo_credits"] = "Photos: Wikimedia Commons" + (
+        " — " + "; ".join(f"{c.get('artist', 'Unknown')[:40]} ({c.get('license')})" for c in free[:4]) if free else " (public domain)")
+    return photos
+
+
 def carousels(posts: list[dict]) -> tuple[int, list]:
-    """Photos + slides for approved carousels; a Reel for each. Returns (slides made, reel files)."""
+    """Photos + slides (design 2) for approved carousels; a Reel for each. Returns (slides made, reel files)."""
     slides_made, reels = 0, []
     ids = {p["id"] for p in posts}
     for p in list(posts):
-        if p.get("type", "carousel") != "carousel" or not p.get("approved") or p.get("status") == "published":
+        if (p.get("type", "carousel") != "carousel" or not p.get("approved") or p.get("skip")
+                or p.get("status") == "published"):
             continue
-        redo = False
-        if (p.get("picture_query") and not any(PHOTOS_DIR.glob(f"{p['id']}.*"))
-                and p.get("photo_search", 0) < PHOTO_SEARCH_VERSION):
-            p["photo_search"] = PHOTO_SEARCH_VERSION  # don't search again every run
-            PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
-            got = images.fetch(p["picture_query"], PHOTOS_DIR / f"{p['id']}.jpg", set(),
-                               allow=images.FREE_FOR_INSTAGRAM, fallback=False,
-                               figure=p.get("figure", ""))
-            if got:
-                p["photo_credit"] = f"{got['artist']}, {got['license']} ({got['page']})"
-                print("Photo for", p["id"], "->", got["title"])
-                redo = (SLIDES_DIR / p["id"] / "1.jpg").exists()  # slides were made without it
-        if redo or not (SLIDES_DIR / p["id"] / "1.jpg").exists():
-            p["slide_count"] = len(render.render_post(p))
+        rid = f"{p['id']}-reel"
+        fresh = p.get("design", 1) < render.DESIGN or not (SLIDES_DIR / p["id"] / "1.jpg").exists()
+        if fresh:
+            photos = slide_photos(p)
+            if photos is None and p.get("written_by") == "claude":
+                p["skip"], p["skip_reason"] = True, "no free real photo of this person"
+                for r in posts:
+                    if r["id"] == rid and r.get("status") != "published":
+                        r["skip"] = True
+                print("Skipped", p["id"], "- no real photo (the planner writes another one)")
+                continue
+            render.render_post(p, photos=photos)
             slides_made += 1
             print("Rendered slides for", p["id"])
         elif not p.get("slide_count"):
             p["slide_count"] = len(list((SLIDES_DIR / p["id"]).glob("*.jpg")))
-        rid = f"{p['id']}-reel"
-        if redo and rid in ids:
+        if rid in ids:
             r = next(x for x in posts if x["id"] == rid)
-            if r.get("status") != "published":
-                video, cover = reel.render(p)  # same file names, now with the photo
+            if fresh and r.get("status") != "published":
+                r["photo_credits"] = p.get("photo_credits")
+                video, cover = reel.render(p)  # same file names, new design
                 reels.append(video)
-                print("Re-rendered reel", video.name, "with the new photo")
+                print("Re-rendered reel", video.name)
             continue
-        if p.get("make_reel") is False or rid in ids:
+        if p.get("make_reel") is False:
             continue
         video, cover = reel.render(p)
         d, t = queue.next_free(posts, S["carousel_reel_times"],
@@ -90,6 +127,7 @@ def carousels(posts: list[dict]) -> tuple[int, list]:
             "id": rid, "type": "reel", "date": d, "time": t,
             "figure": p["figure"], "caption": p["caption"], "hashtags": p.get("hashtags", DEFAULT_TAGS),
             "has_video": p.get("has_video", False), "video_title": p.get("video_title"),
+            "photo_credits": p.get("photo_credits"),
             "video": f"reels/{video.name}", "cover": f"reels/{cover.name}",
             "approved": True, "status": "draft", "source": p["id"],
         })
@@ -130,6 +168,36 @@ def video_folders():
     return sorted(found)
 
 
+def pictures_ready(slug: str, folder, st: dict) -> bool:
+    """Your ChatGPT pictures: download them and record the voice. False = still waiting."""
+    from . import pictures, voice
+    from .plan import notice
+    n = int(st.get("scenes", 0))
+    have, ok = pictures.collect(slug, folder, n)
+    st["have"] = have
+    if not ok:
+        print(f"Video {slug}: waiting for pictures ({have}/{n})")
+        return False
+    shutil.rmtree(folder / "_download", ignore_errors=True)
+    if S["voice"] == "elevenlabs":
+        meta, scenes = longvideo.parse_script(folder / "script.md")
+        texts = [s.text for s in scenes]
+        if not voice.available():
+            notice(f"Video {slug}: pictures are here, but ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID are not set.")
+            return False
+        left, need = voice.remaining(), sum(len(t) for t in texts)
+        if left is not None and left < need:
+            notice(f"Video {slug}: pictures are here, but ElevenLabs has {left} characters left and the "
+                   f"narration needs {need}. Top up, then run the workflow again.")
+            return False
+        try:
+            voice.speak_scenes(texts, folder / "audio")
+        except Exception as e:
+            notice(f"Video {slug}: recording the voice failed: {e}")
+            return False
+    return True
+
+
 def videos(posts: list[dict]) -> list[dict]:
     state = json.loads(VIDEOS_STATE.read_text()) if VIDEOS_STATE.exists() else {}
     built = []
@@ -139,10 +207,16 @@ def videos(posts: list[dict]) -> list[dict]:
         if isinstance(st, str):
             st = {"hash": st}
         st = st or {}
-        if st.get("released") or (folder.parent.name == "auto" and st.get("built")):
+        from_chatgpt = False
+        if st.get("waiting") == "pictures":
+            if not pictures_ready(slug, folder, st):
+                state[slug] = st
+                continue
+            from_chatgpt = True
+        elif st.get("released") or (folder.parent.name == "auto" and st.get("built")):
             continue  # done and downloadable; delete the entry in queue/videos.json to rebuild
         h = _hash(folder)
-        if st.get("hash") == h:
+        if st.get("hash") == h and not from_chatgpt:
             continue
         print("Building video", slug, "...")
         try:
@@ -181,7 +255,7 @@ def videos(posts: list[dict]) -> list[dict]:
                 "approved": auto, "status": "draft", "source": f"videos/{slug}",
             })
         state[slug] = {"hash": h, "built": today().isoformat(), "title": title, "figure": figure}
-        built.append({"slug": slug, "title": title, "dir": str(dl)})
+        built.append({"slug": slug, "title": title, "dir": str(dl), "pictures_release": from_chatgpt})
         print(f"Video {slug}: long {r['long_seconds']}s, shorts {[s['seconds'] for s in r['shorts']]}")
     VIDEOS_STATE.parent.mkdir(parents=True, exist_ok=True)
     VIDEOS_STATE.write_text(json.dumps(state, indent=2) + "\n")

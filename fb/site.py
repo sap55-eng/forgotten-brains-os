@@ -7,6 +7,7 @@ Run:  python -m fb.site
 from __future__ import annotations
 
 import html
+import os
 import shutil
 from datetime import date, timedelta
 
@@ -33,6 +34,23 @@ def cleanup(posts: list[dict]) -> int:
                 shutil.rmtree(d)
                 removed += 1
     return removed
+
+
+def waiting_html() -> str:
+    """Videos waiting for your ChatGPT pictures, with a link to their prompts page."""
+    import json
+    from .config import ROOT
+    f = ROOT / "queue" / "videos.json"
+    state = json.loads(f.read_text()) if f.exists() else {}
+    repo = os.getenv("GITHUB_REPOSITORY", "sap55-eng/forgotten-brains-os")
+    items = [f'<li><a href="https://github.com/{repo}/releases/tag/pictures-{slug}">{html.escape(st.get("title", slug))}</a>'
+             f' · {st.get("have", 0)}/{st.get("scenes", "?")} pictures uploaded</li>'
+             for slug, st in state.items() if isinstance(st, dict) and st.get("waiting") == "pictures"]
+    if not items:
+        return ""
+    return ('<section class="not-approved"><h2>🖼️ Videos waiting for your pictures</h2>'
+            f'<ul>{"".join(items)}</ul><p class="meta">Open one, make the pictures in ChatGPT, then Edit → drag them in → '
+            'Update release.</p></section>')
 
 
 def review_page(posts: list[dict]) -> None:
@@ -71,6 +89,7 @@ section{{border:1px solid #2a2720;border-radius:12px;padding:14px;margin:14px 0}
 pre{{white-space:pre-wrap;background:#151411;padding:10px;border-radius:8px}} a{{color:#c9a227}}
 </style></head><body>
 <h1>Forgotten Brains · coming up</h1>
+{waiting_html()}
 <p class="meta">Updated {now():%Y-%m-%d %H:%M}. To stop a post, add its id as a line in <code>queue/skip.txt</code> on GitHub.</p>
 {''.join(rows) or '<p>Nothing scheduled.</p>'}
 </body></html>"""

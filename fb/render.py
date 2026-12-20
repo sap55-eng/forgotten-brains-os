@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
@@ -183,17 +184,213 @@ def render_follow_slide(post: dict) -> Image.Image:
     return _grain(_vignette(img), seed=99)
 
 
-def render_post(post: dict, out_dir: Path | None = None) -> list[Path]:
-    """Render every slide of a post and return the file paths (1.jpg, 2.jpg, ...)."""
+# ---------------------------------------------------------------------------
+# Design 2 (Dec 2026): a picture on every slide, warm split-tone colour, gold key words,
+# short text, swipe cue and progress dots. Built for curiosity -> swipe -> save/share.
+
+DESIGN = 2
+BG2 = (14, 12, 10)
+SHADOW, MID, LIGHT = (8, 17, 21), (116, 94, 62), (247, 231, 197)   # teal shadows -> warm gold light
+
+
+def grade_photo(photo: Image.Image, size: tuple[int, int], centering=(0.5, 0.3)) -> Image.Image:
+    photo = ImageOps.fit(photo.convert("RGB"), size, centering=centering)
+    g = ImageOps.autocontrast(ImageOps.grayscale(photo), cutoff=1)
+    out = ImageOps.colorize(g, black=SHADOW, mid=MID, white=LIGHT, midpoint=110)
+    return ImageEnhance.Contrast(out).enhance(1.08)
+
+
+def _fade_to_bg(img: Image.Image, start: float = 0.55) -> Image.Image:
+    w, h = img.size
+    grad = Image.linear_gradient("L").resize((w, h))
+    cut = int(255 * start)
+    grad = grad.point(lambda v: 255 if v < cut else max(0, 255 - (v - cut) * 255 // max(1, 255 - cut)))
+    return Image.composite(img, Image.new("RGB", (w, h), BG2), grad)
+
+
+def _tokens(text: str) -> list[tuple[str, bool]]:
+    """'He was *right* all along' -> [(He,F),(was,F),(right,T),...]"""
+    out, gold = [], False
+    for part in re.split(r"(\*)", text):
+        if part == "*":
+            gold = not gold
+            continue
+        words = part.split()
+        if words and out and part[:1] not in " \n" and re.match(r"^[.,;:!?…'’”)]", words[0]):
+            w0, g0 = out[-1]          # punctuation right after a gold word sticks to it
+            out[-1] = (w0 + words[0], g0)
+            words = words[1:]
+        out += [(w, gold) for w in words]
+    return out
+
+
+def _wrap_tokens(draw, toks, font, max_w):
+    lines, line = [], []
+    for w, g in toks:
+        test = " ".join(x for x, _ in line + [(w, g)])
+        if line and draw.textlength(test, font=font) > max_w:
+            lines.append(line)
+            line = [(w, g)]
+        else:
+            line.append((w, g))
+    if line:
+        lines.append(line)
+    return lines
+
+
+def _draw_rich(draw, lines, font, y, lh, color=WHITE, center=True, x0=90):
+    space = draw.textlength(" ", font=font)
+    for line in lines:
+        width = sum(draw.textlength(w, font=font) for w, _ in line) + space * (len(line) - 1)
+        x = (W - width) / 2 if center else x0
+        for w, g in line:
+            draw.text((x, y), w, font=font, fill=GOLD if g else color)
+            x += draw.textlength(w, font=font) + space
+        y += lh
+    return y
+
+
+def _fit_rich(draw, text, font_path, sizes, max_w, max_h, upper=False, lh_k=1.12, weight=None):
+    toks = _tokens(text.upper() if upper else text)
+    for size in sizes:
+        font = _font(font_path, size, weight)
+        lines = _wrap_tokens(draw, toks, font, max_w)
+        lh = int(size * lh_k)
+        if lh * len(lines) <= max_h:
+            return font, lines, lh
+    return font, lines, lh
+
+
+def _dots(draw, idx, total, y):
+    gap, r = 26, 6
+    x = W / 2 - gap * (total - 1) / 2
+    for i in range(total):
+        c = GOLD if i == idx else (70, 64, 54)
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=c)
+        x += gap
+
+
+def _kicker(draw, text, y):
+    if not text:
+        return
+    f = _font(FONT_BODY, 30, 700)
+    t = " ".join(text.upper())  # letter-spaced
+    tw = draw.textlength(t, font=f)
+    draw.text(((W - tw) / 2, y), t, font=f, fill=GOLD)
+
+
+def _name_card(post, size):
+    block = Image.new("RGB", size, (26, 22, 17))
+    d = ImageDraw.Draw(block)
+    name = post.get("figure", "").upper()
+    f = _font(FONT_HEAD, 96)
+    d.text(((size[0] - d.textlength(name, font=f)) / 2, size[1] / 2 - 60), name, font=f, fill=(90, 78, 58))
+    return block
+
+
+def _photo_for(post, photos, idx):
+    if photos and idx < len(photos) and photos[idx] and Path(photos[idx]).exists():
+        return Image.open(photos[idx]), (0.5, 0.35)
+    if photos and photos[0] and Path(photos[0]).exists():   # re-use the portrait, different crop
+        return Image.open(photos[0]), [(0.5, 0.3), (0.5, 0.15), (0.5, 0.6), (0.3, 0.3), (0.7, 0.3)][idx % 5]
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        p = PHOTOS_DIR / f"{post['id']}.{ext}"
+        if p.exists():
+            return Image.open(p), [(0.5, 0.3), (0.5, 0.15), (0.5, 0.6), (0.3, 0.3), (0.7, 0.3)][idx % 5]
+    return None, None
+
+
+def cover2(post, photos, total):
+    img = Image.new("RGB", (W, H), BG2)
+    ph = 930
+    photo, c = _photo_for(post, photos, 0)
+    block = grade_photo(photo, (W, ph), c) if photo else _name_card(post, (W, ph))
+    img.paste(_fade_to_bg(block, 0.62), (0, 0))
+    img = _vignette(img)
+    d = ImageDraw.Draw(img)
+    kick = (post.get("kickers") or [""])[0]
+    _kicker(d, kick, ph - 120)
+    font, lines, lh = _fit_rich(d, post["slides"][0], FONT_HEAD, range(124, 56, -4), W - 120, 300, upper=True, lh_k=1.0)
+    top = ph - 60
+    _draw_rich(d, lines, font, top, lh)
+    sw = _font(FONT_BODY, 30, 700)
+    d.text((W - 90 - d.textlength("SWIPE  →", font=sw), H - 70), "SWIPE  →", font=sw, fill=GOLD)
+    d.text((90, H - 70), f"@{HANDLE}", font=_font(FONT_BODY, 28, 500), fill=GREY)
+    _dots(d, 0, total, H - 52)
+    return _grain(img, seed=hash(post["id"]) & 0xFFFF)
+
+
+def slide2(post, photos, idx, total):
+    img = Image.new("RGB", (W, H), BG2)
+    ph = 780
+    photo, c = _photo_for(post, photos, idx)
+    block = grade_photo(photo, (W, ph), c) if photo else _name_card(post, (W, ph))
+    img.paste(_fade_to_bg(block, 0.7), (0, 0))
+    img = _vignette(img)
+    d = ImageDraw.Draw(img)
+    kickers = post.get("kickers") or []
+    _kicker(d, kickers[idx] if idx < len(kickers) else "", ph - 10)
+    font, lines, lh = _fit_rich(d, post["slides"][idx], FONT_BODY, range(64, 34, -2), W - 160, 390, weight=700, lh_k=1.25)
+    block_h = lh * len(lines)
+    y = ph + 50 + (400 - block_h) // 2
+    _draw_rich(d, lines, font, y, lh)
+    d.text((90, H - 70), f"@{HANDLE}", font=_font(FONT_BODY, 28, 500), fill=GREY)
+    if idx < total - 1:
+        sw = _font(FONT_BODY, 30, 700)
+        d.text((W - 90 - d.textlength("→", font=sw), H - 70), "→", font=sw, fill=GOLD)
+    _dots(d, idx, total, H - 52)
+    return _grain(img, seed=idx + (hash(post["id"]) & 0xFF))
+
+
+def outro2(post, photos, total):
+    img = Image.new("RGB", (W, H), BG2)
+    photo, c = _photo_for(post, photos, 0)
+    if photo:
+        bg = grade_photo(photo, (W, H), (0.5, 0.25))
+        bg = ImageEnhance.Brightness(bg).enhance(0.42)
+        img.paste(_fade_to_bg(bg, 0.35), (0, 0))
+    img = _vignette(img)
+    d = ImageDraw.Draw(img)
+    from .settings import S
+    outro = (post.get("outro") or f"Now you know {post.get('figure', 'this name')}.").replace("*", "")
+    fo = _font(FONT_BODY, 46, 600)
+    lines_o = _wrap_tokens(d, _tokens(outro), fo, W - 180)
+    y = _draw_rich(d, lines_o, fo, 210, 60)
+    sig = S.get("signature") or "History forgot them. We won't."
+    a, _, b = sig.partition(". ")
+    sig_marked = f"{a}. *{b}*" if b else sig
+    font, lines, lh = _fit_rich(d, sig_marked, FONT_HEAD, range(124, 60, -4), W - 140, 330, upper=True, lh_k=1.0)
+    _draw_rich(d, lines, font, y + 40, lh)
+    _divider(d, 700)
+    f3, f4 = _font(FONT_HEAD, 60), _font(FONT_BODY, 36, 600)
+    if post.get("has_video"):
+        a, b = "▶  FULL STORY ON YOUTUBE", "LINK IN BIO"
+    else:
+        a, b = "WANT THE FULL VIDEO?", "COMMENT “VIDEO”"
+    for i, (t, f, col) in enumerate([(a, f3, WHITE), (b, f3, GOLD)]):
+        d.text(((W - d.textlength(t, font=f)) / 2, 770 + i * 80), t, font=f, fill=col)
+    for i, t in enumerate(["Share this so history remembers. ↗", f"Follow @{HANDLE} for more"]):
+        d.text(((W - d.textlength(t, font=f4)) / 2, 1010 + i * 62), t, font=f4, fill=WHITE if i == 0 else GREY)
+    _dots(d, total - 1, total, H - 52)
+    return _grain(img, seed=77)
+
+
+def render_post(post: dict, out_dir: Path | None = None, photos: list | None = None) -> list[Path]:
+    """Render every slide (1.jpg ...). photos: one picture path per slide (missing ones re-use the portrait)."""
     out_dir = out_dir or SLIDES_DIR / post["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    total = len(post["slides"]) + 1
-    images = [render_cover(post)]
-    images += [render_text_slide(post, i, total) for i in range(1, len(post["slides"]))]
-    images.append(render_follow_slide(post))
+    for old in out_dir.glob("*.jpg"):
+        old.unlink()
+    n = len(post["slides"])
+    total = n + 1
+    images = [cover2(post, photos, total)]
+    images += [slide2(post, photos, i, total) for i in range(1, n)]
+    images.append(outro2(post, photos, total))
     paths = []
     for i, im in enumerate(images, start=1):
         p = out_dir / f"{i}.jpg"
         im.save(p, "JPEG", quality=90)
         paths.append(p)
+    post["design"] = DESIGN
+    post["slide_count"] = len(paths)
     return paths

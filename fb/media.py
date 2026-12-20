@@ -79,9 +79,15 @@ def ken_burns(frames: int, w: int, h: int, seed: int, strength: float = 0.12) ->
     return f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps={FPS}"
 
 
-def music_track(prefer: Path | None = None) -> Path | None:
-    if prefer and prefer.exists():
-        return prefer
+def music_track(prefer: Path | str | None = None) -> Path | None:
+    """A track from assets/music. prefer = a path, or a mood: wonder | triumph | hope."""
+    if isinstance(prefer, str) and prefer:
+        for ext in (".mp3", ".m4a", ".wav"):
+            if (MUSIC_DIR / f"{prefer}{ext}").exists():
+                return MUSIC_DIR / f"{prefer}{ext}"
+        prefer = None
+    if prefer and Path(prefer).exists():
+        return Path(prefer)
     tracks = sorted(p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".aac", ".ogg"))
     return tracks[0] if tracks else None
 
@@ -149,8 +155,8 @@ def mix_audio(voice: Path | None, music: Path | None, total: float, out: Path,
     elif music:
         run([
             "-stream_loop", "-1", "-i", music, "-af",
-            f"aresample=48000,volume={music_vol * 3:.2f},atrim=0:{total:.3f},"
-            f"afade=t=in:d=1,afade=t=out:st={fade_out:.3f}:d=2.5",
+            f"aresample=48000,atrim=0:{total:.3f},loudnorm=I=-15:TP=-1.5:LRA=9,"
+            f"afade=t=in:d=0.4,afade=t=out:st={fade_out:.3f}:d=2.5",
             "-c:a", "aac", "-b:a", "192k", out,
         ])
     else:  # silence
