@@ -758,8 +758,10 @@
     "video": "reels/leavitt.mp4",
     "cover": "reels/leavitt-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "leavitt"
+    "status": "published",
+    "source": "leavitt",
+    "media_id": "18661252318042932",
+    "error": null
   },
   {
     "id": "stevens",
