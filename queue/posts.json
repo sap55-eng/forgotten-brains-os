@@ -1001,6 +1001,54 @@
     "source": "videos/tharp-mid-atlantic-ridge"
   },
   {
+    "id": "bose-2",
+    "type": "carousel",
+    "date": "2026-12-22",
+    "time": "12:30",
+    "figure": "Jagadish Chandra Bose",
+    "slides": [
+      "HE SENT WIRELESS SIGNALS THROUGH WALLS IN THE 1890S. THEN HE TURNED TO PLANTS.",
+      "Kolkata, 1880s–90s. Jagadish Chandra Bose taught at Presidency College on a lower salary than his British colleagues. He reportedly refused pay for three years in protest while building his own instruments. Principle, with a price tag.",
+      "By the mid-1890s he could generate very short electromagnetic waves and send them from one room to another, through walls. Reportedly, they rang a bell and ignited gunpowder remotely. Wireless worked. So who would claim it?",
+      "Patents and a race to market were the obvious next step. But Bose reportedly believed science should be shared, and later moved on to studying how plants respond to stimuli. Wireless became others' fortune; his name faded from the wireless story.",
+      "He did take out one patent, a US patent granted in 1904 for a detector using a galena crystal: an early semiconductor device. Nevill Mott reportedly said Bose was at least 60 years ahead of his time. And what did his plant experiments really find?"
+    ],
+    "caption": "He sent wireless signals through walls in the 1890s. Then he turned to plants.\nJagadish Chandra Bose built his own instruments, protested unequal pay, and reportedly preferred sharing knowledge to profit.\nOne crystal detector he patented points to the semiconductor age.\nWhich forgotten idea do you think was most ahead of its time?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#JagadishChandraBose",
+      "#HistoryOfScience",
+      "#Physics",
+      "#UntoldHistory",
+      "#ScienceHistory"
+    ],
+    "sources": [
+      {
+        "name": "Encyclopaedia Britannica: Jagadish Chandra Bose",
+        "url": "https://www.britannica.com/biography/Jagadish-Chandra-Bose"
+      },
+      {
+        "name": "IEEE Milestone: First Millimeter-wave Communication Experiments by J.C. Bose, 1894-1896",
+        "url": "https://ethw.org/Milestones:First_Millimeter-wave_Communication_Experiments_by_J.C._Bose,_1894-1896"
+      }
+    ],
+    "picture_query": "Jagadish Chandra Bose portrait Wikimedia Commons",
+    "factcheck": [
+      "Slide 2: Removed 'His career was on the line.' It is dramatic and not documented. Replaced with a neutral line. The pay protest is well documented: Indian faculty were reportedly paid less than British colleagues, and Bose reportedly refused his salary for three years until he was granted full pay. I kept 'reportedly'.",
+      "Slide 3: Kept the through-walls, bell and gunpowder claims, which come from his 1895 Calcutta demonstration and are documented. Changed 'detect them across a room' to 'send them from one room to another', which is closer to the documented demonstration. The claims remain flagged as 'reportedly'.",
+      "Slide 4: 'Everyone expected patents and a race to market' was an exaggeration, so it was softened. 'Bose reportedly believed science should be shared' is kept with its hedge. Changed 'his name faded' to 'his name faded from the wireless story' because the claim is vague and interpretive. Dated the move to plants to roughly 1900 by saying 'later'.",
+      "Slide 5: Specified that the 1904 patent was a US patent (US 755,840, granted 1904, for a detector for electrical disturbances). Completed the Mott attribution to 'ahead of his time' as it is usually quoted, still marked 'reportedly'.",
+      "Caption: 'chose sharing over profit' stated Bose's motive as fact. Changed it to 'reportedly' because his motives are known mainly from later accounts, and he did patent one detector. Otherwise the caption is consistent with the corrected slides.",
+      "Central twist checked: wireless pioneer who largely avoided patents, moved to plant science, and whose galena detector anticipated semiconductor devices. This is true, so no rewrite was needed. Sources and URLs left unchanged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_search": 2,
+    "photo_credit": "The Birth Centenary Committee, printed by P.C. Ray, Public domain (https://commons.wikimedia.org/wiki/File:J.C.Bose.JPG)",
+    "slide_count": 6
+  },
+  {
     "id": "dantzig",
     "date": "2026-12-22",
     "figure": "George Dantzig",
@@ -1096,6 +1144,29 @@
     "approved": true,
     "status": "draft",
     "source": "videos/tharp-mid-atlantic-ridge"
+  },
+  {
+    "id": "bose-2-reel",
+    "type": "reel",
+    "date": "2026-12-23",
+    "time": "09:30",
+    "figure": "Jagadish Chandra Bose",
+    "caption": "He sent wireless signals through walls in the 1890s. Then he turned to plants.\nJagadish Chandra Bose built his own instruments, protested unequal pay, and reportedly preferred sharing knowledge to profit.\nOne crystal detector he patented points to the semiconductor age.\nWhich forgotten idea do you think was most ahead of its time?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#JagadishChandraBose",
+      "#HistoryOfScience",
+      "#Physics",
+      "#UntoldHistory",
+      "#ScienceHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "video": "reels/bose-2.mp4",
+    "cover": "reels/bose-2-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "bose-2"
   },
   {
     "id": "dantzig-reel",
