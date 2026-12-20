@@ -832,8 +832,10 @@
     "video": "reels/wu.mp4",
     "cover": "reels/wu-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "wu"
+    "status": "published",
+    "source": "wu",
+    "media_id": "18134742265771023",
+    "error": null
   },
   {
     "id": "anning-reel",
