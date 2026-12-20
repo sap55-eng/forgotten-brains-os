@@ -806,11 +806,13 @@
       "Caption: removed 'just as her field was taking off', a vague, undocumented framing. Replaced it with the documented fact that she died in 1912 at 50."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "Carnegie Institution of Washington (according to the back of the photograph, visible at the download page)\n\nRestored by , Public domain (https://commons.wikimedia.org/wiki/File:Nettie_Maria_Stevens.jpg)",
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18113251298199475",
+    "error": null
   },
   {
     "id": "wu-reel",
