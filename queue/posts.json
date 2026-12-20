@@ -736,7 +736,9 @@
     "approved": true,
     "status": "draft",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Marcus Ingram (CC BY 3.0); Carbonmoon (CC BY-SA 4.0); Carbonmoon (CC BY-SA 4.0); Simon Harriyott from Uckfield, England (CC BY 2.0)",
+    "design": 2
   },
   {
     "id": "leavitt-reel",
@@ -860,7 +862,8 @@
     "cover": "reels/anning-cover.jpg",
     "approved": true,
     "status": "draft",
-    "source": "anning"
+    "source": "anning",
+    "photo_credits": "Photos: Wikimedia Commons — Marcus Ingram (CC BY 3.0); Carbonmoon (CC BY-SA 4.0); Carbonmoon (CC BY-SA 4.0); Simon Harriyott from Uckfield, England (CC BY 2.0)"
   },
   {
     "id": "johnson",
@@ -888,7 +891,9 @@
     "approved": true,
     "status": "draft",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Photo from www.lukeford.net (CC BY-SA 2.5)",
+    "design": 2
   },
   {
     "id": "stevens-reel",
@@ -958,7 +963,9 @@
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "Unknown, Public domain (https://commons.wikimedia.org/wiki/File:Takaki_Kanehiro.jpg)",
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "design": 2
   },
   {
     "id": "tharp-mid-atlantic-ridge-short1",
@@ -1052,7 +1059,9 @@
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "The Birth Centenary Committee, printed by P.C. Ray, Public domain (https://commons.wikimedia.org/wiki/File:J.C.Bose.JPG)",
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)",
+    "design": 2
   },
   {
     "id": "dantzig",
@@ -1080,7 +1089,9 @@
     "approved": true,
     "status": "draft",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)",
+    "design": 2
   },
   {
     "id": "johnson-reel",
@@ -1103,7 +1114,8 @@
     "cover": "reels/johnson-cover.jpg",
     "approved": true,
     "status": "draft",
-    "source": "johnson"
+    "source": "johnson",
+    "photo_credits": "Photos: Wikimedia Commons — Photo from www.lukeford.net (CC BY-SA 2.5)"
   },
   {
     "id": "takaki-reel",
@@ -1126,7 +1138,8 @@
     "cover": "reels/takaki-cover.jpg",
     "approved": true,
     "status": "draft",
-    "source": "takaki"
+    "source": "takaki",
+    "photo_credits": "Photos: Wikimedia Commons (public domain)"
   },
   {
     "id": "tharp-mid-atlantic-ridge-short3",
@@ -1172,7 +1185,8 @@
     "cover": "reels/bose-2-cover.jpg",
     "approved": true,
     "status": "draft",
-    "source": "bose-2"
+    "source": "bose-2",
+    "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)"
   },
   {
     "id": "dantzig-reel",
@@ -1195,6 +1209,7 @@
     "cover": "reels/dantzig-cover.jpg",
     "approved": true,
     "status": "draft",
-    "source": "dantzig"
+    "source": "dantzig",
+    "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)"
   }
 ]
