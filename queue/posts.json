@@ -734,11 +734,13 @@
       "#HistoryFacts"
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "error": null,
     "slide_count": 6,
     "photo_credits": "Photos: Wikimedia Commons — Marcus Ingram (CC BY 3.0); Carbonmoon (CC BY-SA 4.0); Carbonmoon (CC BY-SA 4.0); Simon Harriyott from Uckfield, England (CC BY 2.0)",
-    "design": 2
+    "design": 2,
+    "media_id": "18093115241707999",
+    "published_at": "2026-12-20T18:00+00:00"
   },
   {
     "id": "leavitt-reel",
