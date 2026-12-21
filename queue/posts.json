@@ -894,11 +894,13 @@
     "video_url": "https://youtu.be/h23L2jRSQZk",
     "video_title": "NASA Trusted Her More Than Computers",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "error": null,
     "slide_count": 6,
     "photo_credits": "Photos: Wikimedia Commons — Photo from www.lukeford.net (CC BY-SA 2.5)",
-    "design": 2
+    "design": 2,
+    "media_id": "18125208712955737",
+    "published_at": "2026-12-21T19:12+00:00"
   },
   {
     "id": "stevens-reel",
