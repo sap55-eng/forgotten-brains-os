@@ -967,13 +967,16 @@
       "Checked and kept: Takaki's London training, his protein-deficiency theory (wrong), the 1884 Tsukuba voyage, the Navy adopting the diet, the Army keeping polished rice, the 'reportedly' on Russo-Japanese War deaths, and the 1929 Nobel going to Eijkman and Hopkins rather than Takaki. The closing question stays a question and does not assert a contested 'first isolation' claim."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "Unknown, Public domain (https://commons.wikimedia.org/wiki/File:Takaki_Kanehiro.jpg)",
     "slide_count": 6,
     "photo_credits": "Photos: Wikimedia Commons (public domain)",
-    "design": 2
+    "design": 2,
+    "media_id": "18123121700104883",
+    "error": null,
+    "published_at": "2026-12-21T12:01+00:00"
   },
   {
     "id": "tharp-mid-atlantic-ridge-short1",
