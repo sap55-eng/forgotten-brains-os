@@ -992,8 +992,11 @@
     "video": "reels/tharp-mid-atlantic-ridge-short1.mp4",
     "cover": "reels/tharp-mid-atlantic-ridge-short1-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/tharp-mid-atlantic-ridge"
+    "status": "published",
+    "source": "videos/tharp-mid-atlantic-ridge",
+    "media_id": "17899206264435974",
+    "error": null,
+    "published_at": "2026-12-21T10:22+00:00"
   },
   {
     "id": "tharp-mid-atlantic-ridge-short2",
