@@ -1026,8 +1026,11 @@
     "video": "reels/tharp-mid-atlantic-ridge-short2.mp4",
     "cover": "reels/tharp-mid-atlantic-ridge-short2-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/tharp-mid-atlantic-ridge"
+    "status": "published",
+    "source": "videos/tharp-mid-atlantic-ridge",
+    "media_id": "18101447492129513",
+    "error": null,
+    "published_at": "2026-12-21T20:59+00:00"
   },
   {
     "id": "bose-2",
