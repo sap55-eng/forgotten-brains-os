@@ -1191,6 +1191,78 @@
     "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)"
   },
   {
+    "id": "chandrasekhar",
+    "type": "carousel",
+    "date": "2026-12-23",
+    "time": "19:00",
+    "figure": "Subrahmanyan Chandrasekhar",
+    "slides": [
+      "THE TEEN WHO WEIGHED *DYING STARS*",
+      "1930: a 19-year-old sails from India to England, working out on board how a *star* can die.",
+      "His answer: a dead star's core heavier than about *1.4 Suns* can't settle quietly. Something far stranger awaits it.",
+      "In 1935, aged 24, he shared it in London. Arthur Eddington, one of astronomy's biggest names, publicly *ridiculed* it. Who was right?",
+      "Nature sided with him. The \"Chandrasekhar limit\" now helps explain exploding stars and black holes. Nobel Prize: *1983*."
+    ],
+    "caption": "The teen who weighed dying stars.\nHe worked out his big idea on a ship at 19.\nNASA's Chandra X-ray Observatory, launched in 1999, is named after him.\nHis uncle, C. V. Raman, also won a Nobel Prize.\nIf you could name a telescope after anyone, who would it be?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#Astronomy",
+      "#Space",
+      "#BlackHoles",
+      "#HistoryOfScience",
+      "#AheadOfTheirTime"
+    ],
+    "sources": [
+      {
+        "name": "The Nobel Prize: Subrahmanyan Chandrasekhar, Biographical",
+        "url": "https://www.nobelprize.org/prizes/physics/1983/chandrasekhar/biographical/"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Subrahmanyan Chandrasekhar",
+        "url": "https://www.britannica.com/biography/Subrahmanyan-Chandrasekhar"
+      }
+    ],
+    "picture_query": "Subrahmanyan Chandrasekhar portrait",
+    "pictures": [
+      "Subrahmanyan Chandrasekhar portrait",
+      "Ocean liner 1930s",
+      "White dwarf Sirius B",
+      "Arthur Eddington portrait",
+      "Chandra X-ray Observatory"
+    ],
+    "kickers": [
+      "AHEAD OF HIS TIME",
+      "AT SEA, 1930",
+      "THE IDEA",
+      "LONDON, 1935",
+      "THE VERDICT"
+    ],
+    "outro": "The sky finally agreed with him.",
+    "mood": "triumph",
+    "hooks": [
+      "THE TEEN WHO WEIGHED DYING STARS",
+      "HE DID STAR MATH AT SEA",
+      "A GIANT OF ASTRONOMY WAS WRONG",
+      "THE STAR LIMIT BORN ON A SHIP",
+      "HOW HEAVY CAN A DEAD STAR BE?"
+    ],
+    "series": "Ahead of Their Time - ideas that were rejected, then proven right",
+    "factcheck": [
+      "Slide 3 (\"any star heavier than about 1.4 Suns can't fade quietly\") was inaccurate. The Chandrasekhar limit applies to the mass of a white dwarf, the star's collapsed remnant, not to the star's total mass. Many stars heavier than 1.4 Suns shed mass and still end as white dwarfs. Rewrote it as: a dead star's core heavier than about 1.4 Suns cannot settle into a quiet white dwarf.",
+      "Hook \"48 YEARS TO PROVE HIM RIGHT\" was dubious. The 1935 to 1983 gap is the time to his Nobel Prize, which is recognition, not a proof date. His work was also dated 1930-31, not 1935. Replaced it with a fully true hook.",
+      "Hook \"ASTRONOMY'S BIGGEST NAME WAS WRONG\" and the matching phrase in slide 4 relied on an unmeasurable superlative. Eddington was very prominent, but \"biggest\" is a judgment call. Softened both to \"a giant of astronomy\" and \"one of astronomy's biggest names\".",
+      "Hook \"WHAT DOES A STAR WEIGH BEFORE DEATH?\" was slightly misleading, since the limit concerns the mass of the remnant. Changed it to \"HOW HEAVY CAN A DEAD STAR BE?\".",
+      "Slide 2 \"how a star dies\" was loosened to \"how a star can die\" to match what he actually calculated, the fate of white dwarf matter.",
+      "Checked and kept as accurate: the 1930 voyage at age 19; the 1935 London talk at age 24 (Royal Astronomical Society, January 1935); Eddington's public attack on the idea; the 1983 Nobel Prize; the Chandra X-ray Observatory launched in 1999 and named after him; C. V. Raman as his uncle (a Nobel laureate, 1930); both source URLs."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
     "id": "dantzig-reel",
     "type": "reel",
     "slot": "noon",
@@ -1213,5 +1285,317 @@
     "status": "draft",
     "source": "dantzig",
     "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)"
+  },
+  {
+    "id": "mcclintock",
+    "type": "carousel",
+    "date": "2026-12-23",
+    "time": "12:30",
+    "figure": "Barbara McClintock",
+    "slides": [
+      "WHAT IF GENES *COULD JUMP*?",
+      "Cold Spring Harbor, 1940s. Barbara McClintock studied speckled corn kernels and saw a pattern the textbooks *couldn't explain*.",
+      "Her answer: some pieces of DNA *jump*. They hop along the chromosomes, switching other genes on and off.",
+      "1951: she presented it, and many colleagues were puzzled. Genes were supposed to stay put. Years later, other labs found *jumping DNA* too. Then came Stockholm.",
+      "Nobel Prize, 1983, at 81, won alone. Jumping DNA and its relics make up *nearly half* of your genome."
+    ],
+    "caption": "What if genes could jump?\nBarbara McClintock saw DNA jump in corn in the 1940s, when genes were thought to stay put.\nShe won the 1983 Nobel Prize in Physiology or Medicine, alone, at 81.\nJumping DNA and its relics make up nearly half of your genome.\nWhat's the longest you've waited to be proven right?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#BarbaraMcClintock",
+      "#WomenInScience",
+      "#Genetics",
+      "#ScienceHistory",
+      "#AheadOfTheirTime"
+    ],
+    "sources": [
+      {
+        "name": "Nobel Prize: Barbara McClintock Facts",
+        "url": "https://www.nobelprize.org/prizes/medicine/1983/mcclintock/facts/"
+      },
+      {
+        "name": "NLM Profiles in Science: The Barbara McClintock Papers",
+        "url": "https://profiles.nlm.nih.gov/spotlight/ll"
+      }
+    ],
+    "picture_query": "Barbara McClintock portrait",
+    "pictures": [
+      "Barbara McClintock portrait",
+      "Cold Spring Harbor Laboratory",
+      "Indian corn maize kernels",
+      "Barbara McClintock microscope",
+      "Barbara McClintock 1983 Nobel"
+    ],
+    "kickers": [
+      "BARBARA McCLINTOCK",
+      "NEW YORK, 1940s",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "She was right. Corn knew first.",
+    "mood": "triumph",
+    "hooks": [
+      "WHAT IF GENES COULD JUMP?",
+      "SHE WON THE NOBEL ALONE AT 81",
+      "81 YEARS OLD. FINALLY HONORED.",
+      "THE WOMAN WHO WATCHED CORN",
+      "THE DNA THAT WOULDN'T STAY PUT"
+    ],
+    "series": "Ahead of Their Time - ideas that were rejected, then proven right",
+    "factcheck": [
+      "Slide 0 / hook 'SHE WAITED 32 YEARS' (also in the caption): the number depends on the start date. 1951 (her Cold Spring Harbor symposium talk) to 1983 is 32, but she reported transposition work earlier, and she was honoured during the gap (National Academy of Sciences in 1944, National Medal of Science in 1970). 'Waited' is too loose to be fully true, so I replaced the hook with the fully true 'WHAT IF GENES COULD JUMP?' from the hooks list and rewrote the caption opener to match.",
+      "Hooks list: removed '32 YEARS' and replaced it with 'SHE WON THE NOBEL ALONE AT 81', which is documented. Changed '81 YEARS OLD. FINALLY RIGHT.' to '...FINALLY HONORED.' because she was right all along; what came late was the recognition.",
+      "Slide 3: '1951: colleagues were puzzled' is a well-documented reaction to her 1951 symposium talk, but I made it explicitly about that talk and softened it to 'many colleagues'. 'Other labs found jumping DNA too' is true (mobile elements in bacteria, from the late 1960s onward).",
+      "Slide 4: 'Jumping DNA fills nearly half of your genome' is imprecise. Transposable elements and their mostly inactive ancient remnants make up about 45% of the human genome, so the wording now says 'and its relics make up'.",
+      "Caption: removed 'In 1945 she became the first woman president of the Genetics Society of America'. The year is shaky (she was elected in 1944 and held the office in 1945) and neither listed source clearly confirms it, so I cut it rather than risk it. The caption's final line was reworded to match the new opener.",
+      "Checked and left unchanged: Cold Spring Harbor in the 1940s, speckled maize kernels, DNA elements moving and switching genes on and off, the 1983 Nobel Prize in Physiology or Medicine at age 81 awarded to her alone, and the sources."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — AdmOxalate (CC BY 3.0); inkknife_2000 (7.5 million views +) (CC BY-SA 2.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "bellburnell",
+    "type": "carousel",
+    "date": "2026-12-24",
+    "time": "19:00",
+    "figure": "Jocelyn Bell Burnell",
+    "slides": [
+      "A STRANGE SIGNAL. EVERY *1.3 SECONDS.*",
+      "Cambridge, 1967. Jocelyn Bell, 24, helped build a *field of wires* to hear space. Then one chart looked wrong.",
+      "The beat was so exact, her team joked *little green men*. The truth: a collapsed star, spinning like a lighthouse.",
+      "The 1974 Nobel went to her supervisor, not her. Decades later she won $3 million and *gave it all away*.",
+      "Pulsars now point to *our address* on the Pioneer plaques, drifting through space. Her gift funds the next discoverers."
+    ],
+    "caption": "A strange signal. Every 1.3 seconds.\nJocelyn Bell was a 24-year-old PhD student when she spotted it on a paper chart.\nIn 2018 she donated her entire $3 million prize to fund physics scholarships for women, refugees and under-represented ethnic minorities.\nIf you picked up a signal like that, what would you guess it was?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WomenInScience",
+      "#Astronomy",
+      "#Pulsars",
+      "#JocelynBellBurnell",
+      "#HistoryOfScience"
+    ],
+    "sources": [
+      {
+        "name": "Jocelyn Bell Burnell (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell"
+      },
+      {
+        "name": "The Nobel Prize in Physics 1974",
+        "url": "https://www.nobelprize.org/prizes/physics/1974/summary/"
+      },
+      {
+        "name": "Pioneer plaque (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pioneer_plaque"
+      }
+    ],
+    "picture_query": "Jocelyn Bell Burnell portrait",
+    "pictures": [
+      "Jocelyn Bell Burnell portrait",
+      "Mullard Radio Astronomy Observatory",
+      "Pulsar",
+      "Antony Hewish",
+      "Pioneer plaque"
+    ],
+    "kickers": [
+      "THE SIGNAL",
+      "CAMBRIDGE, 1967",
+      "THE DISCOVERY",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "She found the sky's heartbeat.",
+    "mood": "triumph",
+    "hooks": [
+      "A STRANGE SIGNAL. EVERY 1.3 SECONDS.",
+      "SHE GAVE AWAY $3 MILLION",
+      "THE SCRUFF THAT CHANGED ASTRONOMY",
+      "THE STUDENT WHO FOUND PULSARS",
+      "WHO WAS TICKING IN SPACE?"
+    ],
+    "series": "Women History Overlooked",
+    "factcheck": [
+      "Caption: the 2018 Breakthrough Prize money went to the Institute of Physics for students who are women, from under-represented ethnic minorities, or refugees. 'Under-represented students' was too vague, so I made it precise.",
+      "All other claims checked out and were left as they were: the ~1.33 s pulse period (so '1.3 seconds' is accurate), Bell aged 24 in 1967, the wire array she helped build, the 'little green men' joke (LGM-1), the rotating neutron star explanation, the 1974 Nobel going to Hewish (shared with Ryle) and not to her, the $3 million 2018 Special Breakthrough Prize given away in full, and the Pioneer plaque's pulsar map locating the Sun."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Launch_of_IYA_2009,_Paris_-_Grygar,_Bell (CC BY-SA 3.0); Cmglee (CC BY-SA 3.0); Rickie97 (CC BY-SA 4.0); Willy Pragher (CC BY 3.0 de)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "chandrasekhar-reel",
+    "type": "reel",
+    "date": "2026-12-24",
+    "time": "09:30",
+    "figure": "Subrahmanyan Chandrasekhar",
+    "caption": "The teen who weighed dying stars.\nHe worked out his big idea on a ship at 19.\nNASA's Chandra X-ray Observatory, launched in 1999, is named after him.\nHis uncle, C. V. Raman, also won a Nobel Prize.\nIf you could name a telescope after anyone, who would it be?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#Astronomy",
+      "#Space",
+      "#BlackHoles",
+      "#HistoryOfScience",
+      "#AheadOfTheirTime"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "video": "reels/chandrasekhar.mp4",
+    "cover": "reels/chandrasekhar-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "chandrasekhar"
+  },
+  {
+    "id": "mcclintock-reel",
+    "type": "reel",
+    "date": "2026-12-24",
+    "time": "16:30",
+    "figure": "Barbara McClintock",
+    "caption": "What if genes could jump?\nBarbara McClintock saw DNA jump in corn in the 1940s, when genes were thought to stay put.\nShe won the 1983 Nobel Prize in Physiology or Medicine, alone, at 81.\nJumping DNA and its relics make up nearly half of your genome.\nWhat's the longest you've waited to be proven right?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#BarbaraMcClintock",
+      "#WomenInScience",
+      "#Genetics",
+      "#ScienceHistory",
+      "#AheadOfTheirTime"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — AdmOxalate (CC BY 3.0); inkknife_2000 (7.5 million views +) (CC BY-SA 2.0)",
+    "video": "reels/mcclintock.mp4",
+    "cover": "reels/mcclintock-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "mcclintock"
+  },
+  {
+    "id": "noether",
+    "type": "carousel",
+    "date": "2026-12-24",
+    "time": "12:30",
+    "figure": "Emmy Noether",
+    "slides": [
+      "SHE SOLVED EINSTEIN'S *PUZZLE*",
+      "Göttingen, 1915. Emmy Noether, 33, has *no salary* and no title. Yet top mathematicians call her in to crack a puzzle in Einstein's theory.",
+      "In 1918 she proved a *hidden link*: every continuous symmetry in nature secretly guarantees a quantity that never changes.",
+      "Expected: an answer about relativity. Instead she found a *law behind the laws*, while still unpaid.",
+      "Physicists still use her theorem to build theories of particles and the universe. Einstein called her a creative mathematical *genius*."
+    ],
+    "caption": "She solved Einstein's puzzle.\nIn 1918, Emmy Noether proved that every continuous symmetry in nature comes with something that never changes, such as energy.\nHer early lectures were advertised under a colleague's name, because she wasn't allowed to be listed.\nEinstein praised her in The New York Times in 1935.\nHad you heard her name before today?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EmmyNoether",
+      "#WomenInSTEM",
+      "#HistoryOfScience",
+      "#Physics",
+      "#Mathematics"
+    ],
+    "sources": [
+      {
+        "name": "MacTutor: Emmy Amalie Noether",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Emmy Noether",
+        "url": "https://www.britannica.com/biography/Emmy-Noether"
+      }
+    ],
+    "picture_query": "Emmy Noether portrait",
+    "pictures": [
+      "Emmy Noether portrait",
+      "Göttingen University mathematical institute",
+      "Noether's theorem",
+      "Albert Einstein 1921 portrait",
+      "ATLAS detector Large Hadron Collider"
+    ],
+    "kickers": [
+      "EMMY NOETHER",
+      "GÖTTINGEN, 1915",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Her law still holds.",
+    "mood": "triumph",
+    "hooks": [
+      "SHE SOLVED EINSTEIN'S PUZZLE",
+      "THE UNPAID GENIUS OF GÖTTINGEN",
+      "ONE THEOREM BEHIND MODERN PHYSICS",
+      "WHO CRACKED EINSTEIN'S ENERGY PROBLEM?",
+      "THE WOMAN EINSTEIN PRAISED"
+    ],
+    "series": "Women History Overlooked",
+    "factcheck": [
+      "Slide 2 and the caption said 'every symmetry'. Noether's first theorem covers continuous symmetries only, so I changed it to 'every continuous symmetry'.",
+      "Slide 3 had the same imprecision, and I made the same fix there.",
+      "Slide 4 said 'Expected: a small fix to Einstein's math'. That expectation is not documented. Hilbert and Klein invited her to Göttingen to help with open questions in general relativity, including energy conservation. I reworded the head fake to 'an answer about relativity' without the invented expectation.",
+      "Slide 5 said her theorem is used to build theories of 'particles, light and the universe'. I narrowed it to the safer 'particles and the universe'. I also changed Einstein's praise to the documented wording from his 1935 New York Times tribute, 'creative mathematical genius'.",
+      "The hook 'SHE SOLVED EINSTEIN'S PUZZLE' is substantively true: her 1918 paper resolved the energy-conservation problem in general relativity. So the hook stays.",
+      "Verified and unchanged: Göttingen in 1915, her age of 33, no salary or title, the 1918 theorem, the lectures advertised under Hilbert's name, and Einstein's praise in The New York Times in 1935."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — L3erdnik (CC BY-SA 4.0); VasuVR (CC BY 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "bellburnell-reel",
+    "type": "reel",
+    "date": "2026-12-25",
+    "time": "09:30",
+    "figure": "Jocelyn Bell Burnell",
+    "caption": "A strange signal. Every 1.3 seconds.\nJocelyn Bell was a 24-year-old PhD student when she spotted it on a paper chart.\nIn 2018 she donated her entire $3 million prize to fund physics scholarships for women, refugees and under-represented ethnic minorities.\nIf you picked up a signal like that, what would you guess it was?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WomenInScience",
+      "#Astronomy",
+      "#Pulsars",
+      "#JocelynBellBurnell",
+      "#HistoryOfScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Launch_of_IYA_2009,_Paris_-_Grygar,_Bell (CC BY-SA 3.0); Cmglee (CC BY-SA 3.0); Rickie97 (CC BY-SA 4.0); Willy Pragher (CC BY 3.0 de)",
+    "video": "reels/bellburnell.mp4",
+    "cover": "reels/bellburnell-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "bellburnell"
+  },
+  {
+    "id": "noether-reel",
+    "type": "reel",
+    "date": "2026-12-25",
+    "time": "16:30",
+    "figure": "Emmy Noether",
+    "caption": "She solved Einstein's puzzle.\nIn 1918, Emmy Noether proved that every continuous symmetry in nature comes with something that never changes, such as energy.\nHer early lectures were advertised under a colleague's name, because she wasn't allowed to be listed.\nEinstein praised her in The New York Times in 1935.\nHad you heard her name before today?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EmmyNoether",
+      "#WomenInSTEM",
+      "#HistoryOfScience",
+      "#Physics",
+      "#Mathematics"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — L3erdnik (CC BY-SA 4.0); VasuVR (CC BY 4.0)",
+    "video": "reels/noether.mp4",
+    "cover": "reels/noether-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "noether"
   }
 ]
