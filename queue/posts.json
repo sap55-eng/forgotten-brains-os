@@ -863,9 +863,12 @@
     "video": "reels/anning.mp4",
     "cover": "reels/anning-cover.jpg",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "source": "anning",
-    "photo_credits": "Photos: Wikimedia Commons — Marcus Ingram (CC BY 3.0); Carbonmoon (CC BY-SA 4.0); Carbonmoon (CC BY-SA 4.0); Simon Harriyott from Uckfield, England (CC BY 2.0)"
+    "photo_credits": "Photos: Wikimedia Commons — Marcus Ingram (CC BY 3.0); Carbonmoon (CC BY-SA 4.0); Carbonmoon (CC BY-SA 4.0); Simon Harriyott from Uckfield, England (CC BY 2.0)",
+    "media_id": "18130633382297413",
+    "error": null,
+    "published_at": "2026-12-21T11:10+00:00"
   },
   {
     "id": "johnson",
