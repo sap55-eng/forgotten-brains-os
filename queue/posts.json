@@ -1132,9 +1132,12 @@
     "video": "reels/johnson.mp4",
     "cover": "reels/johnson-cover.jpg",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "source": "johnson",
-    "photo_credits": "Photos: Wikimedia Commons — Photo from www.lukeford.net (CC BY-SA 2.5)"
+    "photo_credits": "Photos: Wikimedia Commons — Photo from www.lukeford.net (CC BY-SA 2.5)",
+    "media_id": "17921982033264327",
+    "error": null,
+    "published_at": "2026-12-22T11:03+00:00"
   },
   {
     "id": "takaki-reel",
