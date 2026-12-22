@@ -1074,13 +1074,16 @@
       "Central twist checked: wireless pioneer who largely avoided patents, moved to plant science, and whose galena detector anticipated semiconductor devices. This is true, so no rewrite was needed. Sources and URLs left unchanged."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "The Birth Centenary Committee, printed by P.C. Ray, Public domain (https://commons.wikimedia.org/wiki/File:J.C.Bose.JPG)",
     "slide_count": 6,
     "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)",
-    "design": 2
+    "design": 2,
+    "media_id": "18107342336559235",
+    "error": null,
+    "published_at": "2026-12-22T11:59+00:00"
   },
   {
     "id": "dantzig",
