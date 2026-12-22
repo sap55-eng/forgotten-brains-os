@@ -1109,11 +1109,13 @@
     "video_url": "https://youtu.be/A7xqo8RN-Oc",
     "video_title": "He Solved NASA’s Equation : And No One Noticed",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "error": null,
     "slide_count": 6,
     "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)",
-    "design": 2
+    "design": 2,
+    "media_id": "18124892569956936",
+    "published_at": "2026-12-22T19:16+00:00"
   },
   {
     "id": "johnson-reel",
