@@ -1156,9 +1156,12 @@
     "video": "reels/takaki.mp4",
     "cover": "reels/takaki-cover.jpg",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "source": "takaki",
-    "photo_credits": "Photos: Wikimedia Commons (public domain)"
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "media_id": "18382273081245969",
+    "error": null,
+    "published_at": "2026-12-22T09:08+00:00"
   },
   {
     "id": "tharp-mid-atlantic-ridge-short3",
