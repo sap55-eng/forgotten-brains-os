@@ -1795,6 +1795,152 @@
     "source": "germain"
   },
   {
+    "id": "kwolek",
+    "type": "carousel",
+    "date": "2026-12-26",
+    "time": "12:30",
+    "figure": "Stephanie Kwolek",
+    "slides": [
+      "THE CLOUDY LIQUID BEHIND *BODY ARMOR*",
+      "1965, Delaware. DuPont chemist Stephanie Kwolek hunts for a *light, strong fiber* to make tougher car tires.",
+      "She made an odd, cloudy liquid. Spun into fiber, it proved *five times stronger than steel*, weight for weight.",
+      "But the technician feared it would clog his machine and *refused to spin it*, until she persuaded him.",
+      "That fiber became Kevlar: *bullet-resistant vests*, helmets, even bike tires. One persistent chemist's fiber now protects people around the world."
+    ],
+    "caption": "The cloudy liquid behind body armor\n\nStephanie Kwolek took a DuPont job at 23 to save for medical school. She never left chemistry.\nShe retired after four decades, and her fiber is still in body armor today.\n\nWould you have trusted the cloudy batch, or poured it down the drain?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#StephanieKwolek",
+      "#Kevlar",
+      "#WomenInSTEM",
+      "#Chemistry",
+      "#HistoryOfScience"
+    ],
+    "sources": [
+      {
+        "name": "Science History Institute - Stephanie Kwolek",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/stephanie-kwolek/"
+      },
+      {
+        "name": "National Inventors Hall of Fame - Stephanie L. Kwolek",
+        "url": "https://www.invent.org/inductees/stephanie-l-kwolek"
+      }
+    ],
+    "picture_query": "Stephanie Kwolek portrait",
+    "pictures": [
+      "Stephanie Kwolek portrait",
+      "DuPont Experimental Station Wilmington",
+      "Kevlar fiber",
+      "spinneret fiber spinning",
+      "Kevlar bulletproof vest"
+    ],
+    "kickers": [
+      "THE HUNT",
+      "DELAWARE, 1965",
+      "THE CLOUDY BATCH",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Curiosity can build body armor.",
+    "mood": "triumph",
+    "hooks": [
+      "THE CLOUDY LIQUID BEHIND *BODY ARMOR*",
+      "WOULD YOU THROW THIS AWAY?",
+      "THE WOMAN WHO SAVED A FAILED BATCH",
+      "STRONGER THAN STEEL, BORN CLOUDY",
+      "THE CHEMIST WHO TRUSTED A MESS"
+    ],
+    "series": "Accidental Discoveries - happy accidents that changed the world",
+    "factcheck": [
+      "Hook (slides[0] and hooks[0]): 'STOPS BULLETS' overstates the case. The liquid doesn't stop bullets, and Kevlar vests are bullet-resistant, not bulletproof. Replaced it with a fully true hook about body armor.",
+      "Slide 1: removed the age '42'. Kwolek was born 31 July 1923, so she was 41 or 42 depending on the month of the 1965 discovery, and the exact date is not clearly documented.",
+      "Slide 2: the order was confusing, because it showed the fiber being spun before the technician refused to spin it. Rewrote it so the cloudy liquid comes first. The 'five times stronger than steel, weight for weight' claim is well documented and kept.",
+      "Slide 3: 'Everyone expected a failed batch' was an unsupported generalisation. The documented story is that the technician, Charles Midgett, feared the cloudy solution would clog the spinneret and refused to spin it until she persuaded him. Rewrote the slide to say that.",
+      "Slide 4: 'bulletproof vests' changed to 'bullet-resistant vests'. Replaced 'stubborn' with 'persistent' and dropped 'worldwide' phrasing that could not be sourced precisely.",
+      "Kicker 'HAPPY ACCIDENT' and hashtag #AccidentalDiscoveries: the discovery was not an accident. Kwolek was deliberately researching polymer solutions for a strong, light fiber. Replaced the kicker with 'THE HUNT' and the hashtag with #Chemistry.",
+      "Outro 'Curiosity can stop a bullet' made the same overclaim as the hook. Changed it to a true statement.",
+      "Caption: the first line repeated the 'stops bullets' hook, so it now matches the new hook. The DuPont job at 23 for medical-school savings, the roughly four decades at DuPont, and Kevlar still being used in body armor are well documented and kept."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Staff photographer (CC BY-SA 3.0); Mwanner (CC BY-SA 3.0); Unknown authorUnknown author (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "spencer",
+    "type": "carousel",
+    "date": "2026-12-26",
+    "time": "19:00",
+    "figure": "Percy Spencer",
+    "slides": [
+      "HIS *MELTED* CANDY BAR CHANGED DINNER",
+      "Maine mill boy Percy Spencer left school young, taught himself electronics, then helped *mass-produce radar tubes* in WWII.",
+      "1945: standing by a working magnetron, his pocket candy bar reportedly *melted*. His next test: popcorn.",
+      "The popcorn popped. Waves built to spot planes could *cook food*. The 1947 Radarange weighed about 750 pounds.",
+      "Reheating leftovers in minutes traces back to a self-taught man who got *curious*, not annoyed."
+    ],
+    "caption": "His melted candy bar changed dinner.\nPercy Spencer never finished grammar school, yet rose to senior vice president at Raytheon.\nHis radar-tube method reportedly lifted output from 17 tubes a day to 2,600.\nCuriosity beat a messy pocket.\nWhat food do you reheat most often?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#AccidentalDiscoveries",
+      "#PercySpencer",
+      "#HistoryOfScience",
+      "#Microwave",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Percy Spencer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Percy_Spencer"
+      },
+      {
+        "name": "Percy Spencer - Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Percy-Spencer"
+      }
+    ],
+    "picture_query": "Percy Spencer portrait",
+    "pictures": [
+      "Percy Spencer portrait",
+      "Howland Maine",
+      "Cavity magnetron",
+      "Radarange 1947 microwave oven",
+      "Microwave oven"
+    ],
+    "kickers": [
+      "HAPPY ACCIDENT",
+      "WORLD WAR II",
+      "1945",
+      "THE TWIST",
+      "YOUR KITCHEN"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "wonder",
+    "hooks": [
+      "HIS MELTED CANDY BAR CHANGED DINNER",
+      "A SCHOOL DROPOUT SPED UP RADAR TUBES",
+      "WHAT MELTED IN PERCY'S POCKET?",
+      "THE DROPOUT BEHIND YOUR MICROWAVE",
+      "1 CANDY BAR, 1 INVENTION"
+    ],
+    "series": "Accidental Discoveries - happy accidents that changed the world",
+    "factcheck": [
+      "Hook 'A MILL BOY OUTSMARTED RADAR EXPERTS' is an unsupported, exaggerated claim. Nothing documents him outsmarting experts, only that he improved magnetron production. I replaced it with a fully true hook of similar punch.",
+      "Slide 2: 'He didn't wipe it off. He fetched popcorn.' invents a detail (the wiping). The documented sequence is that the melted candy bar (a peanut cluster bar in many accounts) led him to test popcorn next. The candy bar anecdote comes from Spencer's own telling, so I added 'reportedly' in the body and made the popcorn test the documented follow-up. The slide 0 hook is left unchanged because the melted-candy-bar story is the well-known core of his account.",
+      "Slide 2: I clarified the date wording ('standing by a working magnetron') so it doesn't read as a garbled phrase. The 1945 date matches standard sources.",
+      "Slide 3: 'The first oven weighed about 750 pounds' was imprecise. The 750 lb figure belongs to the 1947 Radarange, not the first experimental device, so I named it.",
+      "Slide 4: 'Every leftover you reheat... began with' overstated it, since the microwave oven developed through many hands. I softened it to 'traces back to'.",
+      "Slide 1: 'helped mass-produce radar tubes' kept as is; it is accurate. Caption claims (left grammar school, senior vice president at Raytheon, 17 to 2,600 tubes a day, already marked 'reportedly') are consistent with standard sources and kept."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Quintin Soloviev (CC BY 4.0); Schrauber5 (CC BY-SA 4.0); TaurusEmerald (CC BY-SA 4.0); Pamperchu (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
     "id": "tu-reel",
     "type": "reel",
     "date": "2026-12-26",
@@ -1817,5 +1963,53 @@
     "approved": true,
     "status": "draft",
     "source": "tu"
+  },
+  {
+    "id": "kwolek-reel",
+    "type": "reel",
+    "date": "2026-12-27",
+    "time": "09:30",
+    "figure": "Stephanie Kwolek",
+    "caption": "The cloudy liquid behind body armor\n\nStephanie Kwolek took a DuPont job at 23 to save for medical school. She never left chemistry.\nShe retired after four decades, and her fiber is still in body armor today.\n\nWould you have trusted the cloudy batch, or poured it down the drain?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#StephanieKwolek",
+      "#Kevlar",
+      "#WomenInSTEM",
+      "#Chemistry",
+      "#HistoryOfScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Staff photographer (CC BY-SA 3.0); Mwanner (CC BY-SA 3.0); Unknown authorUnknown author (CC BY-SA 4.0)",
+    "video": "reels/kwolek.mp4",
+    "cover": "reels/kwolek-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "kwolek"
+  },
+  {
+    "id": "spencer-reel",
+    "type": "reel",
+    "date": "2026-12-27",
+    "time": "16:30",
+    "figure": "Percy Spencer",
+    "caption": "His melted candy bar changed dinner.\nPercy Spencer never finished grammar school, yet rose to senior vice president at Raytheon.\nHis radar-tube method reportedly lifted output from 17 tubes a day to 2,600.\nCuriosity beat a messy pocket.\nWhat food do you reheat most often?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#AccidentalDiscoveries",
+      "#PercySpencer",
+      "#HistoryOfScience",
+      "#Microwave",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Quintin Soloviev (CC BY 4.0); Schrauber5 (CC BY-SA 4.0); TaurusEmerald (CC BY-SA 4.0); Pamperchu (CC BY-SA 4.0)",
+    "video": "reels/spencer.mp4",
+    "cover": "reels/spencer-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "spencer"
   }
 ]

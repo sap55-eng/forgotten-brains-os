@@ -2,3 +2,5 @@
 
 2026-12-22 03:33  Video planning for 2026-12-24 failed: Could not get valid JSON from Claude: No JSON in Claude's reply:
 
+2026-12-23 03:30  Video planning for 2026-12-24 failed: Could not get valid JSON from Claude: No JSON in Claude's reply:
+
