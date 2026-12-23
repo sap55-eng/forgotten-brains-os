@@ -1389,11 +1389,14 @@
       "Checked and left unchanged: Cold Spring Harbor in the 1940s, speckled maize kernels, DNA elements moving and switching genes on and off, the 1983 Nobel Prize in Physiology or Medicine at age 81 awarded to her alone, and the sources."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — AdmOxalate (CC BY 3.0); inkknife_2000 (7.5 million views +) (CC BY-SA 2.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18146780272614779",
+    "error": null,
+    "published_at": "2026-12-23T11:58+00:00"
   },
   {
     "id": "bellburnell",
