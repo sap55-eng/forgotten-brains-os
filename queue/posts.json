@@ -1316,9 +1316,12 @@
     "video": "reels/dantzig.mp4",
     "cover": "reels/dantzig-cover.jpg",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "source": "dantzig",
-    "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)"
+    "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)",
+    "media_id": "17913720597326190",
+    "error": null,
+    "published_at": "2026-12-23T11:03+00:00"
   },
   {
     "id": "mcclintock",
