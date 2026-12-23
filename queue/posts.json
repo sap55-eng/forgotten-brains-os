@@ -1217,9 +1217,12 @@
     "video": "reels/bose-2.mp4",
     "cover": "reels/bose-2-cover.jpg",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "source": "bose-2",
-    "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)"
+    "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)",
+    "media_id": "18113441237212523",
+    "error": null,
+    "published_at": "2026-12-23T09:09+00:00"
   },
   {
     "id": "chandrasekhar",
