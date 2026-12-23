@@ -1290,11 +1290,14 @@
       "Checked and kept as accurate: the 1930 voyage at age 19; the 1935 London talk at age 24 (Royal Astronomical Society, January 1935); Eddington's public attack on the idea; the 1983 Nobel Prize; the Chandra X-ray Observatory launched in 1999 and named after him; C. V. Raman as his uncle (a Nobel laureate, 1930); both source URLs."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons (public domain)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18012251654792067",
+    "error": null,
+    "published_at": "2026-12-23T19:16+00:00"
   },
   {
     "id": "dantzig-reel",
