@@ -1977,6 +1977,77 @@
     "source": "tu"
   },
   {
+    "id": "jones",
+    "type": "carousel",
+    "date": "2026-12-27",
+    "time": "19:00",
+    "figure": "Frederick McKinley Jones",
+    "slides": [
+      "WHO KEEPS YOUR FOOD *COLD?*",
+      "Born in Cincinnati in 1893, Frederick Jones left school young and taught himself *engineering*. No degree. No formal training.",
+      "In the late 1930s he built a cooling unit that rode on a moving truck. Fresh food could *travel* farther.",
+      "Cooling wasn't his field. He built sound gear for cinemas. Yet his units later kept medicine and *blood serum* cold in WWII.",
+      "Fresh food and medicines cross countries cold thanks to his idea. In 1991 he was posthumously awarded the *National Medal of Technology*."
+    ],
+    "caption": "Who keeps your food cold?\n\nFrederick McKinley Jones never earned an engineering degree, yet he held more than 60 patents.\nHis truck cooling units helped carry medicine and blood serum in WWII.\nIn 1991 he became the first African American to receive the National Medal of Technology, posthumously.\n\nWhat's the one cold food you could never live without?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#FrederickMcKinleyJones",
+      "#HiddenHistory",
+      "#BlackHistory",
+      "#Inventors",
+      "#DidYouKnow"
+    ],
+    "sources": [
+      {
+        "name": "Britannica: Frederick McKinley Jones",
+        "url": "https://www.britannica.com/biography/Frederick-McKinley-Jones"
+      },
+      {
+        "name": "Wikipedia: Frederick McKinley Jones",
+        "url": "https://en.wikipedia.org/wiki/Frederick_McKinley_Jones"
+      }
+    ],
+    "picture_query": "Frederick McKinley Jones portrait",
+    "pictures": [
+      "Frederick McKinley Jones portrait",
+      "Cincinnati 1890s street",
+      "Refrigerated truck 1940s",
+      "Mobile army surgical hospital World War II",
+      "Supermarket frozen food aisle"
+    ],
+    "kickers": [
+      "WHAT IF...",
+      "CINCINNATI, 1893",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "triumph",
+    "hooks": [
+      "WHO KEEPS YOUR FOOD COLD?",
+      "NO DEGREE. HE COOLED THE WORLD.",
+      "60 PATENTS, ONE FORGOTTEN NAME",
+      "THE MECHANIC WHO MOVED WINTER",
+      "WHAT IF TRUCKS COULDN'T CHILL?"
+    ],
+    "series": "What If They Never Existed? - how everyday life depends on one forgotten person",
+    "factcheck": [
+      "Slide 1: removed 'No lab'. His lack of lab access is not documented, and he did work as a mechanic and electrician. Replaced with the safer 'No formal training'.",
+      "Slide 2: softened 'Fresh food could finally travel' to 'travel farther'. Truck refrigeration was not entirely new, and the documented achievement is a practical mechanical unit for trucks.",
+      "Slide 3: changed 'blood' to 'blood serum' and 'medicine', which matches Britannica's wording that his units preserved food, medicine and blood serum in WWII.",
+      "Slide 4: removed 'ice cream', which is not specifically documented, and replaced it with 'fresh food'. Also made clear the 1991 National Medal of Technology was awarded posthumously, since Jones died in 1961 and 'won' implied he was alive.",
+      "Caption: added 'posthumously' to the 1991 medal claim for the same reason. Changed 'helped carry blood and medicine' to 'blood serum' for accuracy.",
+      "Hooks, 60 patents ('more than 60'), the Cincinnati birth, 1893, and the 'first African American' medal claim are well documented and unchanged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "skip": true,
+    "skip_reason": "no free real photo of this person"
+  },
+  {
     "id": "kwolek-reel",
     "type": "reel",
     "date": "2026-12-27",
@@ -2023,5 +2094,102 @@
     "approved": true,
     "status": "draft",
     "source": "spencer"
+  },
+  {
+    "id": "west",
+    "type": "carousel",
+    "date": "2026-12-27",
+    "time": "12:30",
+    "figure": "Gladys West",
+    "slides": [
+      "SHE MAPPED THE *LUMPY* EARTH",
+      "1956: Gladys West, from a Virginia farming family, starts work as a *mathematician* at a US Navy base.",
+      "Earth is not a perfect ball. She programmed room-sized computers to model its *precise shape* from satellite data.",
+      "Everyone pictures rockets and famous inventors. Her *quiet calculations* helped lay groundwork that GPS relied on.",
+      "Next time your phone says \"turn left\", remember her. In 2018, the US Air Force added her to its *Hall of Fame*."
+    ],
+    "caption": "She mapped the lumpy Earth.\nGravity makes \"sea level\" rise and dip by up to roughly 100 metres above and below a smooth reference shape.\nGladys West helped compute accurate models of that shape, and GPS needs that accuracy.\nShe joined the US Air Force Space and Missile Pioneers Hall of Fame in 2018.\nWhat was the last place GPS saved you from getting lost?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GladysWest",
+      "#WomenInSTEM",
+      "#HiddenFigures",
+      "#GPS",
+      "#ScienceHistory"
+    ],
+    "sources": [
+      {
+        "name": "Wikipedia: Gladys West",
+        "url": "https://en.wikipedia.org/wiki/Gladys_West"
+      },
+      {
+        "name": "Wikipedia: Geoid",
+        "url": "https://en.wikipedia.org/wiki/Geoid"
+      }
+    ],
+    "picture_query": "Gladys West portrait",
+    "pictures": [
+      "Gladys West portrait",
+      "Naval Surface Warfare Center Dahlgren Division",
+      "IBM 7030 Stretch",
+      "Geoid Earth gravity model",
+      "GPS satellite constellation"
+    ],
+    "kickers": [
+      "WHAT IF?",
+      "VIRGINIA, 1956",
+      "THE WORK",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Next time, remember Gladys West.",
+    "mood": "wonder",
+    "hooks": [
+      "SHE MAPPED THE LUMPY EARTH",
+      "WHO MODELLED THE EARTH BEHIND GPS?",
+      "THE EARTH ISN'T ROUND. SHE MODELLED IT.",
+      "THE MATHEMATICIAN WHO MODELLED EARTH'S SHAPE",
+      "ONE MATHEMATICIAN. ONE LUMPY PLANET."
+    ],
+    "series": "What If They Never Existed? - how everyday life depends on one forgotten person",
+    "factcheck": [
+      "Slide 2: 'a Virginia farmer's daughter' narrowed the documented fact. She was born in Sutherland, Virginia, into a farming family. I changed it to 'from a Virginia farming family'.",
+      "Slide 3: 'calculate its true shape' overstated the result. She worked on highly accurate models of the Earth's shape (geodesy), including satellite altimetry data. I changed it to 'model its precise shape'.",
+      "Slide 4: 'GPS leaned on a Navy mathematician's quiet calculations' overstated her role. Her Earth-shape modelling contributed to the groundwork GPS relied on, but she did not make GPS. I softened it to 'helped lay groundwork' and kept the sentence in the same style.",
+      "Slide 5: 'thank her' implied she was solely responsible for GPS navigation. I changed it to 'remember her'. The 2018 Air Force Space and Missile Pioneers Hall of Fame induction is correct and was kept.",
+      "Hooks list: 'THE MATHEMATICIAN BEHIND YOUR MAPS' and 'WHO TAUGHT GPS THE EARTH'S SHAPE?' overclaimed her role. 'THE EARTH ISN'T ROUND. SHE KNEW.' wrongly implied she discovered something known for centuries. 'ONE NAVY MATHEMATICIAN' blurred that she was a civilian mathematician at a Navy facility. I replaced these with accurate hooks of similar punch. The slide 1 hook 'SHE MAPPED THE *LUMPY* EARTH' is fully true as geodetic modelling of the Earth's shape, so it stays.",
+      "Caption: 'sea level rise and dip by roughly 100 metres' was imprecise. The geoid varies by roughly 100 m above and below a smooth reference ellipsoid (about -106 m to +85 m). I reworded this, and 'helped computers calculate that shape precisely' now says she helped compute accurate models of it.",
+      "Picture and kicker checks: IBM 7030 Stretch (which she programmed), Dahlgren (Naval Proving Ground, now NSWC Dahlgren) and 1956 are well documented and unchanged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Mark Pellegrini (CC BY-SA 1.0); FCrameri (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "west-reel",
+    "type": "reel",
+    "date": "2026-12-28",
+    "time": "09:30",
+    "figure": "Gladys West",
+    "caption": "She mapped the lumpy Earth.\nGravity makes \"sea level\" rise and dip by up to roughly 100 metres above and below a smooth reference shape.\nGladys West helped compute accurate models of that shape, and GPS needs that accuracy.\nShe joined the US Air Force Space and Missile Pioneers Hall of Fame in 2018.\nWhat was the last place GPS saved you from getting lost?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GladysWest",
+      "#WomenInSTEM",
+      "#HiddenFigures",
+      "#GPS",
+      "#ScienceHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Mark Pellegrini (CC BY-SA 1.0); FCrameri (CC BY-SA 4.0)",
+    "video": "reels/west.mp4",
+    "cover": "reels/west-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "west"
   }
 ]
