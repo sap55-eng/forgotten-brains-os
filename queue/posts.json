@@ -1590,11 +1590,14 @@
       "Verified and unchanged: Göttingen in 1915, her age of 33, no salary or title, the 1918 theorem, the lectures advertised under Hilbert's name, and Einstein's praise in The New York Times in 1935."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — L3erdnik (CC BY-SA 4.0); VasuVR (CC BY 4.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18137269441785008",
+    "error": null,
+    "published_at": "2026-12-24T12:00+00:00"
   },
   {
     "id": "bellburnell-reel",
