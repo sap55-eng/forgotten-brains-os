@@ -1494,8 +1494,11 @@
     "video": "reels/chandrasekhar.mp4",
     "cover": "reels/chandrasekhar-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "chandrasekhar"
+    "status": "published",
+    "source": "chandrasekhar",
+    "media_id": "17917717896566224",
+    "error": null,
+    "published_at": "2026-12-24T09:10+00:00"
   },
   {
     "id": "mcclintock-reel",
