@@ -1521,8 +1521,11 @@
     "video": "reels/mcclintock.mp4",
     "cover": "reels/mcclintock-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "mcclintock"
+    "status": "published",
+    "source": "mcclintock",
+    "media_id": "17966999831997478",
+    "error": null,
+    "published_at": "2026-12-24T16:07+00:00"
   },
   {
     "id": "noether",
