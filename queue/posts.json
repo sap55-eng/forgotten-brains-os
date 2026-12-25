@@ -1905,6 +1905,81 @@
     "slide_count": 6
   },
   {
+    "id": "sherman",
+    "type": "carousel",
+    "date": "2026-12-26",
+    "time": "08:00",
+    "figure": "Patsy Sherman",
+    "slides": [
+      "THE SPILL THAT WOULDN'T *WASH OFF*",
+      "St. Paul, early 1950s. 3M chemist Patsy Sherman is hunting for a rubber that jet fuel can't destroy. Then a *bottle* falls.",
+      "It splashed a tennis shoe and nothing could clean the spot. Sherman looked closer: it was a *shield* against water and oil.",
+      "The shoe got dirty everywhere *except* the spill. The accident was the discovery.",
+      "With Samuel Smith she built it into Scotchgard. Your *stain-resistant* jacket began with a clumsy drop."
+    ],
+    "caption": "The spill that wouldn't wash off.\nPatsy Sherman was a young chemist at 3M, working on rubber for jet fuel hoses, when a lab assistant's shoe got splashed.\nShe and Samuel Smith were inducted into the National Inventors Hall of Fame in 2001.\nWhat's the worst stain you've ever tried to save?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#PatsySherman",
+      "#Scotchgard",
+      "#AccidentalDiscoveries",
+      "#WomenInSTEM",
+      "#HistoryOfScience"
+    ],
+    "sources": [
+      {
+        "name": "National Inventors Hall of Fame: Patsy O. Sherman",
+        "url": "https://www.invent.org/inductees/patsy-o-sherman"
+      },
+      {
+        "name": "Wikipedia: Patsy Sherman",
+        "url": "https://en.wikipedia.org/wiki/Patsy_Sherman"
+      }
+    ],
+    "picture_query": "Patsy Sherman portrait",
+    "pictures": [
+      "Patsy Sherman portrait",
+      "3M headquarters Saint Paul Minnesota",
+      "canvas tennis shoe",
+      "Scotchgard spray can",
+      "water droplets on fabric"
+    ],
+    "kickers": [
+      "ST. PAUL, EARLY 1950s",
+      "THE ACCIDENT",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Now you know her name.",
+    "mood": "wonder",
+    "hooks": [
+      "The spill that wouldn't wash off",
+      "One dropped bottle changed everything",
+      "The shoe stain that made history",
+      "She saw a ruined shoe differently",
+      "What if the mistake is the invention?"
+    ],
+    "series": "Accidental Discoveries - happy accidents that changed the world",
+    "reel_script": "The spill that wouldn't wash off. St. Paul, early 1950s: chemist Patsy Sherman is chasing a *rubber* that jet fuel can't destroy. Then a lab assistant drops a bottle of it on a tennis shoe. Nothing cleans the spot. Sherman notices the spot *refuses* water and oil. With Samuel Smith, she turns that accident into *Scotchgard*. Next time a spill rolls off your jacket, thank her. History forgot her. We won't.",
+    "format": "story",
+    "part_of": null,
+    "factcheck": [
+      "Date of the accident: the 1952 date for the spill is not well documented. Sherman joined 3M in 1952, and the shoe accident is commonly placed later (reportedly 1953). I replaced the specific year with 'early 1950s' in slide 2, the reel script and the first kicker.",
+      "Removed 'in shops by 1956' from slide 5. The launch date and form of the first Scotchgard product are not clearly documented, and I am not adding new claims. The slide now just says it became Scotchgard.",
+      "Changed 'stain-proof' to 'stain-resistant' in slide 5. Scotchgard repels water and oil, but 'proof' overstates it.",
+      "Slide 4: removed 'Everyone expected a ruined shoe' as an unsourced claim about what people expected. The head-fake now rests only on the documented outcome, that the spot stayed clean while the rest of the shoe got dirty. The same change was made in the reel script.",
+      "Checked and left unchanged: the hook (slides[0]), 3M, jet-fuel-resistant rubber, the lab assistant dropping the bottle on a tennis shoe, the spot resisting cleaning, Samuel Smith as co-inventor, and the 2001 National Inventors Hall of Fame induction."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Minnesota Local History &amp; Historic P (CC BY-SA 2.0); No machine-readable author provided. Min (CC BY-SA 3.0); Bea Lipson, CSIRO (CC BY 3.0)",
+    "design": 2,
+    "slide_count": 6,
+    "cover_video": true
+  },
+  {
     "id": "spencer",
     "type": "carousel",
     "date": "2026-12-26",
@@ -1999,6 +2074,83 @@
     "approved": true,
     "status": "draft",
     "source": "tu"
+  },
+  {
+    "id": "blodgett",
+    "type": "carousel",
+    "date": "2026-12-27",
+    "time": "08:00",
+    "figure": "Katharine Burr Blodgett",
+    "slides": [
+      "WHAT IF *GLASS ALWAYS GLARED*?",
+      "1918, Schenectady. At 20, Katharine Blodgett became General Electric's *first woman scientist* in its research lab.",
+      "She layered *soap-like film* onto glass, one molecule at a time, building a coat thinner than a wavelength of light.",
+      "You'd expect a coat to make glass murkier. Instead, reflections from its two surfaces *cancelled each other out*.",
+      "Today's glasses and camera lenses use *anti-reflective coatings* that cancel reflections in the same way."
+    ],
+    "caption": "What if glass always glared?\nKatharine Blodgett earned a Cambridge physics PhD in 1926, the first woman to do so.\nIn World War II she also worked on smoke screens and aircraft de-icing.\nModern anti-reflective coatings cancel reflections in a similar way.\nAre you reading this through glasses right now?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WomenInScience",
+      "#KatharineBlodgett",
+      "#HistoryOfScience",
+      "#Physics",
+      "#UntoldStories"
+    ],
+    "sources": [
+      {
+        "name": "Encyclopaedia Britannica: Katharine Burr Blodgett",
+        "url": "https://www.britannica.com/biography/Katharine-Burr-Blodgett"
+      },
+      {
+        "name": "Wikipedia: Katharine Burr Blodgett",
+        "url": "https://en.wikipedia.org/wiki/Katharine_Burr_Blodgett"
+      }
+    ],
+    "picture_query": "Katharine Burr Blodgett portrait",
+    "pictures": [
+      "Katharine Burr Blodgett portrait",
+      "General Electric Research Laboratory Schenectady",
+      "Langmuir-Blodgett film",
+      "Anti-reflective coating lens",
+      "Eyeglasses anti-glare lens"
+    ],
+    "kickers": [
+      "WHAT IF?",
+      "SCHENECTADY, 1918",
+      "THE IDEA",
+      "THE TWIST",
+      "YOUR LIFE TODAY"
+    ],
+    "outro": "Now you know her name.",
+    "mood": "wonder",
+    "hooks": [
+      "WHAT IF GLASS ALWAYS GLARED?",
+      "THE WOMAN WHO CUT THE GLARE",
+      "SOAP-LIKE FILM. FAR LESS GLARE.",
+      "THE FILM THAT TAMED GLASS GLARE",
+      "FIRST WOMAN SCIENTIST AT GE"
+    ],
+    "series": "What If They Never Existed? - how everyday life depends on one forgotten person",
+    "reel_script": "What if *glass always glared*? Katharine Blodgett was 20 when she became General Electric's first woman scientist, in 1918. Years later, she earned a Cambridge physics PhD, a first for a woman. Then came her puzzle: every glass surface bounces light back. She built up soap-like films, each layer one molecule thick, onto glass. Layer by layer, less glare. By 1938, she had glass that reflected far less light. Today, *anti-reflective coatings* sit on camera lenses and the glasses you wear. History forgot her. We won't.",
+    "format": "story",
+    "part_of": null,
+    "factcheck": [
+      "Hook (slides[0]) 'THE WOMAN WHO ERASED GLARE' overstated the result. Her coated glass sharply reduced reflections but did not erase them. Replaced with 'WHAT IF *GLASS ALWAYS GLARED*?' from the hooks list, which makes no factual claim.",
+      "Hooks list: 'ONE MOLECULE THICK. ALMOST NO GLARE.' was misleading, because the anti-reflective coating was built from many one-molecule layers. 'MORE COATING, LESS GLARE' was also misleading, because the effect depends on a specific thickness, not on more material. 'ERASED GLARE' was removed too. All three were replaced with fully true hooks.",
+      "Slide 3: 'dipped glass into soap-like film' was imprecise. The films were built up layer by layer onto glass, so it now says she layered the film onto glass. 'Thinner than a wavelength of light' is kept, since the coating was thinner than a wavelength.",
+      "Slide 4: 'light waves cancelled each other's glare' was loose. The mechanism is that reflections from the coating's two surfaces cancel each other out (destructive interference). Reworded.",
+      "Slide 5 and reel: 'based on her principle' and 'Every clear photo owes her' were exaggerated. Anti-reflective coatings were also developed independently by others, such as Zeiss in the 1930s, and modern lens coatings are generally not Langmuir-Blodgett films. Reworded to say modern coatings work on the same light-cancelling idea, and the 'every photo' claim was removed.",
+      "Reel: 'More material, less glare' was inaccurate and was replaced with 'Layer by layer, less glare.' 'Glass that reflected almost nothing' was softened to 'far less light'.",
+      "Caption: 'The woman who erased glare' and 'Her glass coating idea still helps you see clearly' were overstated and have been fixed. The 1926 Cambridge PhD (first woman to earn a physics PhD there), the 1918 GE hire as first woman scientist at its research lab, and the WWII smoke-screen and de-icing work are well documented and kept."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Andre Carrotflower (CC BY-SA 4.0); Justin Lebar (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6,
+    "cover_video": true
   },
   {
     "id": "jones",
@@ -2169,6 +2321,30 @@
     "source": "kwolek"
   },
   {
+    "id": "sherman-reel",
+    "type": "reel",
+    "date": "2026-12-27",
+    "time": "08:45",
+    "figure": "Patsy Sherman",
+    "caption": "The spill that wouldn't wash off.\nPatsy Sherman was a young chemist at 3M, working on rubber for jet fuel hoses, when a lab assistant's shoe got splashed.\nShe and Samuel Smith were inducted into the National Inventors Hall of Fame in 2001.\nWhat's the worst stain you've ever tried to save?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#PatsySherman",
+      "#Scotchgard",
+      "#AccidentalDiscoveries",
+      "#WomenInSTEM",
+      "#HistoryOfScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Minnesota Local History &amp; Historic P (CC BY-SA 2.0); No machine-readable author provided. Min (CC BY-SA 3.0); Bea Lipson, CSIRO (CC BY 3.0)",
+    "video": "reels/sherman.mp4",
+    "cover": "reels/sherman-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "sherman"
+  },
+  {
     "id": "spencer-reel",
     "type": "reel",
     "date": "2026-12-27",
@@ -2264,6 +2440,108 @@
     "photo_credits": "Photos: Wikimedia Commons — Mark Pellegrini (CC BY-SA 1.0); FCrameri (CC BY-SA 4.0)",
     "design": 2,
     "slide_count": 6
+  },
+  {
+    "id": "blau",
+    "type": "carousel",
+    "date": "2026-12-28",
+    "time": "08:00",
+    "figure": "Marietta Blau",
+    "slides": [
+      "HER *METHOD* WON THE NOBEL. NOT HER.",
+      "1937. Vienna physicist Marietta Blau left photo plates high in the *Alps* to trap cosmic rays.",
+      "Developed, the plates showed tiny *stars*: atomic nuclei shattered by cosmic rays, frozen in the emulsion.",
+      "In 1938 Austria fell while she was abroad, and she could not return. In 1950 Schrödinger nominated her, yet the Nobel went to Powell, who built on her *method*.",
+      "Her idea lives on: emulsion that sees the invisible. Labs still use it to hunt *neutrinos*."
+    ],
+    "caption": "Her method won a Nobel Prize. She did not.\nWhen Austria fell in 1938, she was abroad and could not go home.\nShe later taught physics in Mexico City.\nHer photographic plates were the ancestors of emulsion detectors still used today.\nWhat invisible thing would you most want to photograph?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MariettaBlau",
+      "#WomenInScience",
+      "#TheMissingNobel",
+      "#PhysicsHistory",
+      "#HistoryOfScience"
+    ],
+    "sources": [
+      {
+        "name": "Marietta Blau - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Marietta_Blau"
+      },
+      {
+        "name": "Nobel Prize Nomination Archive",
+        "url": "https://www.nobelprize.org/nomination/archive/"
+      }
+    ],
+    "picture_query": "Marietta Blau portrait",
+    "pictures": [
+      "Marietta Blau portrait",
+      "Hafelekar Innsbruck",
+      "Nuclear emulsion cosmic ray track",
+      "Cecil Powell portrait",
+      "OPERA neutrino detector emulsion"
+    ],
+    "kickers": [
+      "THE MISSING NOBEL",
+      "VIENNA, 1937",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Now you know her name.",
+    "mood": "hope",
+    "hooks": [
+      "SHE CAUGHT NUCLEI SHATTERING",
+      "Who photographed a shattering atomic nucleus?",
+      "A mountain. A plate. A shattered nucleus.",
+      "The woman who photographed the invisible",
+      "Her method won the Nobel. Not her."
+    ],
+    "series": "The Missing Nobel - scientists the Nobel Prize overlooked",
+    "reel_script": "Her *method* won the Nobel. She didn't. Vienna, 1937: physicist Marietta Blau left photographic plates high in the Alps to trap cosmic rays. When she developed them, tiny starbursts appeared: atomic nuclei, smashed apart. The next year, Austria fell to the Nazis while she was abroad, and as a Jewish scientist she could not go home. In 1950, Erwin Schrödinger nominated her for the Nobel. The prize went to Cecil Powell, who built on her technique. But her idea survived: emulsion detectors still hunt *neutrinos* today. History forgot her. We won't.",
+    "format": "story",
+    "part_of": null,
+    "factcheck": [
+      "Hook (slides[0], reel opener, caption line 1): 'SHE CAUGHT ATOMS SHATTERING' is imprecise, because what the plates recorded were atomic nuclei disintegrating, not whole atoms. Replaced with the fully true hook 'Her method won the Nobel. Not her.' from the hooks list. Powell's 1950 Nobel was for developing the photographic method she pioneered.",
+      "Hooks list: 'exploding atom' and 'shattered atom' changed to nucleus wording for accuracy. 'filmed the invisible' changed to 'photographed', since she used photographic emulsion plates, not film.",
+      "Slide 1: the plates were exposed at Hafelekar near Innsbruck, not in Vienna. Rephrased so Vienna is where she was based, not where the plates were left. Removed the vague 'Time was running out'.",
+      "Slide 2 and reel: 'frozen on film' changed to 'in the emulsion', because the tracks were recorded in photographic emulsion on plates.",
+      "Slide 3 and reel: 'She fled in 1938' and 'fled as a Jewish refugee' are wrong. She was abroad (on a trip to Scandinavia) when Austria was annexed and, being Jewish, could not return. This now matches the caption.",
+      "Slide 3 and reel: 'used her method' softened to 'built on her method', since Powell developed and improved the emulsion technique.",
+      "Caption: first line replaced to match the new hook. 'Ancestors of detectors' clarified to emulsion detectors.",
+      "Hashtag typo '#MarietaBlau' corrected to '#MariettaBlau'."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Eva Fessler, University of Innsbruck (CC BY 4.0); Mayaz.alig (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6,
+    "cover_video": true
+  },
+  {
+    "id": "blodgett-reel",
+    "type": "reel",
+    "date": "2026-12-28",
+    "time": "08:45",
+    "figure": "Katharine Burr Blodgett",
+    "caption": "What if glass always glared?\nKatharine Blodgett earned a Cambridge physics PhD in 1926, the first woman to do so.\nIn World War II she also worked on smoke screens and aircraft de-icing.\nModern anti-reflective coatings cancel reflections in a similar way.\nAre you reading this through glasses right now?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WomenInScience",
+      "#KatharineBlodgett",
+      "#HistoryOfScience",
+      "#Physics",
+      "#UntoldStories"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Andre Carrotflower (CC BY-SA 4.0); Justin Lebar (CC BY-SA 3.0)",
+    "video": "reels/blodgett.mp4",
+    "cover": "reels/blodgett-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "blodgett"
   },
   {
     "id": "kitasato",
@@ -2462,6 +2740,183 @@
     "source": "west"
   },
   {
+    "id": "anderson",
+    "type": "carousel",
+    "date": "2026-12-29",
+    "time": "19:00",
+    "figure": "Mary Anderson",
+    "slides": [
+      "THE *WIPER* A FIRM TURNED DOWN",
+      "In 1902, Mary Anderson visits New York and reportedly sees a streetcar driver fighting *sleet* with his window open.",
+      "Her idea: a *lever* inside the cab swings an arm across the glass. The driver no longer has to open the window.",
+      "A Canadian firm reportedly said it saw no *commercial value*. Her 1903 patent expired in 1920. She never profited.",
+      "Today nearly every car carries *the wiper idea* she patented. Next rainy drive, watch that arm sweep: it traces back to a 1903 patent."
+    ],
+    "caption": "The wiper a firm turned down.\nMary Anderson lived in Birmingham, Alabama, and her patent was US 743,801, granted on November 10, 1903.\nHer lever worked from inside the vehicle, so the driver never had to open a window.\nA company turned it down. Today the wiper is on nearly every car.\nWhat everyday thing do you wish someone had invented sooner?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MaryAnderson",
+      "#ForgottenInventors",
+      "#WomenInSTEM",
+      "#HistoryFacts",
+      "#Inventions"
+    ],
+    "sources": [
+      {
+        "name": "Google Patents: US743801A, Window-cleaning device (Mary Anderson, 1903)",
+        "url": "https://patents.google.com/patent/US743801A/en"
+      },
+      {
+        "name": "Lemelson-MIT: Mary Anderson",
+        "url": "https://lemelson.mit.edu/resources/mary-anderson"
+      }
+    ],
+    "picture_query": "Mary Anderson portrait",
+    "pictures": [
+      "Mary Anderson portrait",
+      "New York streetcar 1900",
+      "Mary Anderson window cleaning device patent",
+      "Patent 743801 Window-cleaning device",
+      "Windshield wiper rain car"
+    ],
+    "kickers": [
+      "FORGOTTEN INVENTORS",
+      "NEW YORK, 1902",
+      "THE IDEA",
+      "THE TWIST",
+      "YOUR CAR TODAY"
+    ],
+    "outro": "Now you know her name.",
+    "mood": "triumph",
+    "hooks": [
+      "THE *WIPER* A FIRM TURNED DOWN",
+      "WHO INVENTED THE WINDSHIELD WIPER?",
+      "TURNED DOWN, THEN ON NEARLY EVERY CAR",
+      "A *1903* PATENT, NOW EVERYWHERE YOU DRIVE",
+      "SHE PATENTED A *WIPER* IN 1903"
+    ],
+    "series": "Forgotten Inventors - people behind things we use every day",
+    "reel_script": "The *wiper* a firm turned down. In 1902, Mary Anderson, visiting New York, reportedly watched a streetcar driver fight the sleet with his window open. So she designed a *lever* inside the cab that swept an arm across the glass. She offered it to a Canadian company, which reportedly saw no *commercial value* in it. She never profited from it, and her patent expired in 1920. Yet today, nearly every car carries the wiper idea she patented. Next rain, watch that arm sweep. History forgot her. We won't.",
+    "format": "story",
+    "part_of": null,
+    "factcheck": [
+      "Hook 'THE *WIPER* NOBODY WANTED' (hooks[0] and slides[0]) was an exaggeration. She offered it to one Canadian firm, which declined, so 'nobody' is not documented. Replaced with the fully true 'THE *WIPER* A FIRM TURNED DOWN'.",
+      "hooks[2] 'REJECTED IN 1903, EVERYWHERE NOW' was wrong. The patent was granted in 1903, and the Canadian firm's rejection is generally dated to 1905. Replaced with a hook that has no date.",
+      "hooks[3] 'ONE SLEET STORM, ONE PATENT' stated as fact the New York streetcar anecdote, which is only reported. Replaced with a hook about the documented patent.",
+      "hooks[4] 'SHE SAW SLEET. SHE FIXED IT.' had the same problem, since the sleet anecdote is reportedly true, and a hook cannot carry a hedge. Replaced with 'SHE PATENTED A *WIPER* IN 1903', which is documented (US 743,801, granted Nov 10, 1903).",
+      "Slide 2: 'A driver can see without stopping' is not stated in the patent. Changed to the documented benefit: the driver no longer needs to open the window.",
+      "Slide 4 and reel: 'her idea' on nearly every car is kept but phrased as the wiper concept, not her exact design, since modern wipers were developed later by others. Also removed 'keeping you safe', which was not documented as a claim about her patent.",
+      "Slide 3 and reel: the Canadian firm's reply is paraphrased and no longer presented as a direct quote. It reportedly said the device had no commercial value (the rejection letter is generally reported to date from 1905).",
+      "Verified as correct and left unchanged: patent number US 743,801, grant date Nov 10, 1903, Birmingham, Alabama, 1920 expiry, the lever-operated arm inside the vehicle, and the sources."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "skip": true,
+    "skip_reason": "no free real photo of this person"
+  },
+  {
+    "id": "blau-reel",
+    "type": "reel",
+    "date": "2026-12-29",
+    "time": "08:45",
+    "figure": "Marietta Blau",
+    "caption": "Her method won a Nobel Prize. She did not.\nWhen Austria fell in 1938, she was abroad and could not go home.\nShe later taught physics in Mexico City.\nHer photographic plates were the ancestors of emulsion detectors still used today.\nWhat invisible thing would you most want to photograph?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MariettaBlau",
+      "#WomenInScience",
+      "#TheMissingNobel",
+      "#PhysicsHistory",
+      "#HistoryOfScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Eva Fessler, University of Innsbruck (CC BY 4.0); Mayaz.alig (CC BY-SA 4.0)",
+    "video": "reels/blau.mp4",
+    "cover": "reels/blau-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "blau"
+  },
+  {
+    "id": "cochrane",
+    "type": "carousel",
+    "date": "2026-12-29",
+    "time": "08:00",
+    "figure": "Josephine Cochrane",
+    "slides": [
+      "DEBT, A SHED, A BIG IDEA. *GUESS WHO?*",
+      "At 44, widowed and in debt, she built a prototype in a shed behind her house.",
+      "In 1893, her machine won a top prize at the Chicago World's Fair. Hotels and restaurants became key customers.",
+      "Her 1886 patent describes a machine now in many kitchens. Her company was later bought by Hobart, the maker of KitchenAid.",
+      "It was *Josephine Cochrane*. Today's dishwashers still build on an idea from a widow in a shed."
+    ],
+    "caption": "Can you guess who? Comment your answer BEFORE you swipe to the end 👇\nHer idea began in a backyard shed and now sits in millions of homes.\nWhat everyday annoyance would you invent your way out of?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GuessWho",
+      "#WomenInSTEM",
+      "#Inventors",
+      "#HistoryFacts",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Britannica: Josephine Cochrane",
+        "url": "https://www.britannica.com/biography/Josephine-Cochrane"
+      },
+      {
+        "name": "Wikipedia: Josephine Cochrane",
+        "url": "https://en.wikipedia.org/wiki/Josephine_Cochrane"
+      }
+    ],
+    "picture_query": "antique porcelain dishes",
+    "pictures": [
+      "antique porcelain dishes",
+      "wooden shed backyard 19th century",
+      "World's Columbian Exposition 1893",
+      "dishwasher patent 1886 drawing",
+      "Josephine Cochrane portrait"
+    ],
+    "kickers": [
+      "GUESS WHO?",
+      "CLUE 1",
+      "CLUE 2",
+      "CLUE 3",
+      "THE ANSWER"
+    ],
+    "outro": "Did you guess right? Tell us.",
+    "mood": "wonder",
+    "hooks": [
+      "DEBT, A SHED, A BIG IDEA. *GUESS WHO?*",
+      "SHE WAS IN DEBT. SHE BUILT THIS. *GUESS WHO?*",
+      "A WIDOW. A SHED. A WORLD'S FAIR PRIZE. *GUESS WHO?*",
+      "HER SHED HOLDS A SECRET. *GUESS WHO?*",
+      "DEBT, A SHED, A BIG IDEA. *GUESS WHO?*"
+    ],
+    "series": "Forgotten Inventors - people behind things we use every day",
+    "reel_script": "Can you guess who this is? Clue one. At forty-four, she was widowed, in debt, and building a machine in a *shed*. ... Clue two. In 1893, her invention won a top prize at the Chicago World's Fair. ... Clue three. Her 1886 patent describes a machine that is probably in your kitchen, and her company was later bought by Hobart, the maker of *KitchenAid*. ... It was *Josephine Cochrane*, inventor of the first commercially successful *dishwasher*. History forgot her. We won't.",
+    "format": "guess",
+    "part_of": null,
+    "factcheck": [
+      "Hooks and slides[0]: 'A WIDOW'S SHED CHANGED YOUR KITCHEN' and 'YOU USED HER IDEA TODAY' claim something that is not true for every viewer, since not everyone owns or uses a dishwasher. I replaced slides[0] with a fully true hook from the list, 'DEBT, A SHED, A BIG IDEA', and rewrote the two risky hooks.",
+      "Hook 'SHE WAS BROKE': the documented fact is that she was left in debt after her husband died in 1883, not that she was penniless. Changed to 'IN DEBT'.",
+      "Slide 3 and reel: 'her company later became part of KitchenAid' is imprecise. Her company was later bought by Hobart, the maker of KitchenAid, and its dishwasher line was sold under that brand. Reworded.",
+      "Slide 2: 'Hotels began ordering it' implied that orders started only after the Fair. Reworded to the documented fact that hotels and restaurants became key customers.",
+      "Slide 4: 'Every dishwasher you load runs on an idea from a widow in a shed' is an exaggeration. Softened to the documented claim that modern dishwashers build on her pressure-spray design.",
+      "Reel: 'inventor of the dishwasher' is inaccurate because earlier hand-cranked patents existed (Joel Houghton, 1850). Changed to the first commercially successful dishwasher.",
+      "Kept as well documented: widowed in 1883 at 44, left in debt, prototype in a shed in Shelbyville, Illinois, 1886 patent, and a top prize at the 1893 Chicago World's Fair."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Rabbi Mendl (CC BY-SA 4.0); Anne Burgess (CC BY-SA 2.0)",
+    "design": 2,
+    "slide_count": 6,
+    "cover_video": true
+  },
+  {
     "id": "kitasato-reel",
     "type": "reel",
     "date": "2026-12-29",
@@ -2508,5 +2963,128 @@
     "approved": true,
     "status": "draft",
     "source": "lederberg"
+  },
+  {
+    "id": "morgan",
+    "type": "carousel",
+    "date": "2026-12-29",
+    "time": "13:00",
+    "figure": "Garrett Morgan",
+    "slides": [
+      "HE WALKED INTO A *GAS-FILLED* TUNNEL",
+      "Cleveland, July 1916. An explosion traps workers in a tunnel under Lake Erie. *Poison gas* fills the dark.",
+      "Garrett Morgan, self-taught, had patented a *safety hood* in 1914. Its long tubes drew cleaner air from near the floor.",
+      "Hero status didn't sell hoods. Reportedly, orders dropped once buyers learned the inventor was *Black*.",
+      "He kept inventing. In 1923 he patented a *traffic signal* and sold the rights to General Electric. His design added a warning position between stop and go."
+    ],
+    "caption": "He walked into a gas-filled tunnel.\nIn 1914, two years before the rescue, Morgan's safety hood won a gold medal at a New York safety exposition.\nHis traffic signal patent came in 1923.\nWhat everyday invention do you think deserves a famous name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GarrettMorgan",
+      "#ForgottenInventors",
+      "#BlackHistory",
+      "#Inventors",
+      "#HistoryFacts"
+    ],
+    "sources": [
+      {
+        "name": "Encyclopedia Britannica: Garrett Morgan",
+        "url": "https://www.britannica.com/biography/Garrett-Morgan"
+      },
+      {
+        "name": "Encyclopedia of Cleveland History: Morgan, Garrett Augustus",
+        "url": "https://case.edu/ech/articles/m/morgan-garrett-augustus"
+      }
+    ],
+    "picture_query": "Garrett Morgan portrait",
+    "pictures": [
+      "Garrett Morgan portrait",
+      "Cleveland Water Works crib Lake Erie",
+      "Garrett Morgan safety hood",
+      "Garrett Morgan National Safety Device Company",
+      "Garrett Morgan traffic signal patent"
+    ],
+    "kickers": [
+      "CLEVELAND, 1916",
+      "THE TRAPPED MEN",
+      "THE IDEA",
+      "THE TWIST",
+      "THE SIGNAL"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "triumph",
+    "hooks": [
+      "HE WALKED INTO A GAS-FILLED TUNNEL",
+      "A SELF-TAUGHT INVENTOR. A TUNNEL OF GAS.",
+      "ONE HOOD. ONE TUNNEL. ONE HERO.",
+      "THE INVENTOR WHO BREATHED SMOKE",
+      "THE HOOD THAT ENTERED THE SMOKE"
+    ],
+    "series": "Forgotten Inventors - people behind things we use every day",
+    "reel_script": "He walked into a *gas-filled tunnel* under Lake Erie. Cleveland, 1916: an explosion traps workers in poison smoke. Garrett Morgan, a self-taught inventor, goes in wearing his own *safety hood*, patented two years earlier. A hero, right? Yet reportedly, orders fell once buyers learned he was Black. Morgan didn't quit. In 1923 he patented a *traffic signal* and sold the rights to General Electric. His design added a warning position between stop and go. History forgot him. We won't.",
+    "format": "story",
+    "part_of": null,
+    "factcheck": [
+      "Slide 4 and the reel implied Morgan gave us red lights ('Think of him at red lights', 'next time you stop at a red light... a world he helped shape'). This is exaggerated. Red-green traffic signals existed before his 1923 patent, and his was a manual T-shaped pole signal. Replaced with the documented feature: a warning position between 'stop' and 'go'. The sale of the rights to General Electric is well documented and was kept.",
+      "Hooks 'WHO REALLY GAVE US TRAFFIC LIGHTS?' and 'THE SELF-TAUGHT MAN BEHIND RED LIGHTS' rest on a false premise (that Morgan invented the traffic light). Replaced with fully true hooks about the tunnel and the hood.",
+      "Kicker 'EVERY RED LIGHT' carried the same overclaim. Changed to 'THE SIGNAL'.",
+      "Slide 3 and the reel: the claim that orders fell once buyers learned he was Black is documented only anecdotally, so I kept the 'reportedly' hedge. Slide 0 was not hedged, because it is fully true (the tunnel was gas-filled), so I left it unchanged.",
+      "Checked and kept as well documented: the Cleveland tunnel explosion in July 1916 under Lake Erie; the safety hood patented in 1914 with a long tube drawing air from near the floor; the 1914 gold medal at a New York safety exposition; the 1923 traffic signal patent."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Imperial meter (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6,
+    "cover_video": true
+  },
+  {
+    "id": "cochrane-reel",
+    "type": "reel",
+    "date": "2026-12-30",
+    "time": "08:45",
+    "figure": "Josephine Cochrane",
+    "caption": "Can you guess who? Comment your answer BEFORE you swipe to the end 👇\nHer idea began in a backyard shed and now sits in millions of homes.\nWhat everyday annoyance would you invent your way out of?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GuessWho",
+      "#WomenInSTEM",
+      "#Inventors",
+      "#HistoryFacts",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Rabbi Mendl (CC BY-SA 4.0); Anne Burgess (CC BY-SA 2.0)",
+    "video": "reels/cochrane.mp4",
+    "cover": "reels/cochrane-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "cochrane"
+  },
+  {
+    "id": "morgan-reel",
+    "type": "reel",
+    "date": "2026-12-30",
+    "time": "13:45",
+    "figure": "Garrett Morgan",
+    "caption": "He walked into a gas-filled tunnel.\nIn 1914, two years before the rescue, Morgan's safety hood won a gold medal at a New York safety exposition.\nHis traffic signal patent came in 1923.\nWhat everyday invention do you think deserves a famous name?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GarrettMorgan",
+      "#ForgottenInventors",
+      "#BlackHistory",
+      "#Inventors",
+      "#HistoryFacts"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Imperial meter (CC BY-SA 4.0)",
+    "video": "reels/morgan.mp4",
+    "cover": "reels/morgan-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "morgan"
   }
 ]
