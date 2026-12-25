@@ -734,9 +734,13 @@
       "#HistoryFacts"
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Marcus Ingram (CC BY 3.0); Carbonmoon (CC BY-SA 4.0); Carbonmoon (CC BY-SA 4.0); Simon Harriyott from Uckfield, England (CC BY 2.0)",
+    "design": 2,
+    "media_id": "18093115241707999",
+    "published_at": "2026-12-20T18:00+00:00"
   },
   {
     "id": "leavitt-reel",
@@ -859,8 +863,12 @@
     "video": "reels/anning.mp4",
     "cover": "reels/anning-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "anning"
+    "status": "published",
+    "source": "anning",
+    "photo_credits": "Photos: Wikimedia Commons — Marcus Ingram (CC BY 3.0); Carbonmoon (CC BY-SA 4.0); Carbonmoon (CC BY-SA 4.0); Simon Harriyott from Uckfield, England (CC BY 2.0)",
+    "media_id": "18130633382297413",
+    "error": null,
+    "published_at": "2026-12-21T11:10+00:00"
   },
   {
     "id": "johnson",
@@ -886,9 +894,13 @@
     "video_url": "https://youtu.be/h23L2jRSQZk",
     "video_title": "NASA Trusted Her More Than Computers",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Photo from www.lukeford.net (CC BY-SA 2.5)",
+    "design": 2,
+    "media_id": "18125208712955737",
+    "published_at": "2026-12-21T19:12+00:00"
   },
   {
     "id": "stevens-reel",
@@ -910,8 +922,11 @@
     "video": "reels/stevens.mp4",
     "cover": "reels/stevens-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "stevens"
+    "status": "published",
+    "source": "stevens",
+    "media_id": "18140262013676524",
+    "error": null,
+    "published_at": "2026-12-21T09:25+00:00"
   },
   {
     "id": "takaki",
@@ -954,11 +969,16 @@
       "Checked and kept: Takaki's London training, his protein-deficiency theory (wrong), the 1884 Tsukuba voyage, the Navy adopting the diet, the Army keeping polished rice, the 'reportedly' on Russo-Japanese War deaths, and the 1929 Nobel going to Eijkman and Hopkins rather than Takaki. The closing question stays a question and does not assert a contested 'first isolation' claim."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "Unknown, Public domain (https://commons.wikimedia.org/wiki/File:Takaki_Kanehiro.jpg)",
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "design": 2,
+    "media_id": "18123121700104883",
+    "error": null,
+    "published_at": "2026-12-21T12:01+00:00"
   },
   {
     "id": "tharp-mid-atlantic-ridge-short1",
@@ -980,8 +1000,11 @@
     "video": "reels/tharp-mid-atlantic-ridge-short1.mp4",
     "cover": "reels/tharp-mid-atlantic-ridge-short1-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/tharp-mid-atlantic-ridge"
+    "status": "published",
+    "source": "videos/tharp-mid-atlantic-ridge",
+    "media_id": "17899206264435974",
+    "error": null,
+    "published_at": "2026-12-21T10:22+00:00"
   },
   {
     "id": "tharp-mid-atlantic-ridge-short2",
@@ -1003,8 +1026,11 @@
     "video": "reels/tharp-mid-atlantic-ridge-short2.mp4",
     "cover": "reels/tharp-mid-atlantic-ridge-short2-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/tharp-mid-atlantic-ridge"
+    "status": "published",
+    "source": "videos/tharp-mid-atlantic-ridge",
+    "media_id": "18101447492129513",
+    "error": null,
+    "published_at": "2026-12-21T20:59+00:00"
   },
   {
     "id": "bose-2",
@@ -1048,11 +1074,16 @@
       "Central twist checked: wireless pioneer who largely avoided patents, moved to plant science, and whose galena detector anticipated semiconductor devices. This is true, so no rewrite was needed. Sources and URLs left unchanged."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_search": 2,
     "photo_credit": "The Birth Centenary Committee, printed by P.C. Ray, Public domain (https://commons.wikimedia.org/wiki/File:J.C.Bose.JPG)",
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)",
+    "design": 2,
+    "media_id": "18107342336559235",
+    "error": null,
+    "published_at": "2026-12-22T11:59+00:00"
   },
   {
     "id": "dantzig",
@@ -1078,9 +1109,13 @@
     "video_url": "https://youtu.be/A7xqo8RN-Oc",
     "video_title": "He Solved NASA’s Equation : And No One Noticed",
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "error": null,
-    "slide_count": 6
+    "slide_count": 6,
+    "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)",
+    "design": 2,
+    "media_id": "18124892569956936",
+    "published_at": "2026-12-22T19:16+00:00"
   },
   {
     "id": "johnson-reel",
@@ -1102,8 +1137,12 @@
     "video": "reels/johnson.mp4",
     "cover": "reels/johnson-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "johnson"
+    "status": "published",
+    "source": "johnson",
+    "photo_credits": "Photos: Wikimedia Commons — Photo from www.lukeford.net (CC BY-SA 2.5)",
+    "media_id": "17921982033264327",
+    "error": null,
+    "published_at": "2026-12-22T11:03+00:00"
   },
   {
     "id": "takaki-reel",
@@ -1125,8 +1164,12 @@
     "video": "reels/takaki.mp4",
     "cover": "reels/takaki-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "takaki"
+    "status": "published",
+    "source": "takaki",
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "media_id": "18382273081245969",
+    "error": null,
+    "published_at": "2026-12-22T09:08+00:00"
   },
   {
     "id": "tharp-mid-atlantic-ridge-short3",
@@ -1148,8 +1191,11 @@
     "video": "reels/tharp-mid-atlantic-ridge-short3.mp4",
     "cover": "reels/tharp-mid-atlantic-ridge-short3-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "videos/tharp-mid-atlantic-ridge"
+    "status": "published",
+    "source": "videos/tharp-mid-atlantic-ridge",
+    "media_id": "17884526634556005",
+    "error": null,
+    "published_at": "2026-12-22T10:07+00:00"
   },
   {
     "id": "bose-2-reel",
@@ -1171,8 +1217,87 @@
     "video": "reels/bose-2.mp4",
     "cover": "reels/bose-2-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "bose-2"
+    "status": "published",
+    "source": "bose-2",
+    "photo_credits": "Photos: Wikimedia Commons — Georges Chevalier (CC BY-SA 4.0); Sufe (CC BY-SA 4.0)",
+    "media_id": "18113441237212523",
+    "error": null,
+    "published_at": "2026-12-23T09:09+00:00"
+  },
+  {
+    "id": "chandrasekhar",
+    "type": "carousel",
+    "date": "2026-12-23",
+    "time": "19:00",
+    "figure": "Subrahmanyan Chandrasekhar",
+    "slides": [
+      "THE TEEN WHO WEIGHED *DYING STARS*",
+      "1930: a 19-year-old sails from India to England, working out on board how a *star* can die.",
+      "His answer: a dead star's core heavier than about *1.4 Suns* can't settle quietly. Something far stranger awaits it.",
+      "In 1935, aged 24, he shared it in London. Arthur Eddington, one of astronomy's biggest names, publicly *ridiculed* it. Who was right?",
+      "Nature sided with him. The \"Chandrasekhar limit\" now helps explain exploding stars and black holes. Nobel Prize: *1983*."
+    ],
+    "caption": "The teen who weighed dying stars.\nHe worked out his big idea on a ship at 19.\nNASA's Chandra X-ray Observatory, launched in 1999, is named after him.\nHis uncle, C. V. Raman, also won a Nobel Prize.\nIf you could name a telescope after anyone, who would it be?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#Astronomy",
+      "#Space",
+      "#BlackHoles",
+      "#HistoryOfScience",
+      "#AheadOfTheirTime"
+    ],
+    "sources": [
+      {
+        "name": "The Nobel Prize: Subrahmanyan Chandrasekhar, Biographical",
+        "url": "https://www.nobelprize.org/prizes/physics/1983/chandrasekhar/biographical/"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Subrahmanyan Chandrasekhar",
+        "url": "https://www.britannica.com/biography/Subrahmanyan-Chandrasekhar"
+      }
+    ],
+    "picture_query": "Subrahmanyan Chandrasekhar portrait",
+    "pictures": [
+      "Subrahmanyan Chandrasekhar portrait",
+      "Ocean liner 1930s",
+      "White dwarf Sirius B",
+      "Arthur Eddington portrait",
+      "Chandra X-ray Observatory"
+    ],
+    "kickers": [
+      "AHEAD OF HIS TIME",
+      "AT SEA, 1930",
+      "THE IDEA",
+      "LONDON, 1935",
+      "THE VERDICT"
+    ],
+    "outro": "The sky finally agreed with him.",
+    "mood": "triumph",
+    "hooks": [
+      "THE TEEN WHO WEIGHED DYING STARS",
+      "HE DID STAR MATH AT SEA",
+      "A GIANT OF ASTRONOMY WAS WRONG",
+      "THE STAR LIMIT BORN ON A SHIP",
+      "HOW HEAVY CAN A DEAD STAR BE?"
+    ],
+    "series": "Ahead of Their Time - ideas that were rejected, then proven right",
+    "factcheck": [
+      "Slide 3 (\"any star heavier than about 1.4 Suns can't fade quietly\") was inaccurate. The Chandrasekhar limit applies to the mass of a white dwarf, the star's collapsed remnant, not to the star's total mass. Many stars heavier than 1.4 Suns shed mass and still end as white dwarfs. Rewrote it as: a dead star's core heavier than about 1.4 Suns cannot settle into a quiet white dwarf.",
+      "Hook \"48 YEARS TO PROVE HIM RIGHT\" was dubious. The 1935 to 1983 gap is the time to his Nobel Prize, which is recognition, not a proof date. His work was also dated 1930-31, not 1935. Replaced it with a fully true hook.",
+      "Hook \"ASTRONOMY'S BIGGEST NAME WAS WRONG\" and the matching phrase in slide 4 relied on an unmeasurable superlative. Eddington was very prominent, but \"biggest\" is a judgment call. Softened both to \"a giant of astronomy\" and \"one of astronomy's biggest names\".",
+      "Hook \"WHAT DOES A STAR WEIGH BEFORE DEATH?\" was slightly misleading, since the limit concerns the mass of the remnant. Changed it to \"HOW HEAVY CAN A DEAD STAR BE?\".",
+      "Slide 2 \"how a star dies\" was loosened to \"how a star can die\" to match what he actually calculated, the fate of white dwarf matter.",
+      "Checked and kept as accurate: the 1930 voyage at age 19; the 1935 London talk at age 24 (Royal Astronomical Society, January 1935); Eddington's public attack on the idea; the 1983 Nobel Prize; the Chandra X-ray Observatory launched in 1999 and named after him; C. V. Raman as his uncle (a Nobel laureate, 1930); both source URLs."
+    ],
+    "approved": true,
+    "status": "published",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "design": 2,
+    "slide_count": 6,
+    "media_id": "18012251654792067",
+    "error": null,
+    "published_at": "2026-12-23T19:16+00:00"
   },
   {
     "id": "dantzig-reel",
@@ -1194,7 +1319,1194 @@
     "video": "reels/dantzig.mp4",
     "cover": "reels/dantzig-cover.jpg",
     "approved": true,
+    "status": "published",
+    "source": "dantzig",
+    "photo_credits": "Photos: Wikimedia Commons — Mbzt (CC BY 4.0)",
+    "media_id": "17913720597326190",
+    "error": null,
+    "published_at": "2026-12-23T11:03+00:00"
+  },
+  {
+    "id": "mcclintock",
+    "type": "carousel",
+    "date": "2026-12-23",
+    "time": "12:30",
+    "figure": "Barbara McClintock",
+    "slides": [
+      "WHAT IF GENES *COULD JUMP*?",
+      "Cold Spring Harbor, 1940s. Barbara McClintock studied speckled corn kernels and saw a pattern the textbooks *couldn't explain*.",
+      "Her answer: some pieces of DNA *jump*. They hop along the chromosomes, switching other genes on and off.",
+      "1951: she presented it, and many colleagues were puzzled. Genes were supposed to stay put. Years later, other labs found *jumping DNA* too. Then came Stockholm.",
+      "Nobel Prize, 1983, at 81, won alone. Jumping DNA and its relics make up *nearly half* of your genome."
+    ],
+    "caption": "What if genes could jump?\nBarbara McClintock saw DNA jump in corn in the 1940s, when genes were thought to stay put.\nShe won the 1983 Nobel Prize in Physiology or Medicine, alone, at 81.\nJumping DNA and its relics make up nearly half of your genome.\nWhat's the longest you've waited to be proven right?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#BarbaraMcClintock",
+      "#WomenInScience",
+      "#Genetics",
+      "#ScienceHistory",
+      "#AheadOfTheirTime"
+    ],
+    "sources": [
+      {
+        "name": "Nobel Prize: Barbara McClintock Facts",
+        "url": "https://www.nobelprize.org/prizes/medicine/1983/mcclintock/facts/"
+      },
+      {
+        "name": "NLM Profiles in Science: The Barbara McClintock Papers",
+        "url": "https://profiles.nlm.nih.gov/spotlight/ll"
+      }
+    ],
+    "picture_query": "Barbara McClintock portrait",
+    "pictures": [
+      "Barbara McClintock portrait",
+      "Cold Spring Harbor Laboratory",
+      "Indian corn maize kernels",
+      "Barbara McClintock microscope",
+      "Barbara McClintock 1983 Nobel"
+    ],
+    "kickers": [
+      "BARBARA McCLINTOCK",
+      "NEW YORK, 1940s",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "She was right. Corn knew first.",
+    "mood": "triumph",
+    "hooks": [
+      "WHAT IF GENES COULD JUMP?",
+      "SHE WON THE NOBEL ALONE AT 81",
+      "81 YEARS OLD. FINALLY HONORED.",
+      "THE WOMAN WHO WATCHED CORN",
+      "THE DNA THAT WOULDN'T STAY PUT"
+    ],
+    "series": "Ahead of Their Time - ideas that were rejected, then proven right",
+    "factcheck": [
+      "Slide 0 / hook 'SHE WAITED 32 YEARS' (also in the caption): the number depends on the start date. 1951 (her Cold Spring Harbor symposium talk) to 1983 is 32, but she reported transposition work earlier, and she was honoured during the gap (National Academy of Sciences in 1944, National Medal of Science in 1970). 'Waited' is too loose to be fully true, so I replaced the hook with the fully true 'WHAT IF GENES COULD JUMP?' from the hooks list and rewrote the caption opener to match.",
+      "Hooks list: removed '32 YEARS' and replaced it with 'SHE WON THE NOBEL ALONE AT 81', which is documented. Changed '81 YEARS OLD. FINALLY RIGHT.' to '...FINALLY HONORED.' because she was right all along; what came late was the recognition.",
+      "Slide 3: '1951: colleagues were puzzled' is a well-documented reaction to her 1951 symposium talk, but I made it explicitly about that talk and softened it to 'many colleagues'. 'Other labs found jumping DNA too' is true (mobile elements in bacteria, from the late 1960s onward).",
+      "Slide 4: 'Jumping DNA fills nearly half of your genome' is imprecise. Transposable elements and their mostly inactive ancient remnants make up about 45% of the human genome, so the wording now says 'and its relics make up'.",
+      "Caption: removed 'In 1945 she became the first woman president of the Genetics Society of America'. The year is shaky (she was elected in 1944 and held the office in 1945) and neither listed source clearly confirms it, so I cut it rather than risk it. The caption's final line was reworded to match the new opener.",
+      "Checked and left unchanged: Cold Spring Harbor in the 1940s, speckled maize kernels, DNA elements moving and switching genes on and off, the 1983 Nobel Prize in Physiology or Medicine at age 81 awarded to her alone, and the sources."
+    ],
+    "approved": true,
+    "status": "published",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — AdmOxalate (CC BY 3.0); inkknife_2000 (7.5 million views +) (CC BY-SA 2.0)",
+    "design": 2,
+    "slide_count": 6,
+    "media_id": "18146780272614779",
+    "error": null,
+    "published_at": "2026-12-23T11:58+00:00"
+  },
+  {
+    "id": "bellburnell",
+    "type": "carousel",
+    "date": "2026-12-24",
+    "time": "19:00",
+    "figure": "Jocelyn Bell Burnell",
+    "slides": [
+      "A STRANGE SIGNAL. EVERY *1.3 SECONDS.*",
+      "Cambridge, 1967. Jocelyn Bell, 24, helped build a *field of wires* to hear space. Then one chart looked wrong.",
+      "The beat was so exact, her team joked *little green men*. The truth: a collapsed star, spinning like a lighthouse.",
+      "The 1974 Nobel went to her supervisor, not her. Decades later she won $3 million and *gave it all away*.",
+      "Pulsars now point to *our address* on the Pioneer plaques, drifting through space. Her gift funds the next discoverers."
+    ],
+    "caption": "A strange signal. Every 1.3 seconds.\nJocelyn Bell was a 24-year-old PhD student when she spotted it on a paper chart.\nIn 2018 she donated her entire $3 million prize to fund physics scholarships for women, refugees and under-represented ethnic minorities.\nIf you picked up a signal like that, what would you guess it was?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WomenInScience",
+      "#Astronomy",
+      "#Pulsars",
+      "#JocelynBellBurnell",
+      "#HistoryOfScience"
+    ],
+    "sources": [
+      {
+        "name": "Jocelyn Bell Burnell (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell"
+      },
+      {
+        "name": "The Nobel Prize in Physics 1974",
+        "url": "https://www.nobelprize.org/prizes/physics/1974/summary/"
+      },
+      {
+        "name": "Pioneer plaque (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pioneer_plaque"
+      }
+    ],
+    "picture_query": "Jocelyn Bell Burnell portrait",
+    "pictures": [
+      "Jocelyn Bell Burnell portrait",
+      "Mullard Radio Astronomy Observatory",
+      "Pulsar",
+      "Antony Hewish",
+      "Pioneer plaque"
+    ],
+    "kickers": [
+      "THE SIGNAL",
+      "CAMBRIDGE, 1967",
+      "THE DISCOVERY",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "She found the sky's heartbeat.",
+    "mood": "triumph",
+    "hooks": [
+      "A STRANGE SIGNAL. EVERY 1.3 SECONDS.",
+      "SHE GAVE AWAY $3 MILLION",
+      "THE SCRUFF THAT CHANGED ASTRONOMY",
+      "THE STUDENT WHO FOUND PULSARS",
+      "WHO WAS TICKING IN SPACE?"
+    ],
+    "series": "Women History Overlooked",
+    "factcheck": [
+      "Caption: the 2018 Breakthrough Prize money went to the Institute of Physics for students who are women, from under-represented ethnic minorities, or refugees. 'Under-represented students' was too vague, so I made it precise.",
+      "All other claims checked out and were left as they were: the ~1.33 s pulse period (so '1.3 seconds' is accurate), Bell aged 24 in 1967, the wire array she helped build, the 'little green men' joke (LGM-1), the rotating neutron star explanation, the 1974 Nobel going to Hewish (shared with Ryle) and not to her, the $3 million 2018 Special Breakthrough Prize given away in full, and the Pioneer plaque's pulsar map locating the Sun."
+    ],
+    "approved": true,
+    "status": "published",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Launch_of_IYA_2009,_Paris_-_Grygar,_Bell (CC BY-SA 3.0); Cmglee (CC BY-SA 3.0); Rickie97 (CC BY-SA 4.0); Willy Pragher (CC BY 3.0 de)",
+    "design": 2,
+    "slide_count": 6,
+    "media_id": "17953105179365887",
+    "error": null,
+    "published_at": "2026-12-24T19:10+00:00"
+  },
+  {
+    "id": "chandrasekhar-reel",
+    "type": "reel",
+    "date": "2026-12-24",
+    "time": "09:30",
+    "figure": "Subrahmanyan Chandrasekhar",
+    "caption": "The teen who weighed dying stars.\nHe worked out his big idea on a ship at 19.\nNASA's Chandra X-ray Observatory, launched in 1999, is named after him.\nHis uncle, C. V. Raman, also won a Nobel Prize.\nIf you could name a telescope after anyone, who would it be?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#Astronomy",
+      "#Space",
+      "#BlackHoles",
+      "#HistoryOfScience",
+      "#AheadOfTheirTime"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons (public domain)",
+    "video": "reels/chandrasekhar.mp4",
+    "cover": "reels/chandrasekhar-cover.jpg",
+    "approved": true,
+    "status": "published",
+    "source": "chandrasekhar",
+    "media_id": "17917717896566224",
+    "error": null,
+    "published_at": "2026-12-24T09:10+00:00"
+  },
+  {
+    "id": "mcclintock-reel",
+    "type": "reel",
+    "date": "2026-12-24",
+    "time": "16:30",
+    "figure": "Barbara McClintock",
+    "caption": "What if genes could jump?\nBarbara McClintock saw DNA jump in corn in the 1940s, when genes were thought to stay put.\nShe won the 1983 Nobel Prize in Physiology or Medicine, alone, at 81.\nJumping DNA and its relics make up nearly half of your genome.\nWhat's the longest you've waited to be proven right?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#BarbaraMcClintock",
+      "#WomenInScience",
+      "#Genetics",
+      "#ScienceHistory",
+      "#AheadOfTheirTime"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — AdmOxalate (CC BY 3.0); inkknife_2000 (7.5 million views +) (CC BY-SA 2.0)",
+    "video": "reels/mcclintock.mp4",
+    "cover": "reels/mcclintock-cover.jpg",
+    "approved": true,
+    "status": "published",
+    "source": "mcclintock",
+    "media_id": "17966999831997478",
+    "error": null,
+    "published_at": "2026-12-24T16:07+00:00"
+  },
+  {
+    "id": "noether",
+    "type": "carousel",
+    "date": "2026-12-24",
+    "time": "12:30",
+    "figure": "Emmy Noether",
+    "slides": [
+      "SHE SOLVED EINSTEIN'S *PUZZLE*",
+      "Göttingen, 1915. Emmy Noether, 33, has *no salary* and no title. Yet top mathematicians call her in to crack a puzzle in Einstein's theory.",
+      "In 1918 she proved a *hidden link*: every continuous symmetry in nature secretly guarantees a quantity that never changes.",
+      "Expected: an answer about relativity. Instead she found a *law behind the laws*, while still unpaid.",
+      "Physicists still use her theorem to build theories of particles and the universe. Einstein called her a creative mathematical *genius*."
+    ],
+    "caption": "She solved Einstein's puzzle.\nIn 1918, Emmy Noether proved that every continuous symmetry in nature comes with something that never changes, such as energy.\nHer early lectures were advertised under a colleague's name, because she wasn't allowed to be listed.\nEinstein praised her in The New York Times in 1935.\nHad you heard her name before today?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EmmyNoether",
+      "#WomenInSTEM",
+      "#HistoryOfScience",
+      "#Physics",
+      "#Mathematics"
+    ],
+    "sources": [
+      {
+        "name": "MacTutor: Emmy Amalie Noether",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Emmy Noether",
+        "url": "https://www.britannica.com/biography/Emmy-Noether"
+      }
+    ],
+    "picture_query": "Emmy Noether portrait",
+    "pictures": [
+      "Emmy Noether portrait",
+      "Göttingen University mathematical institute",
+      "Noether's theorem",
+      "Albert Einstein 1921 portrait",
+      "ATLAS detector Large Hadron Collider"
+    ],
+    "kickers": [
+      "EMMY NOETHER",
+      "GÖTTINGEN, 1915",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Her law still holds.",
+    "mood": "triumph",
+    "hooks": [
+      "SHE SOLVED EINSTEIN'S PUZZLE",
+      "THE UNPAID GENIUS OF GÖTTINGEN",
+      "ONE THEOREM BEHIND MODERN PHYSICS",
+      "WHO CRACKED EINSTEIN'S ENERGY PROBLEM?",
+      "THE WOMAN EINSTEIN PRAISED"
+    ],
+    "series": "Women History Overlooked",
+    "factcheck": [
+      "Slide 2 and the caption said 'every symmetry'. Noether's first theorem covers continuous symmetries only, so I changed it to 'every continuous symmetry'.",
+      "Slide 3 had the same imprecision, and I made the same fix there.",
+      "Slide 4 said 'Expected: a small fix to Einstein's math'. That expectation is not documented. Hilbert and Klein invited her to Göttingen to help with open questions in general relativity, including energy conservation. I reworded the head fake to 'an answer about relativity' without the invented expectation.",
+      "Slide 5 said her theorem is used to build theories of 'particles, light and the universe'. I narrowed it to the safer 'particles and the universe'. I also changed Einstein's praise to the documented wording from his 1935 New York Times tribute, 'creative mathematical genius'.",
+      "The hook 'SHE SOLVED EINSTEIN'S PUZZLE' is substantively true: her 1918 paper resolved the energy-conservation problem in general relativity. So the hook stays.",
+      "Verified and unchanged: Göttingen in 1915, her age of 33, no salary or title, the 1918 theorem, the lectures advertised under Hilbert's name, and Einstein's praise in The New York Times in 1935."
+    ],
+    "approved": true,
+    "status": "published",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — L3erdnik (CC BY-SA 4.0); VasuVR (CC BY 4.0)",
+    "design": 2,
+    "slide_count": 6,
+    "media_id": "18137269441785008",
+    "error": null,
+    "published_at": "2026-12-24T12:00+00:00"
+  },
+  {
+    "id": "bellburnell-reel",
+    "type": "reel",
+    "date": "2026-12-25",
+    "time": "09:30",
+    "figure": "Jocelyn Bell Burnell",
+    "caption": "A strange signal. Every 1.3 seconds.\nJocelyn Bell was a 24-year-old PhD student when she spotted it on a paper chart.\nIn 2018 she donated her entire $3 million prize to fund physics scholarships for women, refugees and under-represented ethnic minorities.\nIf you picked up a signal like that, what would you guess it was?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#WomenInScience",
+      "#Astronomy",
+      "#Pulsars",
+      "#JocelynBellBurnell",
+      "#HistoryOfScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Launch_of_IYA_2009,_Paris_-_Grygar,_Bell (CC BY-SA 3.0); Cmglee (CC BY-SA 3.0); Rickie97 (CC BY-SA 4.0); Willy Pragher (CC BY 3.0 de)",
+    "video": "reels/bellburnell.mp4",
+    "cover": "reels/bellburnell-cover.jpg",
+    "approved": true,
+    "status": "published",
+    "source": "bellburnell",
+    "media_id": "18127062125089614",
+    "error": null,
+    "published_at": "2026-12-25T09:06+00:00"
+  },
+  {
+    "id": "germain",
+    "type": "carousel",
+    "date": "2026-12-25",
+    "time": "19:00",
+    "figure": "Sophie Germain",
+    "slides": [
+      "SHE SIGNED HER MATH AS A *MAN*",
+      "Paris, 1794. Sophie, 18, is barred from the École Polytechnique. So she borrows a *student's name* and submits her work.",
+      "She attacked Fermat's Last Theorem, open since the 1600s. Her *Germain primes* covered a whole family of cases at once.",
+      "Gauss believed 'Le Blanc' was a man. When French troops invaded his region, she feared for his safety and revealed herself. He wrote back with *admiration*.",
+      "Third try, 1816: she won the Paris Academy prize, the first woman to do so. Her *elasticity* work helped lay the groundwork for a whole new theory."
+    ],
+    "caption": "She signed her math as a man.\nSophie Germain had no school place, no job and no title. She still entered the Paris Academy contest three times, and won.\nShe died in 1831, before Göttingen could award the honorary degree Gauss backed for her.\nHer death certificate reads 'property holder', not mathematician.\nWould you have kept using the fake name, or dropped it? Tell us below.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#SophieGermain",
+      "#WomenInSTEM",
+      "#MathHistory",
+      "#FermatsLastTheorem",
+      "#HistoryOfScience"
+    ],
+    "sources": [
+      {
+        "name": "MacTutor (University of St Andrews): Sophie Germain",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Germain/"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Sophie Germain",
+        "url": "https://www.britannica.com/biography/Sophie-Germain"
+      }
+    ],
+    "picture_query": "Sophie Germain portrait",
+    "pictures": [
+      "Sophie Germain portrait",
+      "École Polytechnique Paris 1790s",
+      "Fermat Last Theorem Arithmetica Diophantus",
+      "Carl Friedrich Gauss portrait",
+      "Chladni figures vibrating plate"
+    ],
+    "kickers": [
+      "THE PRICE OF GENIUS",
+      "PARIS, 1794",
+      "THE IDEA",
+      "THE TWIST",
+      "PARIS, 1816"
+    ],
+    "outro": "Sophie Germain. Now you know.",
+    "mood": "triumph",
+    "hooks": [
+      "SHE SIGNED HER MATH AS A MAN",
+      "THE GIRL WHO BORROWED A NAME",
+      "THREE TRIES FOR ONE PRIZE",
+      "WHO WAS MONSIEUR LE BLANC?",
+      "BANNED FROM CLASS, SHE STILL WON"
+    ],
+    "series": "The Price of Genius - extraordinary sacrifice and stubbornness",
+    "factcheck": [
+      "Slide 4: Germain's 1806 fear for Gauss came when French troops occupied his region. She asked General Pernety to check on him, and her identity came out then. Gauss's admiring reply is dated 1807. 'In 1807, she confessed' compressed this and was imprecise, so I removed the date and described the true sequence.",
+      "Slide 4: 'fearing for his safety' was ambiguous. It now says she feared for Gauss because of the French invasion.",
+      "Slide 5: 'Her elasticity math shaped engineering' is an exaggeration. Her prize memoir had errors and was later corrected by others, though it helped found elastic-plate theory. Changed to the better-documented claim that it helped lay the groundwork for elasticity theory.",
+      "Hooks, slides 1-3, kickers, pictures, caption, hashtags and sources checked and kept. These are supported: the Le Blanc pseudonym, the 1794 École Polytechnique exclusion, the Fermat work (Germain's theorem on primes p with 2p+1 prime), three Academy contest attempts ending in the 1816 win, the first-woman-prize claim, the Göttingen honorary degree Gauss backed before her 1831 death, and the 'property holder' (rentière) death certificate."
+    ],
+    "approved": true,
+    "status": "published",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Jérémy Barande (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6,
+    "media_id": "18097826537197524",
+    "error": null,
+    "published_at": "2026-12-25T19:05+00:00"
+  },
+  {
+    "id": "noether-reel",
+    "type": "reel",
+    "date": "2026-12-25",
+    "time": "16:30",
+    "figure": "Emmy Noether",
+    "caption": "She solved Einstein's puzzle.\nIn 1918, Emmy Noether proved that every continuous symmetry in nature comes with something that never changes, such as energy.\nHer early lectures were advertised under a colleague's name, because she wasn't allowed to be listed.\nEinstein praised her in The New York Times in 1935.\nHad you heard her name before today?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EmmyNoether",
+      "#WomenInSTEM",
+      "#HistoryOfScience",
+      "#Physics",
+      "#Mathematics"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — L3erdnik (CC BY-SA 4.0); VasuVR (CC BY 4.0)",
+    "video": "reels/noether.mp4",
+    "cover": "reels/noether-cover.jpg",
+    "approved": true,
+    "status": "published",
+    "source": "noether",
+    "media_id": "18021473582986340",
+    "error": null,
+    "published_at": "2026-12-25T16:00+00:00"
+  },
+  {
+    "id": "tu",
+    "type": "carousel",
+    "date": "2026-12-25",
+    "time": "12:30",
+    "figure": "Tu Youyou",
+    "slides": [
+      "SHE TESTED THE *CURE* ON HERSELF",
+      "1969, Beijing. Malaria was outsmarting the old drugs. Tu Youyou, a researcher with no doctorate, was handed *the mission*.",
+      "After hundreds of failed tests, she reread a *1,600-year-old* recipe. It used cold water, not boiling. Heat, she suspected, was killing the cure.",
+      "Before any patient took it, Tu *volunteered to be the first* human test subject, in case it was toxic.",
+      "In 2015, at 84, she won the Nobel Prize. Her drug now anchors *first-line* malaria treatment worldwide."
+    ],
+    "caption": "She tested the cure on herself.\nTu Youyou had no doctorate, no research experience abroad and no seat in a national academy. She was nicknamed the \"three noes\" scientist.\nHer breakthrough still came from the plant sweet wormwood and a very old book.\nWould you swallow your own experiment? Tell us below.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#TuYouyou",
+      "#WomenInScience",
+      "#Malaria",
+      "#NobelPrize",
+      "#HistoryOfMedicine"
+    ],
+    "sources": [
+      {
+        "name": "Nobel Prize in Physiology or Medicine 2015 – Press release",
+        "url": "https://www.nobelprize.org/prizes/medicine/2015/press-release/"
+      },
+      {
+        "name": "Lasker Foundation – Artemisinin therapy for malaria (Tu Youyou)",
+        "url": "https://laskerfoundation.org/winners/artemisinin-therapy-for-malaria/"
+      }
+    ],
+    "picture_query": "Tu Youyou portrait",
+    "pictures": [
+      "Tu Youyou portrait",
+      "Anopheles mosquito",
+      "Zhouhou beiji fang Ge Hong",
+      "Artemisia annua sweet wormwood",
+      "Tu Youyou Nobel Prize 2015"
+    ],
+    "kickers": [
+      "THE PRICE",
+      "BEIJING, 1969",
+      "THE CLUE",
+      "THE RISK",
+      "STOCKHOLM, 2015"
+    ],
+    "outro": "A weed. A recipe. Her courage.",
+    "mood": "triumph",
+    "hooks": [
+      "SHE TESTED THE CURE ON HERSELF",
+      "NO DOCTORATE. ONE NOBEL PRIZE.",
+      "380 EXTRACTS. ONE ANSWER.",
+      "A MALARIA DRUG HIDDEN IN AN OLD BOOK",
+      "THE CLUE WAS 1,600 YEARS OLD"
+    ],
+    "series": "The Price of Genius - extraordinary sacrifice and stubbornness",
+    "factcheck": [
+      "Slide 3: the 1,600-year-old recipe (Ge Hong's Zhouhou Beiji Fang) does not say 'don't boil the plant'. It describes soaking the herb in cold water and wringing out the juice. That Tu concluded heat was destroying the active ingredient is her inference. I rewrote it as 'it used cold water, not boiling' and 'heat, she suspected, was killing the cure'.",
+      "Slide 5: 'the standard malaria treatment worldwide' overstates it. Artemisinin-based combination therapies are the WHO-recommended first-line treatment, mainly for falciparum malaria, not for every case. Reworded to 'anchors first-line malaria treatment worldwide'.",
+      "Hook 4 'THE WOMAN WHO BEAT MALARIA' is false, because malaria has not been beaten and still kills many people. Replaced it with a fully true hook of similar punch: 'A MALARIA DRUG HIDDEN IN AN OLD BOOK'.",
+      "Caption: 'no degree abroad' was inaccurate. The 'three noes' usually refer to no postgraduate degree, no overseas study or research experience, and no membership of a national academy. Changed to 'no research experience abroad'.",
+      "Checked and kept as documented: 1969 start in Beijing, no doctorate, rising resistance to old drugs, 380 extracts, the 1,600-year-old text (c. 340 CE, so about 1,600 years old when she read it), her self-testing for safety, the Nobel in 2015 at age 84, and the sweet wormwood/Artemisia annua link."
+    ],
+    "approved": true,
+    "status": "published",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Bengt Nyman from Vaxholm, Sweden (CC BY 2.0); Kristian Peters -- Fabelfroh 11:39, 16 S (CC BY-SA 3.0); Bengt Nyman (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6,
+    "media_id": "18110925131376082",
+    "error": null,
+    "published_at": "2026-12-25T11:56+00:00"
+  },
+  {
+    "id": "germain-reel",
+    "type": "reel",
+    "date": "2026-12-26",
+    "time": "09:30",
+    "figure": "Sophie Germain",
+    "caption": "She signed her math as a man.\nSophie Germain had no school place, no job and no title. She still entered the Paris Academy contest three times, and won.\nShe died in 1831, before Göttingen could award the honorary degree Gauss backed for her.\nHer death certificate reads 'property holder', not mathematician.\nWould you have kept using the fake name, or dropped it? Tell us below.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#SophieGermain",
+      "#WomenInSTEM",
+      "#MathHistory",
+      "#FermatsLastTheorem",
+      "#HistoryOfScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Jérémy Barande (CC BY-SA 3.0)",
+    "video": "reels/germain.mp4",
+    "cover": "reels/germain-cover.jpg",
+    "approved": true,
     "status": "draft",
-    "source": "dantzig"
+    "source": "germain"
+  },
+  {
+    "id": "kwolek",
+    "type": "carousel",
+    "date": "2026-12-26",
+    "time": "12:30",
+    "figure": "Stephanie Kwolek",
+    "slides": [
+      "THE CLOUDY LIQUID BEHIND *BODY ARMOR*",
+      "1965, Delaware. DuPont chemist Stephanie Kwolek hunts for a *light, strong fiber* to make tougher car tires.",
+      "She made an odd, cloudy liquid. Spun into fiber, it proved *five times stronger than steel*, weight for weight.",
+      "But the technician feared it would clog his machine and *refused to spin it*, until she persuaded him.",
+      "That fiber became Kevlar: *bullet-resistant vests*, helmets, even bike tires. One persistent chemist's fiber now protects people around the world."
+    ],
+    "caption": "The cloudy liquid behind body armor\n\nStephanie Kwolek took a DuPont job at 23 to save for medical school. She never left chemistry.\nShe retired after four decades, and her fiber is still in body armor today.\n\nWould you have trusted the cloudy batch, or poured it down the drain?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#StephanieKwolek",
+      "#Kevlar",
+      "#WomenInSTEM",
+      "#Chemistry",
+      "#HistoryOfScience"
+    ],
+    "sources": [
+      {
+        "name": "Science History Institute - Stephanie Kwolek",
+        "url": "https://www.sciencehistory.org/education/scientific-biographies/stephanie-kwolek/"
+      },
+      {
+        "name": "National Inventors Hall of Fame - Stephanie L. Kwolek",
+        "url": "https://www.invent.org/inductees/stephanie-l-kwolek"
+      }
+    ],
+    "picture_query": "Stephanie Kwolek portrait",
+    "pictures": [
+      "Stephanie Kwolek portrait",
+      "DuPont Experimental Station Wilmington",
+      "Kevlar fiber",
+      "spinneret fiber spinning",
+      "Kevlar bulletproof vest"
+    ],
+    "kickers": [
+      "THE HUNT",
+      "DELAWARE, 1965",
+      "THE CLOUDY BATCH",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Curiosity can build body armor.",
+    "mood": "triumph",
+    "hooks": [
+      "THE CLOUDY LIQUID BEHIND *BODY ARMOR*",
+      "WOULD YOU THROW THIS AWAY?",
+      "THE WOMAN WHO SAVED A FAILED BATCH",
+      "STRONGER THAN STEEL, BORN CLOUDY",
+      "THE CHEMIST WHO TRUSTED A MESS"
+    ],
+    "series": "Accidental Discoveries - happy accidents that changed the world",
+    "factcheck": [
+      "Hook (slides[0] and hooks[0]): 'STOPS BULLETS' overstates the case. The liquid doesn't stop bullets, and Kevlar vests are bullet-resistant, not bulletproof. Replaced it with a fully true hook about body armor.",
+      "Slide 1: removed the age '42'. Kwolek was born 31 July 1923, so she was 41 or 42 depending on the month of the 1965 discovery, and the exact date is not clearly documented.",
+      "Slide 2: the order was confusing, because it showed the fiber being spun before the technician refused to spin it. Rewrote it so the cloudy liquid comes first. The 'five times stronger than steel, weight for weight' claim is well documented and kept.",
+      "Slide 3: 'Everyone expected a failed batch' was an unsupported generalisation. The documented story is that the technician, Charles Midgett, feared the cloudy solution would clog the spinneret and refused to spin it until she persuaded him. Rewrote the slide to say that.",
+      "Slide 4: 'bulletproof vests' changed to 'bullet-resistant vests'. Replaced 'stubborn' with 'persistent' and dropped 'worldwide' phrasing that could not be sourced precisely.",
+      "Kicker 'HAPPY ACCIDENT' and hashtag #AccidentalDiscoveries: the discovery was not an accident. Kwolek was deliberately researching polymer solutions for a strong, light fiber. Replaced the kicker with 'THE HUNT' and the hashtag with #Chemistry.",
+      "Outro 'Curiosity can stop a bullet' made the same overclaim as the hook. Changed it to a true statement.",
+      "Caption: the first line repeated the 'stops bullets' hook, so it now matches the new hook. The DuPont job at 23 for medical-school savings, the roughly four decades at DuPont, and Kevlar still being used in body armor are well documented and kept."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Staff photographer (CC BY-SA 3.0); Mwanner (CC BY-SA 3.0); Unknown authorUnknown author (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "spencer",
+    "type": "carousel",
+    "date": "2026-12-26",
+    "time": "19:00",
+    "figure": "Percy Spencer",
+    "slides": [
+      "HIS *MELTED* CANDY BAR CHANGED DINNER",
+      "Maine mill boy Percy Spencer left school young, taught himself electronics, then helped *mass-produce radar tubes* in WWII.",
+      "1945: standing by a working magnetron, his pocket candy bar reportedly *melted*. His next test: popcorn.",
+      "The popcorn popped. Waves built to spot planes could *cook food*. The 1947 Radarange weighed about 750 pounds.",
+      "Reheating leftovers in minutes traces back to a self-taught man who got *curious*, not annoyed."
+    ],
+    "caption": "His melted candy bar changed dinner.\nPercy Spencer never finished grammar school, yet rose to senior vice president at Raytheon.\nHis radar-tube method reportedly lifted output from 17 tubes a day to 2,600.\nCuriosity beat a messy pocket.\nWhat food do you reheat most often?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#AccidentalDiscoveries",
+      "#PercySpencer",
+      "#HistoryOfScience",
+      "#Microwave",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Percy Spencer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Percy_Spencer"
+      },
+      {
+        "name": "Percy Spencer - Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Percy-Spencer"
+      }
+    ],
+    "picture_query": "Percy Spencer portrait",
+    "pictures": [
+      "Percy Spencer portrait",
+      "Howland Maine",
+      "Cavity magnetron",
+      "Radarange 1947 microwave oven",
+      "Microwave oven"
+    ],
+    "kickers": [
+      "HAPPY ACCIDENT",
+      "WORLD WAR II",
+      "1945",
+      "THE TWIST",
+      "YOUR KITCHEN"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "wonder",
+    "hooks": [
+      "HIS MELTED CANDY BAR CHANGED DINNER",
+      "A SCHOOL DROPOUT SPED UP RADAR TUBES",
+      "WHAT MELTED IN PERCY'S POCKET?",
+      "THE DROPOUT BEHIND YOUR MICROWAVE",
+      "1 CANDY BAR, 1 INVENTION"
+    ],
+    "series": "Accidental Discoveries - happy accidents that changed the world",
+    "factcheck": [
+      "Hook 'A MILL BOY OUTSMARTED RADAR EXPERTS' is an unsupported, exaggerated claim. Nothing documents him outsmarting experts, only that he improved magnetron production. I replaced it with a fully true hook of similar punch.",
+      "Slide 2: 'He didn't wipe it off. He fetched popcorn.' invents a detail (the wiping). The documented sequence is that the melted candy bar (a peanut cluster bar in many accounts) led him to test popcorn next. The candy bar anecdote comes from Spencer's own telling, so I added 'reportedly' in the body and made the popcorn test the documented follow-up. The slide 0 hook is left unchanged because the melted-candy-bar story is the well-known core of his account.",
+      "Slide 2: I clarified the date wording ('standing by a working magnetron') so it doesn't read as a garbled phrase. The 1945 date matches standard sources.",
+      "Slide 3: 'The first oven weighed about 750 pounds' was imprecise. The 750 lb figure belongs to the 1947 Radarange, not the first experimental device, so I named it.",
+      "Slide 4: 'Every leftover you reheat... began with' overstated it, since the microwave oven developed through many hands. I softened it to 'traces back to'.",
+      "Slide 1: 'helped mass-produce radar tubes' kept as is; it is accurate. Caption claims (left grammar school, senior vice president at Raytheon, 17 to 2,600 tubes a day, already marked 'reportedly') are consistent with standard sources and kept."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Quintin Soloviev (CC BY 4.0); Schrauber5 (CC BY-SA 4.0); TaurusEmerald (CC BY-SA 4.0); Pamperchu (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "tu-reel",
+    "type": "reel",
+    "date": "2026-12-26",
+    "time": "16:30",
+    "figure": "Tu Youyou",
+    "caption": "She tested the cure on herself.\nTu Youyou had no doctorate, no research experience abroad and no seat in a national academy. She was nicknamed the \"three noes\" scientist.\nHer breakthrough still came from the plant sweet wormwood and a very old book.\nWould you swallow your own experiment? Tell us below.",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#TuYouyou",
+      "#WomenInScience",
+      "#Malaria",
+      "#NobelPrize",
+      "#HistoryOfMedicine"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Bengt Nyman from Vaxholm, Sweden (CC BY 2.0); Kristian Peters -- Fabelfroh 11:39, 16 S (CC BY-SA 3.0); Bengt Nyman (CC BY-SA 4.0)",
+    "video": "reels/tu.mp4",
+    "cover": "reels/tu-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "tu"
+  },
+  {
+    "id": "jones",
+    "type": "carousel",
+    "date": "2026-12-27",
+    "time": "19:00",
+    "figure": "Frederick McKinley Jones",
+    "slides": [
+      "WHO KEEPS YOUR FOOD *COLD?*",
+      "Born in Cincinnati in 1893, Frederick Jones left school young and taught himself *engineering*. No degree. No formal training.",
+      "In the late 1930s he built a cooling unit that rode on a moving truck. Fresh food could *travel* farther.",
+      "Cooling wasn't his field. He built sound gear for cinemas. Yet his units later kept medicine and *blood serum* cold in WWII.",
+      "Fresh food and medicines cross countries cold thanks to his idea. In 1991 he was posthumously awarded the *National Medal of Technology*."
+    ],
+    "caption": "Who keeps your food cold?\n\nFrederick McKinley Jones never earned an engineering degree, yet he held more than 60 patents.\nHis truck cooling units helped carry medicine and blood serum in WWII.\nIn 1991 he became the first African American to receive the National Medal of Technology, posthumously.\n\nWhat's the one cold food you could never live without?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#FrederickMcKinleyJones",
+      "#HiddenHistory",
+      "#BlackHistory",
+      "#Inventors",
+      "#DidYouKnow"
+    ],
+    "sources": [
+      {
+        "name": "Britannica: Frederick McKinley Jones",
+        "url": "https://www.britannica.com/biography/Frederick-McKinley-Jones"
+      },
+      {
+        "name": "Wikipedia: Frederick McKinley Jones",
+        "url": "https://en.wikipedia.org/wiki/Frederick_McKinley_Jones"
+      }
+    ],
+    "picture_query": "Frederick McKinley Jones portrait",
+    "pictures": [
+      "Frederick McKinley Jones portrait",
+      "Cincinnati 1890s street",
+      "Refrigerated truck 1940s",
+      "Mobile army surgical hospital World War II",
+      "Supermarket frozen food aisle"
+    ],
+    "kickers": [
+      "WHAT IF...",
+      "CINCINNATI, 1893",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "triumph",
+    "hooks": [
+      "WHO KEEPS YOUR FOOD COLD?",
+      "NO DEGREE. HE COOLED THE WORLD.",
+      "60 PATENTS, ONE FORGOTTEN NAME",
+      "THE MECHANIC WHO MOVED WINTER",
+      "WHAT IF TRUCKS COULDN'T CHILL?"
+    ],
+    "series": "What If They Never Existed? - how everyday life depends on one forgotten person",
+    "factcheck": [
+      "Slide 1: removed 'No lab'. His lack of lab access is not documented, and he did work as a mechanic and electrician. Replaced with the safer 'No formal training'.",
+      "Slide 2: softened 'Fresh food could finally travel' to 'travel farther'. Truck refrigeration was not entirely new, and the documented achievement is a practical mechanical unit for trucks.",
+      "Slide 3: changed 'blood' to 'blood serum' and 'medicine', which matches Britannica's wording that his units preserved food, medicine and blood serum in WWII.",
+      "Slide 4: removed 'ice cream', which is not specifically documented, and replaced it with 'fresh food'. Also made clear the 1991 National Medal of Technology was awarded posthumously, since Jones died in 1961 and 'won' implied he was alive.",
+      "Caption: added 'posthumously' to the 1991 medal claim for the same reason. Changed 'helped carry blood and medicine' to 'blood serum' for accuracy.",
+      "Hooks, 60 patents ('more than 60'), the Cincinnati birth, 1893, and the 'first African American' medal claim are well documented and unchanged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "skip": true,
+    "skip_reason": "no free real photo of this person"
+  },
+  {
+    "id": "knight",
+    "type": "carousel",
+    "date": "2026-12-27",
+    "time": "19:00",
+    "figure": "Margaret E. Knight",
+    "slides": [
+      "WHO GAVE THE BAG A BOTTOM?",
+      "Margaret Knight, once a child mill worker, built a paper bag machine. Then a man *tried to patent it*.",
+      "Her machine folded and glued *flat bottoms*, so paper bags could stand up and carry groceries. Whose idea was it?",
+      "Charles Annan reportedly argued a woman could not invent it. She showed *her notebooks* and drawings, and won.",
+      "Her patent came in 1871. Machines like hers still make *flat-bottomed bags* today. She kept inventing for decades."
+    ],
+    "caption": "The woman behind the flat-bottomed paper bag.\nAs a child mill worker, she reportedly designed a loom safety device after seeing a worker get hurt.\nAnd the man who tried to patent her machine had reportedly seen her model in a machine shop.\nShe challenged him in a patent dispute, and her notebooks won.\nWhat everyday object do you use daily without ever wondering who invented it?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MargaretKnight",
+      "#WomenInSTEM",
+      "#HistoryFacts",
+      "#Inventors",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Margaret E. Knight - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Margaret_E._Knight"
+      },
+      {
+        "name": "National Women's Hall of Fame - Margaret Knight",
+        "url": "https://www.womenofthehall.org/inductee/margaret-knight/"
+      }
+    ],
+    "picture_query": "Margaret E. Knight portrait",
+    "pictures": [
+      "Margaret E. Knight portrait",
+      "Margaret Knight paper bag machine patent drawing",
+      "Paper bag machine 19th century",
+      "Margaret Knight patent 1871",
+      "Brown paper grocery bag"
+    ],
+    "kickers": [
+      "THE FORGOTTEN BRAIN",
+      "MASSACHUSETTS, 1870S",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Next bag, remember Margaret Knight.",
+    "mood": "triumph",
+    "hooks": [
+      "THE WOMAN BEHIND THE FLAT-BOTTOMED BAG",
+      "WHO GAVE THE BAG A BOTTOM?",
+      "HE TRIED TO PATENT HER MACHINE",
+      "YOUR GROCERY BAG HAS A HERO",
+      "ONE WOMAN, ONE FLAT BOTTOM"
+    ],
+    "series": "What If They Never Existed? - how everyday life depends on one forgotten person",
+    "factcheck": [
+      "Slide 0 / hooks[0] and caption line 1: 'The woman behind your paper bag' overclaims, because paper bags and bag-making machines existed before Knight. Her documented contribution is the machine that folded and glued flat-bottomed bags. Slide 0 now uses the true hook 'WHO GAVE THE BAG A BOTTOM?', and hooks[0] and the caption line were reworded to 'flat-bottomed'.",
+      "hooks[2]: 'HE PATENTED HER MACHINE. SHE SUED.' is inaccurate. Annan tried to patent her design, and she challenged him in a patent interference proceeding, not an ordinary lawsuit. Replaced with 'HE TRIED TO PATENT HER MACHINE.'",
+      "Slide 1: 'a man patented it first' is not well documented. Sources say Charles Annan applied for or tried to patent her design after seeing her model, and she won the dispute. Changed to 'tried to patent it'.",
+      "Slide 2: 'square bottoms' changed to 'flat bottoms', the standard description, for consistency with the other slides.",
+      "Slide 3: she also relied on witnesses and dated drawings, but the notebooks and drawings claim is documented, so it stays. The 'reportedly' on Annan's argument is kept.",
+      "Slide 4: 'The flat-bottomed bag in your kitchen is her idea' overstates the case, since modern bags come from later machines. Changed to the documented point that machines based on hers still make flat-bottomed bags. The 1871 patent date is correct.",
+      "Caption: 'the man who patented her machine' changed to 'the man who tried to patent', and 'She took him to court' changed to a patent dispute, since it was not a court trial. The child-inventor loom device remains hedged with 'reportedly', and the machine-shop detail is also hedged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Jorge Royan (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "kwolek-reel",
+    "type": "reel",
+    "date": "2026-12-27",
+    "time": "09:30",
+    "figure": "Stephanie Kwolek",
+    "caption": "The cloudy liquid behind body armor\n\nStephanie Kwolek took a DuPont job at 23 to save for medical school. She never left chemistry.\nShe retired after four decades, and her fiber is still in body armor today.\n\nWould you have trusted the cloudy batch, or poured it down the drain?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#StephanieKwolek",
+      "#Kevlar",
+      "#WomenInSTEM",
+      "#Chemistry",
+      "#HistoryOfScience"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Staff photographer (CC BY-SA 3.0); Mwanner (CC BY-SA 3.0); Unknown authorUnknown author (CC BY-SA 4.0)",
+    "video": "reels/kwolek.mp4",
+    "cover": "reels/kwolek-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "kwolek"
+  },
+  {
+    "id": "spencer-reel",
+    "type": "reel",
+    "date": "2026-12-27",
+    "time": "16:30",
+    "figure": "Percy Spencer",
+    "caption": "His melted candy bar changed dinner.\nPercy Spencer never finished grammar school, yet rose to senior vice president at Raytheon.\nHis radar-tube method reportedly lifted output from 17 tubes a day to 2,600.\nCuriosity beat a messy pocket.\nWhat food do you reheat most often?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#AccidentalDiscoveries",
+      "#PercySpencer",
+      "#HistoryOfScience",
+      "#Microwave",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Quintin Soloviev (CC BY 4.0); Schrauber5 (CC BY-SA 4.0); TaurusEmerald (CC BY-SA 4.0); Pamperchu (CC BY-SA 4.0)",
+    "video": "reels/spencer.mp4",
+    "cover": "reels/spencer-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "spencer"
+  },
+  {
+    "id": "west",
+    "type": "carousel",
+    "date": "2026-12-27",
+    "time": "12:30",
+    "figure": "Gladys West",
+    "slides": [
+      "SHE MAPPED THE *LUMPY* EARTH",
+      "1956: Gladys West, from a Virginia farming family, starts work as a *mathematician* at a US Navy base.",
+      "Earth is not a perfect ball. She programmed room-sized computers to model its *precise shape* from satellite data.",
+      "Everyone pictures rockets and famous inventors. Her *quiet calculations* helped lay groundwork that GPS relied on.",
+      "Next time your phone says \"turn left\", remember her. In 2018, the US Air Force added her to its *Hall of Fame*."
+    ],
+    "caption": "She mapped the lumpy Earth.\nGravity makes \"sea level\" rise and dip by up to roughly 100 metres above and below a smooth reference shape.\nGladys West helped compute accurate models of that shape, and GPS needs that accuracy.\nShe joined the US Air Force Space and Missile Pioneers Hall of Fame in 2018.\nWhat was the last place GPS saved you from getting lost?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GladysWest",
+      "#WomenInSTEM",
+      "#HiddenFigures",
+      "#GPS",
+      "#ScienceHistory"
+    ],
+    "sources": [
+      {
+        "name": "Wikipedia: Gladys West",
+        "url": "https://en.wikipedia.org/wiki/Gladys_West"
+      },
+      {
+        "name": "Wikipedia: Geoid",
+        "url": "https://en.wikipedia.org/wiki/Geoid"
+      }
+    ],
+    "picture_query": "Gladys West portrait",
+    "pictures": [
+      "Gladys West portrait",
+      "Naval Surface Warfare Center Dahlgren Division",
+      "IBM 7030 Stretch",
+      "Geoid Earth gravity model",
+      "GPS satellite constellation"
+    ],
+    "kickers": [
+      "WHAT IF?",
+      "VIRGINIA, 1956",
+      "THE WORK",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Next time, remember Gladys West.",
+    "mood": "wonder",
+    "hooks": [
+      "SHE MAPPED THE LUMPY EARTH",
+      "WHO MODELLED THE EARTH BEHIND GPS?",
+      "THE EARTH ISN'T ROUND. SHE MODELLED IT.",
+      "THE MATHEMATICIAN WHO MODELLED EARTH'S SHAPE",
+      "ONE MATHEMATICIAN. ONE LUMPY PLANET."
+    ],
+    "series": "What If They Never Existed? - how everyday life depends on one forgotten person",
+    "factcheck": [
+      "Slide 2: 'a Virginia farmer's daughter' narrowed the documented fact. She was born in Sutherland, Virginia, into a farming family. I changed it to 'from a Virginia farming family'.",
+      "Slide 3: 'calculate its true shape' overstated the result. She worked on highly accurate models of the Earth's shape (geodesy), including satellite altimetry data. I changed it to 'model its precise shape'.",
+      "Slide 4: 'GPS leaned on a Navy mathematician's quiet calculations' overstated her role. Her Earth-shape modelling contributed to the groundwork GPS relied on, but she did not make GPS. I softened it to 'helped lay groundwork' and kept the sentence in the same style.",
+      "Slide 5: 'thank her' implied she was solely responsible for GPS navigation. I changed it to 'remember her'. The 2018 Air Force Space and Missile Pioneers Hall of Fame induction is correct and was kept.",
+      "Hooks list: 'THE MATHEMATICIAN BEHIND YOUR MAPS' and 'WHO TAUGHT GPS THE EARTH'S SHAPE?' overclaimed her role. 'THE EARTH ISN'T ROUND. SHE KNEW.' wrongly implied she discovered something known for centuries. 'ONE NAVY MATHEMATICIAN' blurred that she was a civilian mathematician at a Navy facility. I replaced these with accurate hooks of similar punch. The slide 1 hook 'SHE MAPPED THE *LUMPY* EARTH' is fully true as geodetic modelling of the Earth's shape, so it stays.",
+      "Caption: 'sea level rise and dip by roughly 100 metres' was imprecise. The geoid varies by roughly 100 m above and below a smooth reference ellipsoid (about -106 m to +85 m). I reworded this, and 'helped computers calculate that shape precisely' now says she helped compute accurate models of it.",
+      "Picture and kicker checks: IBM 7030 Stretch (which she programmed), Dahlgren (Naval Proving Ground, now NSWC Dahlgren) and 1956 are well documented and unchanged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Mark Pellegrini (CC BY-SA 1.0); FCrameri (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "kitasato",
+    "type": "carousel",
+    "date": "2026-12-28",
+    "time": "12:30",
+    "figure": "Shibasaburo Kitasato",
+    "slides": [
+      "ONE PAPER. TWO MEN. ONE PRIZE.",
+      "Berlin, 1889. Kitasato, a doctor from rural Japan, grew the *tetanus germ* in pure culture. Nobody had managed it.",
+      "1890: with Emil von Behring, he showed one animal's *blood* could protect another. A cure could travel.",
+      "Their paper carried both names. The first Medicine Nobel, 1901, went to Behring alone. Kitasato went home and *built*.",
+      "His idea lives on in antivenoms. In 2015, a *Kitasato Institute* scientist won the Medicine Nobel he never did."
+    ],
+    "caption": "One paper. Two men. One prize.\nIn 1894, Kitasato rushed to plague-stricken Hong Kong. He and Alexandre Yersin are both named in the story of the plague germ, though the credit is still debated.\nHis Tokyo institute trained young scientists, and the lab that carries his name later produced a Nobel winner.\nShould the 1901 prize have been shared? Yes or no?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#TheMissingNobel",
+      "#Kitasato",
+      "#HistoryOfMedicine",
+      "#ScienceHistory",
+      "#NobelPrize"
+    ],
+    "sources": [
+      {
+        "name": "NobelPrize.org: Emil von Behring, Facts (1901)",
+        "url": "https://www.nobelprize.org/prizes/medicine/1901/behring/facts/"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Kitasato Shibasaburo",
+        "url": "https://www.britannica.com/biography/Kitasato-Shibasaburo"
+      },
+      {
+        "name": "NobelPrize.org: Satoshi Ōmura, Facts (2015)",
+        "url": "https://www.nobelprize.org/prizes/medicine/2015/omura/facts/"
+      }
+    ],
+    "picture_query": "Shibasaburo Kitasato portrait",
+    "pictures": [
+      "Shibasaburo Kitasato portrait",
+      "Robert Koch laboratory Berlin",
+      "Clostridium tetani tetanus bacillus",
+      "Emil von Behring portrait",
+      "Kitasato Institute Tokyo"
+    ],
+    "kickers": [
+      "THE MISSING NOBEL",
+      "BERLIN, 1889",
+      "THE IDEA",
+      "THE TWIST",
+      "FULL CIRCLE"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "triumph",
+    "hooks": [
+      "ONE PAPER. TWO MEN. ONE PRIZE.",
+      "THE FIRST NOBEL SKIPPED HIM",
+      "WHO SHARED THE PAPER, NOT THE PRIZE?",
+      "HE CO-DISCOVERED THE FIRST ANTITOXIN",
+      "HE GREW THE GERM NOBODY COULD"
+    ],
+    "series": "The Missing Nobel - scientists the Nobel Prize overlooked",
+    "factcheck": [
+      "Slide 1: removed the age '36'. Sources give conflicting birth dates, so his age in 1889 is uncertain.",
+      "Slide 1: removed 'alone' and 'set out to'. He worked in Koch's institute in Berlin, so 'alone' is misleading. The documented fact is that he obtained the first pure culture of the tetanus bacillus in 1889.",
+      "Slide 4: reworded to 'His idea lives on in antivenoms' so that it points to serum therapy, which was the principle. The 2015 claim stands: Satoshi Ōmura of the Kitasato Institute shared the Medicine Nobel.",
+      "Hook 4: 'THE MAN BEHIND THE FIRST ANTITOXIN' overstated his role, since Behring shared the work. Replaced with the accurate 'HE CO-DISCOVERED THE FIRST ANTITOXIN'.",
+      "Caption: 'credited as a co-discoverer of the plague germ' is contested. His 1894 Hong Kong claim is disputed, and Alexandre Yersin is the one usually credited. Reworded to say both men are named and the credit is debated.",
+      "Checked and left unchanged: 1890 Behring and Kitasato paper under both names, 1901 first Medicine Nobel to Behring alone, Kitasato's 1894 trip to Hong Kong, the Tokyo institute he founded, and the sources."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — わがまま小皇帝 (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "knight-reel",
+    "type": "reel",
+    "date": "2026-12-28",
+    "time": "16:30",
+    "figure": "Margaret E. Knight",
+    "caption": "The woman behind the flat-bottomed paper bag.\nAs a child mill worker, she reportedly designed a loom safety device after seeing a worker get hurt.\nAnd the man who tried to patent her machine had reportedly seen her model in a machine shop.\nShe challenged him in a patent dispute, and her notebooks won.\nWhat everyday object do you use daily without ever wondering who invented it?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MargaretKnight",
+      "#WomenInSTEM",
+      "#HistoryFacts",
+      "#Inventors",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Jorge Royan (CC BY-SA 3.0)",
+    "video": "reels/knight.mp4",
+    "cover": "reels/knight-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "knight"
+  },
+  {
+    "id": "lederberg",
+    "type": "carousel",
+    "date": "2026-12-28",
+    "time": "19:00",
+    "figure": "Esther Lederberg",
+    "slides": [
+      "SHE STAMPED BACTERIA WITH *VELVET*",
+      "Esther Lederberg, a young geneticist, finds a *virus* called lambda hiding inside ordinary gut bacteria.",
+      "Next, a clever trick she developed with Joshua: press sterile *velvet* onto a dish of bacteria, then stamp identical copies onto new dishes.",
+      "Many scientists thought drugs made bacteria adapt. Velvet copies showed resistant ones were *already there*, never exposed to the drug.",
+      "The 1958 Nobel went to her husband Joshua, for work on bacterial genetics. The method still helps us study *antibiotic resistance*."
+    ],
+    "caption": "She stamped bacteria with velvet.\nHer trick worked like a photocopier for living colonies.\nThe lambda virus she found later became a favourite lab tool for carrying genes.\nThe 1958 Nobel in her field went to her husband, for other work.\nWhat everyday object would you least expect to find in a science lab?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EstherLederberg",
+      "#WomenInScience",
+      "#Microbiology",
+      "#ScienceHistory",
+      "#AntibioticResistance"
+    ],
+    "sources": [
+      {
+        "name": "Esther Lederberg - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Esther_Lederberg"
+      },
+      {
+        "name": "The Nobel Prize in Physiology or Medicine 1958 - Joshua Lederberg facts",
+        "url": "https://www.nobelprize.org/prizes/medicine/1958/lederberg/facts/"
+      }
+    ],
+    "picture_query": "Esther Lederberg portrait",
+    "pictures": [
+      "Esther Lederberg portrait",
+      "Bacteriophage lambda",
+      "Replica plating velvet",
+      "Antibiotic resistance petri dish",
+      "Joshua Lederberg Esther Lederberg"
+    ],
+    "kickers": [
+      "THE VELVET TRICK",
+      "WISCONSIN, 1950",
+      "THE IDEA, 1952",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Remember the woman with the velvet.",
+    "mood": "wonder",
+    "hooks": [
+      "SHE STAMPED BACTERIA WITH VELVET",
+      "WHY DID A SCIENTIST USE VELVET?",
+      "THE WOMAN WHO COPIED BACTERIA",
+      "ONE VELVET CLOTH, ONE BIG PROOF",
+      "A VELVET CLOTH IN A LAB"
+    ],
+    "series": "The Missing Nobel - scientists the Nobel Prize overlooked",
+    "factcheck": [
+      "Slide 2 and the 'THE IDEA, 1952' kicker: replica plating was developed jointly by Esther and Joshua Lederberg (1952), not by Esther alone. The slide now credits both, and 'clean' velvet became 'sterile' velvet, which is the documented method.",
+      "Slide 3: the body is well documented (the Lederbergs' replica-plating experiment showed that resistant mutants pre-exist drug exposure), so I left it as is.",
+      "Slide 4: 'for other work' was vague. The 1958 Nobel (shared with Beadle and Tatum) was for Joshua's discoveries on genetic recombination and the organization of bacterial genetic material. It was not for replica plating, and Esther was not among the recipients. The slide now says this. 'Her ideas still guide' became 'The method still helps', because the method was joint.",
+      "Kicker 'THE MISSING NOBEL' framed an opinion (that she should have won) as fact. It is replaced with the neutral 'THE VELVET TRICK'.",
+      "Hooks list: 'A VELVET CLOTH, A MISSED NOBEL' implies she was owed a Nobel, which is a judgement, not a documented fact. It is replaced with the neutral 'A VELVET CLOTH IN A LAB'. Slide 0 (the main hook) is fully true and unchanged.",
+      "Slide 1 and the caption: the lambda phage discovery in E. coli K-12 (1950, Wisconsin) and lambda's later use as a gene-carrying vector are well documented, so I left them unchanged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Dr. Victor Padilla-Sanchez, PhD (CC BY-SA 4.0); Pilarbini (CC BY-SA 4.0); HansN. (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "west-reel",
+    "type": "reel",
+    "date": "2026-12-28",
+    "time": "09:30",
+    "figure": "Gladys West",
+    "caption": "She mapped the lumpy Earth.\nGravity makes \"sea level\" rise and dip by up to roughly 100 metres above and below a smooth reference shape.\nGladys West helped compute accurate models of that shape, and GPS needs that accuracy.\nShe joined the US Air Force Space and Missile Pioneers Hall of Fame in 2018.\nWhat was the last place GPS saved you from getting lost?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#GladysWest",
+      "#WomenInSTEM",
+      "#HiddenFigures",
+      "#GPS",
+      "#ScienceHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Mark Pellegrini (CC BY-SA 1.0); FCrameri (CC BY-SA 4.0)",
+    "video": "reels/west.mp4",
+    "cover": "reels/west-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "west"
+  },
+  {
+    "id": "kitasato-reel",
+    "type": "reel",
+    "date": "2026-12-29",
+    "time": "09:30",
+    "figure": "Shibasaburo Kitasato",
+    "caption": "One paper. Two men. One prize.\nIn 1894, Kitasato rushed to plague-stricken Hong Kong. He and Alexandre Yersin are both named in the story of the plague germ, though the credit is still debated.\nHis Tokyo institute trained young scientists, and the lab that carries his name later produced a Nobel winner.\nShould the 1901 prize have been shared? Yes or no?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#TheMissingNobel",
+      "#Kitasato",
+      "#HistoryOfMedicine",
+      "#ScienceHistory",
+      "#NobelPrize"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — わがまま小皇帝 (CC BY-SA 3.0)",
+    "video": "reels/kitasato.mp4",
+    "cover": "reels/kitasato-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "kitasato"
+  },
+  {
+    "id": "lederberg-reel",
+    "type": "reel",
+    "date": "2026-12-29",
+    "time": "16:30",
+    "figure": "Esther Lederberg",
+    "caption": "She stamped bacteria with velvet.\nHer trick worked like a photocopier for living colonies.\nThe lambda virus she found later became a favourite lab tool for carrying genes.\nThe 1958 Nobel in her field went to her husband, for other work.\nWhat everyday object would you least expect to find in a science lab?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EstherLederberg",
+      "#WomenInScience",
+      "#Microbiology",
+      "#ScienceHistory",
+      "#AntibioticResistance"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Dr. Victor Padilla-Sanchez, PhD (CC BY-SA 4.0); Pilarbini (CC BY-SA 4.0); HansN. (CC BY-SA 4.0)",
+    "video": "reels/lederberg.mp4",
+    "cover": "reels/lederberg-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "lederberg"
   }
 ]
