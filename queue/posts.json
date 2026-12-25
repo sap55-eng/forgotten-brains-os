@@ -2060,6 +2060,79 @@
     "skip_reason": "no free real photo of this person"
   },
   {
+    "id": "knight",
+    "type": "carousel",
+    "date": "2026-12-27",
+    "time": "19:00",
+    "figure": "Margaret E. Knight",
+    "slides": [
+      "WHO GAVE THE BAG A BOTTOM?",
+      "Margaret Knight, once a child mill worker, built a paper bag machine. Then a man *tried to patent it*.",
+      "Her machine folded and glued *flat bottoms*, so paper bags could stand up and carry groceries. Whose idea was it?",
+      "Charles Annan reportedly argued a woman could not invent it. She showed *her notebooks* and drawings, and won.",
+      "Her patent came in 1871. Machines like hers still make *flat-bottomed bags* today. She kept inventing for decades."
+    ],
+    "caption": "The woman behind the flat-bottomed paper bag.\nAs a child mill worker, she reportedly designed a loom safety device after seeing a worker get hurt.\nAnd the man who tried to patent her machine had reportedly seen her model in a machine shop.\nShe challenged him in a patent dispute, and her notebooks won.\nWhat everyday object do you use daily without ever wondering who invented it?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MargaretKnight",
+      "#WomenInSTEM",
+      "#HistoryFacts",
+      "#Inventors",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Margaret E. Knight - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Margaret_E._Knight"
+      },
+      {
+        "name": "National Women's Hall of Fame - Margaret Knight",
+        "url": "https://www.womenofthehall.org/inductee/margaret-knight/"
+      }
+    ],
+    "picture_query": "Margaret E. Knight portrait",
+    "pictures": [
+      "Margaret E. Knight portrait",
+      "Margaret Knight paper bag machine patent drawing",
+      "Paper bag machine 19th century",
+      "Margaret Knight patent 1871",
+      "Brown paper grocery bag"
+    ],
+    "kickers": [
+      "THE FORGOTTEN BRAIN",
+      "MASSACHUSETTS, 1870S",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Next bag, remember Margaret Knight.",
+    "mood": "triumph",
+    "hooks": [
+      "THE WOMAN BEHIND THE FLAT-BOTTOMED BAG",
+      "WHO GAVE THE BAG A BOTTOM?",
+      "HE TRIED TO PATENT HER MACHINE",
+      "YOUR GROCERY BAG HAS A HERO",
+      "ONE WOMAN, ONE FLAT BOTTOM"
+    ],
+    "series": "What If They Never Existed? - how everyday life depends on one forgotten person",
+    "factcheck": [
+      "Slide 0 / hooks[0] and caption line 1: 'The woman behind your paper bag' overclaims, because paper bags and bag-making machines existed before Knight. Her documented contribution is the machine that folded and glued flat-bottomed bags. Slide 0 now uses the true hook 'WHO GAVE THE BAG A BOTTOM?', and hooks[0] and the caption line were reworded to 'flat-bottomed'.",
+      "hooks[2]: 'HE PATENTED HER MACHINE. SHE SUED.' is inaccurate. Annan tried to patent her design, and she challenged him in a patent interference proceeding, not an ordinary lawsuit. Replaced with 'HE TRIED TO PATENT HER MACHINE.'",
+      "Slide 1: 'a man patented it first' is not well documented. Sources say Charles Annan applied for or tried to patent her design after seeing her model, and she won the dispute. Changed to 'tried to patent it'.",
+      "Slide 2: 'square bottoms' changed to 'flat bottoms', the standard description, for consistency with the other slides.",
+      "Slide 3: she also relied on witnesses and dated drawings, but the notebooks and drawings claim is documented, so it stays. The 'reportedly' on Annan's argument is kept.",
+      "Slide 4: 'The flat-bottomed bag in your kitchen is her idea' overstates the case, since modern bags come from later machines. Changed to the documented point that machines based on hers still make flat-bottomed bags. The 1871 patent date is correct.",
+      "Caption: 'the man who patented her machine' changed to 'the man who tried to patent', and 'She took him to court' changed to a patent dispute, since it was not a court trial. The child-inventor loom device remains hedged with 'reportedly', and the machine-shop detail is also hedged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Jorge Royan (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
     "id": "kwolek-reel",
     "type": "reel",
     "date": "2026-12-27",
@@ -2181,6 +2254,178 @@
     "slide_count": 6
   },
   {
+    "id": "kitasato",
+    "type": "carousel",
+    "date": "2026-12-28",
+    "time": "12:30",
+    "figure": "Shibasaburo Kitasato",
+    "slides": [
+      "ONE PAPER. TWO MEN. ONE PRIZE.",
+      "Berlin, 1889. Kitasato, a doctor from rural Japan, grew the *tetanus germ* in pure culture. Nobody had managed it.",
+      "1890: with Emil von Behring, he showed one animal's *blood* could protect another. A cure could travel.",
+      "Their paper carried both names. The first Medicine Nobel, 1901, went to Behring alone. Kitasato went home and *built*.",
+      "His idea lives on in antivenoms. In 2015, a *Kitasato Institute* scientist won the Medicine Nobel he never did."
+    ],
+    "caption": "One paper. Two men. One prize.\nIn 1894, Kitasato rushed to plague-stricken Hong Kong. He and Alexandre Yersin are both named in the story of the plague germ, though the credit is still debated.\nHis Tokyo institute trained young scientists, and the lab that carries his name later produced a Nobel winner.\nShould the 1901 prize have been shared? Yes or no?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#TheMissingNobel",
+      "#Kitasato",
+      "#HistoryOfMedicine",
+      "#ScienceHistory",
+      "#NobelPrize"
+    ],
+    "sources": [
+      {
+        "name": "NobelPrize.org: Emil von Behring, Facts (1901)",
+        "url": "https://www.nobelprize.org/prizes/medicine/1901/behring/facts/"
+      },
+      {
+        "name": "Encyclopaedia Britannica: Kitasato Shibasaburo",
+        "url": "https://www.britannica.com/biography/Kitasato-Shibasaburo"
+      },
+      {
+        "name": "NobelPrize.org: Satoshi Ōmura, Facts (2015)",
+        "url": "https://www.nobelprize.org/prizes/medicine/2015/omura/facts/"
+      }
+    ],
+    "picture_query": "Shibasaburo Kitasato portrait",
+    "pictures": [
+      "Shibasaburo Kitasato portrait",
+      "Robert Koch laboratory Berlin",
+      "Clostridium tetani tetanus bacillus",
+      "Emil von Behring portrait",
+      "Kitasato Institute Tokyo"
+    ],
+    "kickers": [
+      "THE MISSING NOBEL",
+      "BERLIN, 1889",
+      "THE IDEA",
+      "THE TWIST",
+      "FULL CIRCLE"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "triumph",
+    "hooks": [
+      "ONE PAPER. TWO MEN. ONE PRIZE.",
+      "THE FIRST NOBEL SKIPPED HIM",
+      "WHO SHARED THE PAPER, NOT THE PRIZE?",
+      "HE CO-DISCOVERED THE FIRST ANTITOXIN",
+      "HE GREW THE GERM NOBODY COULD"
+    ],
+    "series": "The Missing Nobel - scientists the Nobel Prize overlooked",
+    "factcheck": [
+      "Slide 1: removed the age '36'. Sources give conflicting birth dates, so his age in 1889 is uncertain.",
+      "Slide 1: removed 'alone' and 'set out to'. He worked in Koch's institute in Berlin, so 'alone' is misleading. The documented fact is that he obtained the first pure culture of the tetanus bacillus in 1889.",
+      "Slide 4: reworded to 'His idea lives on in antivenoms' so that it points to serum therapy, which was the principle. The 2015 claim stands: Satoshi Ōmura of the Kitasato Institute shared the Medicine Nobel.",
+      "Hook 4: 'THE MAN BEHIND THE FIRST ANTITOXIN' overstated his role, since Behring shared the work. Replaced with the accurate 'HE CO-DISCOVERED THE FIRST ANTITOXIN'.",
+      "Caption: 'credited as a co-discoverer of the plague germ' is contested. His 1894 Hong Kong claim is disputed, and Alexandre Yersin is the one usually credited. Reworded to say both men are named and the credit is debated.",
+      "Checked and left unchanged: 1890 Behring and Kitasato paper under both names, 1901 first Medicine Nobel to Behring alone, Kitasato's 1894 trip to Hong Kong, the Tokyo institute he founded, and the sources."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — わがまま小皇帝 (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
+    "id": "knight-reel",
+    "type": "reel",
+    "date": "2026-12-28",
+    "time": "16:30",
+    "figure": "Margaret E. Knight",
+    "caption": "The woman behind the flat-bottomed paper bag.\nAs a child mill worker, she reportedly designed a loom safety device after seeing a worker get hurt.\nAnd the man who tried to patent her machine had reportedly seen her model in a machine shop.\nShe challenged him in a patent dispute, and her notebooks won.\nWhat everyday object do you use daily without ever wondering who invented it?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#MargaretKnight",
+      "#WomenInSTEM",
+      "#HistoryFacts",
+      "#Inventors",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Jorge Royan (CC BY-SA 3.0)",
+    "video": "reels/knight.mp4",
+    "cover": "reels/knight-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "knight"
+  },
+  {
+    "id": "lederberg",
+    "type": "carousel",
+    "date": "2026-12-28",
+    "time": "19:00",
+    "figure": "Esther Lederberg",
+    "slides": [
+      "SHE STAMPED BACTERIA WITH *VELVET*",
+      "Esther Lederberg, a young geneticist, finds a *virus* called lambda hiding inside ordinary gut bacteria.",
+      "Next, a clever trick she developed with Joshua: press sterile *velvet* onto a dish of bacteria, then stamp identical copies onto new dishes.",
+      "Many scientists thought drugs made bacteria adapt. Velvet copies showed resistant ones were *already there*, never exposed to the drug.",
+      "The 1958 Nobel went to her husband Joshua, for work on bacterial genetics. The method still helps us study *antibiotic resistance*."
+    ],
+    "caption": "She stamped bacteria with velvet.\nHer trick worked like a photocopier for living colonies.\nThe lambda virus she found later became a favourite lab tool for carrying genes.\nThe 1958 Nobel in her field went to her husband, for other work.\nWhat everyday object would you least expect to find in a science lab?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EstherLederberg",
+      "#WomenInScience",
+      "#Microbiology",
+      "#ScienceHistory",
+      "#AntibioticResistance"
+    ],
+    "sources": [
+      {
+        "name": "Esther Lederberg - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Esther_Lederberg"
+      },
+      {
+        "name": "The Nobel Prize in Physiology or Medicine 1958 - Joshua Lederberg facts",
+        "url": "https://www.nobelprize.org/prizes/medicine/1958/lederberg/facts/"
+      }
+    ],
+    "picture_query": "Esther Lederberg portrait",
+    "pictures": [
+      "Esther Lederberg portrait",
+      "Bacteriophage lambda",
+      "Replica plating velvet",
+      "Antibiotic resistance petri dish",
+      "Joshua Lederberg Esther Lederberg"
+    ],
+    "kickers": [
+      "THE VELVET TRICK",
+      "WISCONSIN, 1950",
+      "THE IDEA, 1952",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Remember the woman with the velvet.",
+    "mood": "wonder",
+    "hooks": [
+      "SHE STAMPED BACTERIA WITH VELVET",
+      "WHY DID A SCIENTIST USE VELVET?",
+      "THE WOMAN WHO COPIED BACTERIA",
+      "ONE VELVET CLOTH, ONE BIG PROOF",
+      "A VELVET CLOTH IN A LAB"
+    ],
+    "series": "The Missing Nobel - scientists the Nobel Prize overlooked",
+    "factcheck": [
+      "Slide 2 and the 'THE IDEA, 1952' kicker: replica plating was developed jointly by Esther and Joshua Lederberg (1952), not by Esther alone. The slide now credits both, and 'clean' velvet became 'sterile' velvet, which is the documented method.",
+      "Slide 3: the body is well documented (the Lederbergs' replica-plating experiment showed that resistant mutants pre-exist drug exposure), so I left it as is.",
+      "Slide 4: 'for other work' was vague. The 1958 Nobel (shared with Beadle and Tatum) was for Joshua's discoveries on genetic recombination and the organization of bacterial genetic material. It was not for replica plating, and Esther was not among the recipients. The slide now says this. 'Her ideas still guide' became 'The method still helps', because the method was joint.",
+      "Kicker 'THE MISSING NOBEL' framed an opinion (that she should have won) as fact. It is replaced with the neutral 'THE VELVET TRICK'.",
+      "Hooks list: 'A VELVET CLOTH, A MISSED NOBEL' implies she was owed a Nobel, which is a judgement, not a documented fact. It is replaced with the neutral 'A VELVET CLOTH IN A LAB'. Slide 0 (the main hook) is fully true and unchanged.",
+      "Slide 1 and the caption: the lambda phage discovery in E. coli K-12 (1950, Wisconsin) and lambda's later use as a gene-carrying vector are well documented, so I left them unchanged."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Dr. Victor Padilla-Sanchez, PhD (CC BY-SA 4.0); Pilarbini (CC BY-SA 4.0); HansN. (CC BY-SA 4.0)",
+    "design": 2,
+    "slide_count": 6
+  },
+  {
     "id": "west-reel",
     "type": "reel",
     "date": "2026-12-28",
@@ -2203,5 +2448,53 @@
     "approved": true,
     "status": "draft",
     "source": "west"
+  },
+  {
+    "id": "kitasato-reel",
+    "type": "reel",
+    "date": "2026-12-29",
+    "time": "09:30",
+    "figure": "Shibasaburo Kitasato",
+    "caption": "One paper. Two men. One prize.\nIn 1894, Kitasato rushed to plague-stricken Hong Kong. He and Alexandre Yersin are both named in the story of the plague germ, though the credit is still debated.\nHis Tokyo institute trained young scientists, and the lab that carries his name later produced a Nobel winner.\nShould the 1901 prize have been shared? Yes or no?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#TheMissingNobel",
+      "#Kitasato",
+      "#HistoryOfMedicine",
+      "#ScienceHistory",
+      "#NobelPrize"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — わがまま小皇帝 (CC BY-SA 3.0)",
+    "video": "reels/kitasato.mp4",
+    "cover": "reels/kitasato-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "kitasato"
+  },
+  {
+    "id": "lederberg-reel",
+    "type": "reel",
+    "date": "2026-12-29",
+    "time": "16:30",
+    "figure": "Esther Lederberg",
+    "caption": "She stamped bacteria with velvet.\nHer trick worked like a photocopier for living colonies.\nThe lambda virus she found later became a favourite lab tool for carrying genes.\nThe 1958 Nobel in her field went to her husband, for other work.\nWhat everyday object would you least expect to find in a science lab?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#EstherLederberg",
+      "#WomenInScience",
+      "#Microbiology",
+      "#ScienceHistory",
+      "#AntibioticResistance"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Dr. Victor Padilla-Sanchez, PhD (CC BY-SA 4.0); Pilarbini (CC BY-SA 4.0); HansN. (CC BY-SA 4.0)",
+    "video": "reels/lederberg.mp4",
+    "cover": "reels/lederberg-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "lederberg"
   }
 ]
