@@ -1626,8 +1626,11 @@
     "video": "reels/bellburnell.mp4",
     "cover": "reels/bellburnell-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "bellburnell"
+    "status": "published",
+    "source": "bellburnell",
+    "media_id": "18127062125089614",
+    "error": null,
+    "published_at": "2026-12-25T09:06+00:00"
   },
   {
     "id": "germain",
