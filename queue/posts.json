@@ -1791,11 +1791,14 @@
       "Checked and kept as documented: 1969 start in Beijing, no doctorate, rising resistance to old drugs, 380 extracts, the 1,600-year-old text (c. 340 CE, so about 1,600 years old when she read it), her self-testing for safety, the Nobel in 2015 at age 84, and the sweet wormwood/Artemisia annua link."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Bengt Nyman from Vaxholm, Sweden (CC BY 2.0); Kristian Peters -- Fabelfroh 11:39, 16 S (CC BY-SA 3.0); Bengt Nyman (CC BY-SA 4.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18110925131376082",
+    "error": null,
+    "published_at": "2026-12-25T11:56+00:00"
   },
   {
     "id": "germain-reel",
