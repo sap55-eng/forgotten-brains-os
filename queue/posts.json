@@ -1723,8 +1723,11 @@
     "video": "reels/noether.mp4",
     "cover": "reels/noether-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "noether"
+    "status": "published",
+    "source": "noether",
+    "media_id": "18021473582986340",
+    "error": null,
+    "published_at": "2026-12-25T16:00+00:00"
   },
   {
     "id": "tu",
