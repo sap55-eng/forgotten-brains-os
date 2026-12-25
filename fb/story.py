@@ -66,17 +66,78 @@ Write ONE Instagram carousel (5 slides, then the system adds a closing slide):
 - "outro": one short emotional line for the last slide (max 7 words), e.g. "Now you know her name."
   (the brand signature "History forgot them. We won't." is added by the system).
 - "mood": the music: "wonder" (awe, discovery), "triumph" (vindication, victory) or "hope" (bittersweet, warm).
+- "reel_script": the voiceover for a 25-35 second Reel about the same story (65-85 words, spoken English):
+  sentence 1 = the hook; then stakes, the twist, the uplifting payoff; last sentence exactly
+  "History forgot her. We won't." (or him/them). Mark 3-5 key words with *asterisks* (gold captions).
 - caption: line 1 = the hook in normal case; then 2-3 short lines that add one NEW surprising fact;
   then a question that is easy and fun to answer in the comments. Max 70 words.
   Do not add the brand signature, the system adds it.
 Do not add a YouTube call to action (the system adds it).
 
 Reply with ONLY JSON:
-{{"id": "surname-in-lowercase", "figure": "Full Name", "hooks": [5 strings], "slides": [5 strings],
+{{"id": "surname-in-lowercase", "figure": "Full Name", "hooks": [5 strings], "slides": [5 strings], "reel_script": "...",
   "kickers": [5 strings], "pictures": [5 strings], "outro": "...", "mood": "wonder|triumph|hope",
   "caption": "...", "hashtags": ["#ForgottenBrains", 5 more],
   "sources": [{{"name": "...", "url": "https://..."}}, {{"name": "...", "url": "https://..."}}]}}"""
     return verify(llm.ask_json(prompt, system=SYSTEM), "carousel")
+
+
+FORMAT_JSON = """{"id": "surname-in-lowercase", "figure": "Full Name", "hooks": [5 strings], "slides": [5 strings],
+  "reel_script": "...", "kickers": [5 strings], "pictures": [5 strings], "outro": "...",
+  "mood": "wonder|triumph|hope", "caption": "...", "hashtags": ["#ForgottenBrains", 5 more],
+  "sources": [{"name": "...", "url": "https://..."}, {"name": "...", "url": "https://..."}]}"""
+
+
+def guess_who(avoid: list[str], series: str = "", learned: str = "") -> dict:
+    """'Guess who?' quiz carousel: 3 clues, the answer on slide 5. People comment guesses -> reach."""
+    theme = f"Today's series: {series}. Pick someone who fits it." if series else ""
+    prompt = f"""Choose a real, inspiring, overlooked person with well-known archive photos. {theme}
+Do NOT use any of these people: {", ".join(avoid) or "none"}.
+
+{PSYCHOLOGY}
+{learned}
+
+Write a "GUESS WHO?" Instagram quiz carousel (5 slides; the system adds a closing slide):
+- slides[0]: a 3-7 word teaser hook, e.g. "SHE SAVED MILLIONS. *GUESS WHO?*" (never the name).
+- slides[1], [2], [3]: CLUE 1, 2, 3 (max 18 words each), from hard to easy, each a surprising true fact.
+  Never the name. Clue 3 should make many people go "oh, I know this!". Don't start with "Clue 1:"
+  (the label above already says it).
+- slides[4]: the answer: "It was *Full Name*." plus one uplifting line why it matters today (max 20 words).
+- "kickers": ["GUESS WHO?", "CLUE 1", "CLUE 2", "CLUE 3", "THE ANSWER"]
+- "pictures": 5 Wikimedia search words: slides 1-4 are things from their story (never their face, it would
+  give the answer away): instrument, place, document, object; slide 5 = "Full Name portrait".
+- "hooks": 5 teaser options; "outro": max 7 words, e.g. "Did you guess right? Tell us."
+- caption: line 1 "Can you guess who? Comment your answer BEFORE you swipe to the end 👇", then one line of
+  extra intrigue (no name), then a question. Max 50 words.
+- "reel_script": 60-80 words: "Can you guess who this is? Clue one..." three clues with short pauses, then the
+  reveal, then "History forgot her. We won't." (or him/them). Mark 3-5 key words with *asterisks*.
+- "mood": "wonder".
+
+Reply with ONLY JSON: {FORMAT_JSON}"""
+    return verify(llm.ask_json(prompt, system=SYSTEM), "quiz carousel")
+
+
+def two_part(avoid: list[str], series: str = "", learned: str = "") -> dict:
+    """A story told in two carousels on two days. Part 1 ends on a cliffhanger -> people follow for part 2."""
+    theme = f"Today's series: {series}. Pick a story that fits it." if series else ""
+    prompt = f"""Choose a real, overlooked person whose story has a big turning point. {theme}
+Do NOT use any of these people: {", ".join(avoid) or "none"}.
+
+{PSYCHOLOGY}
+{learned}
+
+Write a TWO-PART Instagram carousel story (5 slides each; the system adds the closing slides).
+PART 1 builds the stakes and ends on the biggest open question (a cliffhanger, true, not clickbait).
+PART 2 (posted tomorrow) answers it: the twist and the uplifting payoff.
+Rules for both parts like a normal carousel: hooks 3-7 words, other slides max 20 words, ONE *gold* word per slide,
+"kickers" (max 3 words, ALL CAPS; part 2 starts with "PART 2"), "pictures" (5 Wikimedia search words: part 1
+slide 1 = "Full Name portrait"), "mood". Part 1 "outro" = the open question in max 7 words.
+Captions: part 1 ends with "Part 2 tomorrow - follow so you don't miss it."; part 2 starts with
+"Part 2 of the story of ...". Max 60 words each. Each part has its own "reel_script" (60-80 words,
+part 1 ends "Part two tomorrow.", part 2 ends "History forgot her. We won't.").
+
+Reply with ONLY JSON: {{"figure": "Full Name", "id": "surname", "part1": {FORMAT_JSON}, "part2": {FORMAT_JSON}}}"""
+    return verify(llm.ask_json(prompt, max_tokens=12000, system=SYSTEM), "two-part carousel")
 
 
 STYLE = S.get("picture_style") or (
@@ -86,6 +147,18 @@ STYLE = S.get("picture_style") or (
 
 
 def _picture_rules() -> tuple[str, str]:
+    if S.get("pictures") == "free_ai":
+        return ("""Split the narration into 16-22 scenes of 60-90 words (a new picture every 20-30 seconds keeps
+viewers watching). For every scene give ONE picture, like a film director planning shots:
+- Usually an AI film still: "picture_prompt" (30-60 words): one cinematic, historically accurate shot -
+  place, era, objects, light, camera angle (wide establishing shot, extreme close-up of hands/instrument/
+  document, crowd, silhouette against a window, view from behind). NEVER show the main person's face in an
+  AI picture (the AI cannot draw their real face): use hands, silhouettes, backs, distant figures.
+- 3-5 scenes (the opening, the reveal of who they are, an emotional peak, the ending) use a REAL archive photo
+  instead: set "real_photo": true and "archive": Wikimedia search words (e.g. "Lise Meitner portrait").
+Vary the shots so no two scenes in a row look alike.""",
+                '"scenes": [{"text": "narration", "chapter": "optional label", "picture_prompt": "...", '
+                '"real_photo": false, "archive": ""}],')
     if S.get("pictures") in ("chatgpt", "openai"):
         return (f"""Split the narration into 14-18 scenes of 70-110 words. The creator makes one picture per scene
 in ChatGPT with the "Consistent Character" GPT, so for every scene write "picture_prompt": a ready-to-paste
@@ -98,13 +171,13 @@ person is, their age range in the story, typical clothing of the period, and the
 And "thumbnail_prompt": a YouTube thumbnail in the channel's style - the person's face large on one
 side, a collage of period documents/objects behind, and the thumbnail text in huge distressed white
 capital letters with one word on a red band, gold accents, 16:9.""",
-                '"scenes": [{"text": "narration", "picture_prompt": "..."}],\n  "character_prompt": "...", '
+                '"scenes": [{"text": "narration", "chapter": "optional label", "picture_prompt": "..."}],\n  "character_prompt": "...", '
                 '"thumbnail_prompt": "...",')
     return ("""Split the narration into 14-24 scenes of 30-80 words. Each scene gets ONE picture, chosen by a short
 Wikimedia Commons search (a real archive photo, place, document, machine or painting from that era -
 e.g. "Lise Meitner 1930s", "Kaiser Wilhelm Institute Berlin", "uranium fission apparatus Deutsches Museum").
 Prefer searches that will find real historical images; avoid modern or generic searches.""",
-            '"scenes": [{"text": "narration", "picture": "wikimedia search words"}],')
+            '"scenes": [{"text": "narration", "chapter": "optional label", "picture": "wikimedia search words"}],')
 
 
 def picture_prompts(meta: dict, texts: list[str]) -> dict:
@@ -120,19 +193,31 @@ Reply with ONLY JSON: {{"picture_prompts": ["..."], "character_prompt": "...", "
     return llm.ask_json(prompt, max_tokens=12000, system=SYSTEM)
 
 
-def long_video(avoid: list[str], idea: str | None = None) -> dict:
+def long_video(avoid: list[str], idea: str | None = None, series: str = "", learned: str = "") -> dict:
     words = int(S["long_video_words"])
     n_shorts = int(S["shorts_per_video"])
     who = f"Write about: {idea}." if idea else "Choose the person yourself (someone with a dramatic, true story)."
     picture_rules, scene_json = _picture_rules()
+    theme = f"This week's series: {series}. Pick a story that fits it." if series and not idea else ""
     prompt = f"""{who}
+{theme}
 Do NOT use any of these people: {", ".join(avoid) or "none"}.
 
+{PSYCHOLOGY}
+{learned}
+
 Write a YouTube documentary narration of about {words} words (about {round(words / 150)} minutes), read
-by one narrator. Structure it as 3-4 chained Story Loops:
-- Cold open (first 20-30 seconds): stakes + big question. No "welcome to my channel".
+by one narrator, in the SAME voice as our Instagram posts. Structure it as 3-4 chained Story Loops:
+- Cold open (first 20-30 seconds): the hook line first, then stakes + the big question. No "welcome to my channel".
 - Each loop ends with a head fake and immediately re-hooks into the next question.
-- Final loop: payoff, why it matters today, one sentence inviting viewers to subscribe for the next forgotten mind.
+- Final loop: the uplifting payoff and why it matters to the viewer today.
+- The LAST sentence of the narration is exactly: "History forgot them. We won't." (use "her"/"him" if it reads
+  better: "History forgot her. We won't."). Right before it, one line inviting viewers to subscribe.
+- Mark ONE key word or short phrase per scene with *asterisks* (shown in gold in the subtitles; never read aloud).
+- Give some scenes (where a new chapter starts, about every 2-3 scenes) a "chapter": a tiny label, max 3 words,
+  ALL CAPS, like our Instagram kickers: "VIENNA, 1847", "THE IDEA", "THE TWIST", "TODAY".
+- "hook": the opening hook as on-screen text, 3-7 words (fully true, no hedge words).
+- "mood": music under the voice: "wonder", "triumph" or "hope".
 
 {picture_rules}
 
@@ -143,7 +228,7 @@ Give each short a hook title (max 8 words, ALL CAPS fine) and an Instagram capti
 Reply with ONLY JSON:
 {{"slug": "surname-topic", "figure": "Full Name", "years": "1878-1968",
   "title": "YouTube title, max 70 characters, curiosity without clickbait lies",
-  "thumbnail_text": "max 5 words",
+  "thumbnail_text": "max 5 words", "hook": "3-7 words", "mood": "wonder|triumph|hope",
   "description": "YouTube description: 2 short paragraphs + 'Sources:' list",
   "tags": ["10-15 YouTube tags"],
   "hashtags": ["#ForgottenBrains", 5 more],
@@ -151,7 +236,7 @@ Reply with ONLY JSON:
   "shorts": [{{"title": "...", "from": 1, "to": 4, "caption": "..."}}],
   "sources": [{{"name": "...", "url": "https://..."}}]}}
 Scene numbers in shorts start at 1."""
-    return verify(llm.ask_json(prompt, max_tokens=16000, system=SYSTEM), "long video")
+    return verify(llm.ask_json(prompt, max_tokens=20000, system=SYSTEM), "long video")
 
 
 def verify(draft: dict, kind: str) -> dict:
@@ -169,7 +254,13 @@ Reply with ONLY JSON: {{"issues": ["what you changed and why"], "fixed": <the co
 
 DRAFT:
 {json.dumps(draft, ensure_ascii=False)}"""
-    out = llm.ask_json(prompt, max_tokens=16000, system=SYSTEM)
+    try:
+        out = llm.ask_json(prompt, max_tokens=20000, system=SYSTEM)
+    except llm.LLMError as e:
+        if "credits" in str(e) or "key" in str(e):
+            raise
+        draft["_factcheck"] = [f"fact-check pass failed ({e}); the writer's own sources are used"]
+        return draft
     fixed = out.get("fixed") or draft
     fixed["_factcheck"] = out.get("issues", [])
     return fixed

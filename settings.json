@@ -1,18 +1,17 @@
 {
   "timezone": "Europe/Berlin",
-  "carousels_per_day": 2,
+  "carousels_per_day": 3,
   "carousel_times": [
-    "12:30",
+    "08:00",
+    "13:00",
     "19:00"
   ],
   "carousel_reel_times": [
-    "09:30",
-    "16:30"
+    "08:45",
+    "13:45",
+    "19:45"
   ],
-  "long_video_days": [
-    "mon",
-    "thu"
-  ],
+  "long_video_days": [],
   "long_video_words": 1500,
   "shorts_per_video": 3,
   "short_times": [
@@ -21,7 +20,7 @@
   ],
   "plan_days_ahead": 4,
   "auto_approve": true,
-  "pictures": "chatgpt",
+  "pictures": "free_ai",
   "voice": "elevenlabs",
   "elevenlabs_model": "eleven_multilingual_v2",
   "claude_model": "claude-sonnet-5-5",
@@ -37,5 +36,18 @@
     "fri": "The Price of Genius - extraordinary sacrifice and stubbornness",
     "sat": "Accidental Discoveries - happy accidents that changed the world",
     "sun": "What If They Never Existed? - how everyday life depends on one forgotten person"
-  }
+  },
+  "reels_per_day": 3,
+  "reel_voice": true,
+  "carousel_cover_video": true,
+  "long_voice": "chatterbox",
+  "shorts_to_instagram": false,
+  "videos_per_run": 1,
+  "long_voice_fallback": false,
+  "formats": {
+    "tue": "guess",
+    "thu": "two_part",
+    "sat": "guess"
+  },
+  "reel_voice_engine": "chatterbox"
 }

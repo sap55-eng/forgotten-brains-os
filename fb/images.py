@@ -54,7 +54,13 @@ def _relevant(p: dict, meta: dict, words: list[str]) -> bool:
         return True
     text = _norm(p.get("title", "") + " " + _clean((meta.get("ObjectName") or {}).get("value", ""))
                  + " " + _clean((meta.get("ImageDescription") or {}).get("value", ""))[:600])
-    return any(w in text for w in words)
+    return sum(w in text for w in words) >= needed(words)
+
+
+def needed(words: list[str]) -> int:
+    """How many key words a picture must mention: all of them for short queries (a person's full
+    name: "Katherine Johnson" must not match "Katherine Heigl"), at least half for long ones."""
+    return len(words) if len(words) <= 2 else max(2, (len(words) + 1) // 2)
 
 
 def search(query: str, limit: int = 12, allow=FREE_FOR_VIDEO, min_width: int = 700,
@@ -323,9 +329,11 @@ class Picker:
         return rec
 
     def _best(self, items: list[dict], words: list[str]) -> list[dict]:
+        """Only pictures that really mention the scene (no random photos from the article)."""
+        need = needed(words) if words else 99
         scored = [(sum(w in it["_text"] for w in words), i, it) for i, it in enumerate(items)
                   if it["url"] not in self.used]
-        return [it for s, i, it in sorted(scored, key=lambda x: (-x[0], x[1]))]
+        return [it for s, i, it in sorted(scored, key=lambda x: (-x[0], x[1])) if s >= need]
 
     def pick(self, query: str, dest: Path) -> dict:
         words = key_words(query)
@@ -349,7 +357,8 @@ class Picker:
                 rec = self._take(it, dest, query)
                 if rec:
                     return rec
-        for it in self._best(self.pool(), words):
+        scene = [w for w in words if w not in key_words(self.figure)]
+        for it in self._best(self.pool(), scene or [self.surname]):
             rec = self._take(it, dest, query)
             if rec:
                 return rec

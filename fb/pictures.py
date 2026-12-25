@@ -124,7 +124,7 @@ def prompts_md(v: dict, portrait: dict | None) -> str:
               f"This is {fig} ({years}). Keep this exact face and look consistent in every image I ask for next. "
               f"Style for all images: {style}", "```", ""]
     for i, sc in enumerate(v["scenes"], start=1):
-        said = " ".join((sc.get("text") or "").split())
+        said = " ".join((sc.get("text") or "").replace("*", "").split())
         lines += [f"### Scene {i}", ""]
         if said:
             lines += ["**Script (what your voice says):**", "", f"> {said}", ""]
@@ -240,4 +240,90 @@ def generate(folder: Path, figure: str, prompts: list[str], character_prompt: st
         print(f"  picture {i}/{len(prompts)} {'ok' if ok else 'FAILED - reused'}")
     if thumbnail_prompt:
         _openai(thumbnail_prompt.replace("[CHARACTER]", who), folder / "thumbnail-upload.jpg", ref, "1536x1024")
+    return records
+
+
+# ---------------------------------------------------------------------------
+# Free AI pictures with Cloudflare Workers AI (settings: "pictures": "free_ai").
+# Needs GitHub secrets CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (free account, 10,000 neurons a day;
+# one 1024px FLUX picture uses roughly 60, so ~150 pictures a day are free).
+
+def cloudflare_ok() -> bool:
+    import os
+    return bool(os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.getenv("CLOUDFLARE_API_TOKEN", "").strip())
+
+
+def cf_generate(prompt: str, out: Path, seed: int = 0) -> bool:
+    import base64
+    import os
+    import time
+    import requests
+    from .settings import S
+    acct = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    token = "".join(os.getenv("CLOUDFLARE_API_TOKEN", "").split())
+    model = S.get("cloudflare_model", "@cf/black-forest-labs/flux-1-schnell")
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}"
+    for attempt in range(3):
+        try:
+            r = requests.post(url, headers={"Authorization": f"Bearer {token}"}, timeout=120,
+                              json={"prompt": prompt[:2000], "steps": 6, "seed": seed or (attempt + 1) * 7919})
+            if r.status_code == 200:
+                data = r.json()
+                img = (data.get("result") or {}).get("image")
+                if img:
+                    out.write_bytes(base64.b64decode(img))
+                    Image.open(out).convert("RGB").save(out, quality=94)
+                    return True
+            msg = r.text[:300]
+            print(f"  Cloudflare {r.status_code}: {msg}")
+            if r.status_code in (401, 403):
+                raise RuntimeError("Cloudflare token not accepted - check CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.")
+            if r.status_code == 429 or "neuron" in msg.lower() or "limit" in msg.lower():
+                raise RuntimeError("Cloudflare free daily limit reached - pictures continue tomorrow.")
+        except RuntimeError:
+            raise
+        except Exception as e:
+            print("  Cloudflare request failed:", e)
+        time.sleep(4 * (attempt + 1))
+    return False
+
+
+STYLE_FREE = ("cinematic historical film still, anamorphic 2.39:1 framing, dramatic chiaroscuro light, "
+              "volumetric light rays, shallow depth of field, rich period detail, film grain, "
+              "teal shadows and warm golden highlights, photorealistic, no text, no letters, no watermark")
+
+
+def free_pictures(folder: Path, figure: str, scenes: list[dict]) -> list[dict]:
+    """One picture per scene: REAL photos where the scene needs the person's face (real_photo / archive),
+    free AI film stills for everything else (places, labs, objects, crowds, hands, silhouettes)."""
+    from .images import Picker, FREE_FOR_VIDEO
+    picker = Picker(figure, allow=FREE_FOR_VIDEO)
+    records, last_ok = [], None
+    for i, sc in enumerate(scenes, start=1):
+        out = folder / f"{i:02d}.jpg"
+        rec = None
+        if sc.get("real_photo") or not cloudflare_ok():
+            r = picker.pick(sc.get("archive") or f"{figure} portrait", out)
+            if r.get("license") != "own work" and not r.get("reused"):
+                rec = r
+        if rec is None and cloudflare_ok():
+            prompt = (sc.get("picture_prompt") or figure).replace("[CHARACTER]", "a figure seen from behind")
+            if cf_generate(f"{prompt}. {STYLE_FREE}", out, seed=1000 + i):
+                rec = {"file": out.name, "query": prompt[:120], "title": "AI illustration",
+                       "license": "own work (AI)", "artist": "Forgotten Brains (AI)", "page": ""}
+        if rec is None:  # still nothing: real photo of the person, or re-use the previous picture
+            r = picker.pick(f"{figure} portrait", out)
+            if r.get("license") != "own work":
+                rec = r
+            elif last_ok:
+                out.write_bytes(last_ok.read_bytes())
+                rec = {"file": out.name, "query": "", "title": "re-used", "license": "own work", "reused": True}
+            else:
+                from .images import archive_card
+                archive_card(figure, out)
+                rec = {"file": out.name, "query": "", "title": "Archive card", "license": "own work"}
+        else:
+            last_ok = out
+        records.append(rec)
+        print(f"  picture {i}/{len(scenes)}: {rec.get('title', '')[:60]}")
     return records

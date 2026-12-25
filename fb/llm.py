@@ -24,7 +24,8 @@ def ask(prompt: str, max_tokens: int = 8000, system: str | None = None) -> str:
     if system:
         kwargs["system"] = system
     try:
-        msg = client.messages.create(**kwargs)
+        with client.messages.stream(**kwargs) as stream:   # streaming: no time-out on long scripts
+            msg = stream.get_final_message()
     except Exception as e:
         text = str(e).lower()
         if "credit balance" in text or "billing" in text:
@@ -32,7 +33,13 @@ def ask(prompt: str, max_tokens: int = 8000, system: str | None = None) -> str:
         if "authentication" in text or "invalid x-api-key" in text or "401" in text:
             raise LLMError("Claude key not accepted - check the ANTHROPIC_API_KEY secret on GitHub.") from e
         raise
-    return "".join(getattr(b, "text", "") for b in msg.content)
+    text = "".join(getattr(b, "text", "") for b in msg.content)
+    stop = getattr(msg, "stop_reason", "")
+    if not text.strip():
+        raise LLMError(f"Claude sent an empty reply (stop reason: {stop or 'unknown'}).")
+    if stop == "max_tokens":
+        raise LLMError(f"Claude's reply was cut off at {max_tokens} tokens.")
+    return text
 
 
 def json_from(text: str):
@@ -42,7 +49,7 @@ def json_from(text: str):
         text = fence.group(1)
     start = min([i for i in (text.find("{"), text.find("[")) if i >= 0], default=-1)
     if start < 0:
-        raise LLMError("No JSON in Claude's reply:\n" + text[:400])
+        raise LLMError("No JSON in Claude's reply: " + " ".join(text[:300].split()))
     opener = text[start]
     closer = "}" if opener == "{" else "]"
     end = text.rfind(closer)
@@ -51,9 +58,11 @@ def json_from(text: str):
 
 def ask_json(prompt: str, max_tokens: int = 8000, system: str | None = None):
     last = None
-    for _ in range(2):
+    for attempt in range(3):
         try:
-            return json_from(ask(prompt, max_tokens, system))
+            extra = "" if attempt == 0 else "\n\nIMPORTANT: reply with ONE valid JSON object only, no other text."
+            tokens = max_tokens if attempt < 2 else int(max_tokens * 1.25)
+            return json_from(ask(prompt + extra, tokens, system))
         except json.JSONDecodeError as e:
             last = e
         except LLMError as e:

@@ -93,7 +93,22 @@ def publish_post(post: dict) -> str:
     urls = slide_urls(post)
     _check_urls_live(urls)
     children = []
-    for u in urls:
+    video = None
+    if post.get("cover_video"):  # first slide moves and plays music
+        video = f"{IMAGE_BASE_URL}/{post['id']}/cover.mp4"
+        try:
+            _check_urls_live([video])
+        except PublishError:
+            video = None
+    for i, u in enumerate(urls):
+        if i == 0 and video:
+            try:
+                c = _post(f"{IG_USER_ID}/media", media_type="VIDEO", video_url=video, is_carousel_item="true")["id"]
+                _wait_finished(c, tries=40, delay=8)
+                children.append(c)
+                continue
+            except PublishError as e:
+                print("Moving cover failed, using the still image:", e)
         children.append(_post(f"{IG_USER_ID}/media", image_url=u, is_carousel_item="true")["id"])
     for c in children:
         _wait_finished(c)

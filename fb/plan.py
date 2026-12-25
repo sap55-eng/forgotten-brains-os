@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from datetime import timedelta
 import sys
 from pathlib import Path
 
@@ -82,6 +83,33 @@ def apply_skips(posts: list[dict]) -> None:
             p["skip"] = True
 
 
+def refresh_old_posts(posts: list[dict], limit: int = 8) -> int:
+    """Queued carousels still in the old long format get rewritten in the new short format
+    (same person, same checked facts); fb.build then redraws them."""
+    done = 0
+    for p in posts:
+        if (p.get("type", "carousel") != "carousel" or p.get("status") == "published" or p.get("skip")
+                or p.get("kickers") or not p.get("slides") or done >= limit):
+            continue
+        facts = " | ".join(p["slides"]) + " | " + p.get("caption", "")
+        try:
+            c = story.carousel([], f"{p['figure']}. Use ONLY these already checked facts, nothing new: {facts}")
+        except Exception as e:
+            print("Rewrite failed for", p["id"], e)
+            continue
+        p.update(slides=c["slides"][:5], kickers=c.get("kickers", [])[:5], pictures=c.get("pictures", [])[:5],
+                 outro=c.get("outro", ""), mood=c.get("mood", "wonder"), hooks=c.get("hooks", []),
+                 caption=c.get("caption", p.get("caption", "")), design=1, rewritten=True,
+                 reel_script=c.get("reel_script", ""),
+                 factcheck=c.get("_factcheck", []))
+        for r in posts:  # its Reel uses the new caption too
+            if r["id"] == f"{p['id']}-reel" and r.get("status") != "published":
+                r["caption"] = p["caption"]
+        done += 1
+        print("Rewrote", p["id"], "->", p["slides"][0])
+    return done
+
+
 def plan_carousels(posts: list[dict], day, dry: bool) -> int:
     have = [p for p in posts if p.get("type", "carousel") == "carousel" and p["date"] == day.isoformat()
             and not p.get("skip")]
@@ -92,26 +120,44 @@ def plan_carousels(posts: list[dict], day, dry: bool) -> int:
             print(f"[dry run] would write a carousel for {day}")
             continue
         series = (S.get("series") or {}).get(day.strftime("%a").lower(), "")
-        c = story.carousel(used_figures(posts), pop_idea(), series=series, learned=stats.lessons(posts))
+        fmt = (S.get("formats") or {}).get(day.strftime("%a").lower(), "story") if made == 0 and not have else "story"
+        learned = stats.lessons(posts)
+        if fmt == "guess":
+            c = story.guess_who(used_figures(posts), series=series, learned=learned)
+        elif fmt == "two_part":
+            both = story.two_part(used_figures(posts), series=series, learned=learned)
+            c = {**both["part1"], "figure": both.get("figure") or both["part1"].get("figure")}
+            c["_part2"] = {**both["part2"], "figure": c["figure"]}
+            c["_factcheck"] = both.get("_factcheck", [])
+        else:
+            c = story.carousel(used_figures(posts), pop_idea(), series=series, learned=learned)
         pid = slugify(c.get("id") or c["figure"].split()[-1])
         while any(p["id"] == pid for p in posts):
             pid += "-2"
         d, t = queue.next_free(posts, S["carousel_times"], day, days=1)
         if d != day.isoformat():
             break
+        new_post(posts, c, pid, d, t, series, fmt if fmt != "two_part" else "part1")
+        if fmt == "two_part":   # part 2: tomorrow, first slot
+            nxt = (day + timedelta(days=1))
+            d2, t2 = queue.next_free(posts, S["carousel_times"], nxt, days=1)
+            new_post(posts, c["_part2"], f"{pid}-part2", d2, t2, series, "part2", part_of=pid)
+        made += 1
+        print(f"Carousel {pid} ({c['figure']}, {fmt}) for {d} {t}")
+    return made
+
+
+def new_post(posts, c, pid, d, t, series, fmt="story", part_of=None):
         posts.append({
             "id": pid, "type": "carousel", "date": d, "time": t, "figure": c["figure"],
             "slides": c["slides"][:5], "caption": c["caption"], "hashtags": c.get("hashtags", [])[:8],
             "sources": c.get("sources", []), "picture_query": (c.get("pictures") or [c["figure"]])[0],
             "pictures": c.get("pictures", [])[:5], "kickers": c.get("kickers", [])[:5],
             "outro": c.get("outro", ""), "mood": c.get("mood", "wonder"), "hooks": c.get("hooks", []),
-            "series": series,
+            "series": series, "reel_script": c.get("reel_script", ""), "format": fmt, "part_of": part_of,
             "factcheck": c.get("_factcheck", []), "approved": bool(S["auto_approve"]), "status": "draft",
             "written_by": "claude",
         })
-        made += 1
-        print(f"Carousel {pid} ({c['figure']}) for {d} {t}")
-    return made
 
 
 def video_planned_for(day) -> bool:
@@ -230,7 +276,11 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
         print(f"[dry run] would make a long video for {day}")
         return False
     words = int(S["long_video_words"])
-    if S["voice"] == "elevenlabs":
+    local_voice = S.get("long_voice") == "chatterbox" and voice.local_sample()
+    if S.get("long_voice") == "chatterbox" and not local_voice and not S.get("long_voice_fallback", False):
+        notice(f"Video for {day} skipped: add your voice sample as assets/voice/sample.mp3 (20-30 s).")
+        return False
+    if S["voice"] == "elevenlabs" and not local_voice:
         if not voice.available():
             notice(f"Video for {day} skipped: ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID not set.")
             return False
@@ -240,7 +290,12 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
             notice(f"Video for {day} skipped: ElevenLabs has {left} characters left, a video needs ~{need}. "
                    "Top up or wait for the monthly refill.")
             return False
-    v = story.long_video(used_figures(posts), pop_idea())
+    series = (S.get("series") or {}).get(day.strftime("%a").lower(), "")
+    try:
+        v = story.long_video(used_figures(posts), pop_idea(), series=series, learned=stats.lessons(posts))
+    except Exception as e:  # one more try with a different person
+        print("Video script failed, trying another person:", e)
+        v = story.long_video(used_figures(posts), None, series=series, learned="")
     slug = slugify(v.get("slug") or v["figure"])
     folder = AUTO / slug
     while folder.exists():
@@ -262,18 +317,22 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
         credits = []
         portrait = images.wiki_portrait(v["figure"])
         (folder / "prompts.md").write_text(pictures.prompts_md(v, portrait), encoding="utf-8")
+    elif S.get("pictures") == "free_ai":
+        credits = pictures.free_pictures(folder, v["figure"], scenes)
     else:
         credits = get_pictures(folder, v["figure"], [sc.get("picture") or v["figure"] for sc in scenes])
 
     # script.md
     head = ["---", f"title: {v['title']}", f"figure: {v['figure']}", f"years: {v.get('years', '')}",
             f"thumbnail_text: {v.get('thumbnail_text', '')}", f"post_date: {day.isoformat()}",
+            f"hook: {v.get('hook', '')}", f"mood: {v.get('mood', 'hope')}",
             f"hashtags: {' '.join(v.get('hashtags', []))}"]
     for k, sh in enumerate(v.get("shorts", [])[: int(S["shorts_per_video"])], start=1):
         cap = str(sh.get("caption", "")).replace("|", "/").replace("\n", " ")
         head.append(f"short{k}: {sh['from']}-{sh['to']} | {str(sh.get('title', '')).replace('|', '/')} | {cap}")
     head.append("---")
-    body = [f"## {i:02d}.jpg\n{sc['text'].strip()}\n" for i, sc in enumerate(scenes, start=1)]
+    body = [f"## {i:02d}.jpg" + (f" | {sc['chapter'].strip().upper()}" if sc.get("chapter") else "")
+            + f"\n{sc['text'].strip()}\n" for i, sc in enumerate(scenes, start=1)]
     (folder / "script.md").write_text("\n".join(head) + "\n" + "\n".join(body), encoding="utf-8")
 
     # YouTube text
@@ -281,7 +340,7 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
     yt = (f"TITLE:\n{v['title']}\n\nDESCRIPTION:\n{v.get('description', '').strip()}\n\n"
           f"Sources:\n{src}\n\n{images.credits_text(credits)}\n\n"
           f"Narration voice: AI voice clone of the creator."
-          + ("\nPictures: AI-generated illustrations." if S.get("pictures") in ("chatgpt", "openai") else "") + f"\n\nTAGS:\n{', '.join(v.get('tags', []))}\n")
+          + ("\nSome pictures are AI-generated illustrations." if S.get("pictures") in ("chatgpt", "openai", "free_ai") else "") + f"\n\nTAGS:\n{', '.join(v.get('tags', []))}\n")
     (folder / "youtube.txt").write_text(yt, encoding="utf-8")
     (folder / "factcheck.json").write_text(json.dumps(v.get("_factcheck", []), indent=2, ensure_ascii=False),
                                            encoding="utf-8")
@@ -291,8 +350,9 @@ def plan_video(posts: list[dict], day, dry: bool) -> bool:
         print(f"Video {slug} ({v['figure']}) planned for {day}: {len(scenes)} scenes, waiting for your pictures")
         return True
     # voice
-    if S["voice"] == "elevenlabs":
-        voice.speak_scenes([sc["text"].strip() for sc in scenes], folder / "audio")
+    if S["voice"] != "none":
+        used = voice.speak_scenes_auto([sc["text"].strip() for sc in scenes], folder / "audio")
+        print("Voice:", used)
     print(f"Video {slug} ({v['figure']}) planned for {day}: {len(scenes)} scenes")
     return True
 
@@ -313,13 +373,14 @@ def main() -> int:
             print("Insights updated for", stats.collect(posts), "posts")
         except Exception as e:
             print("Insights failed:", e)
+        refresh_old_posts(posts)
     made_c = made_v = 0
     for day in next_days(int(S["plan_days_ahead"])):
         try:
             made_c += plan_carousels(posts, day, args.dry_run)
         except Exception as e:
             notice(f"Carousel planning for {day} failed: {e}")
-        if is_video_day(day):
+        if is_video_day(day) and made_v < int(S.get("videos_per_run", 1)):
             try:
                 made_v += plan_video(posts, day, args.dry_run)
             except Exception as e:

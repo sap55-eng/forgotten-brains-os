@@ -14,6 +14,7 @@ import hashlib
 import json
 import shutil
 import sys
+from pathlib import Path
 from datetime import date, timedelta
 
 from . import queue, render, reel, longvideo, images
@@ -86,6 +87,31 @@ def slide_photos(p: dict) -> list | None:
     return photos
 
 
+def wants_reel(p: dict, posts: list[dict]) -> bool:
+    """reels_per_day: 1 = only the day's first carousel gets a Reel (the voiced one)."""
+    per_day = int(S.get("reels_per_day", 2))
+    same_day = sorted((x for x in posts if x.get("type", "carousel") == "carousel" and x.get("date") == p.get("date")
+                       and not x.get("skip")), key=queue.time_of)
+    return p in same_day[:per_day]
+
+
+def make_reel(p: dict):
+    """Voiced Reel (your voice + score + captions) when the post has a reel script and the voice is set up;
+    otherwise the music-only Reel made from the slides."""
+    photos = [Path(x) for x in (p.get("_photos") or []) if Path(x).exists()]
+    if not photos:
+        photos = [x for x in [*(PHOTOS_DIR.glob(f"{p['id']}.*")), *sorted((OUT / "photos" / p["id"]).glob("*.jpg"))]]
+    if S.get("reel_voice", True) and p.get("reel_script"):
+        try:
+            got = reel.voiced_reel(p, photos)
+            if got:
+                print("Voiced reel for", p["id"])
+                return got
+        except Exception as e:
+            print("Voiced reel failed, making the music Reel instead:", e)
+    return reel.render(p)
+
+
 def carousels(posts: list[dict]) -> tuple[int, list]:
     """Photos + slides (design 2) for approved carousels; a Reel for each. Returns (slides made, reel files)."""
     slides_made, reels = 0, []
@@ -106,21 +132,27 @@ def carousels(posts: list[dict]) -> tuple[int, list]:
                 print("Skipped", p["id"], "- no real photo (the planner writes another one)")
                 continue
             render.render_post(p, photos=photos)
+            p["_photos"] = [x for x in (photos or []) if x]
+            if S.get("carousel_cover_video", True):
+                try:
+                    reel.cover_video(p)
+                except Exception as e:
+                    print("Moving cover failed for", p["id"], e)
             slides_made += 1
             print("Rendered slides for", p["id"])
         elif not p.get("slide_count"):
             p["slide_count"] = len(list((SLIDES_DIR / p["id"]).glob("*.jpg")))
         if rid in ids:
             r = next(x for x in posts if x["id"] == rid)
-            if fresh and r.get("status") != "published":
+            if fresh and r.get("status") != "published" and not r.get("skip"):
                 r["photo_credits"] = p.get("photo_credits")
-                video, cover = reel.render(p)  # same file names, new design
+                video, cover = make_reel(p)  # same file names, new design
                 reels.append(video)
                 print("Re-rendered reel", video.name)
             continue
-        if p.get("make_reel") is False:
+        if p.get("make_reel") is False or not wants_reel(p, posts):
             continue
-        video, cover = reel.render(p)
+        video, cover = make_reel(p)
         d, t = queue.next_free(posts, S["carousel_reel_times"],
                                max(date.fromisoformat(p["date"]) + timedelta(days=1), today()))
         posts.append({
@@ -134,6 +166,8 @@ def carousels(posts: list[dict]) -> tuple[int, list]:
         ids.add(rid)
         reels.append(video)
         print("Rendered reel", video.name, "for", d, t)
+    for p in posts:
+        p.pop("_photos", None)
     return slides_made, reels
 
 
@@ -235,6 +269,9 @@ def videos(posts: list[dict]) -> list[dict]:
         start = max(start, today())
         dl = OUT / slug
         for k, sh in enumerate(r["shorts"], start=1):
+            shutil.copy(sh["file"], dl / f"{slug}-short{k}-for-youtube.mp4")
+            if not S.get("shorts_to_instagram", True):
+                continue  # Shorts are for YouTube only (Instagram gets the daily voiced Reel)
             d, t = queue.next_free(posts, S["short_times"], start)
             _upsert(posts, {
                 "id": sh["file"].stem, "type": "reel", "date": d, "time": t, "figure": figure,
@@ -244,7 +281,6 @@ def videos(posts: list[dict]) -> list[dict]:
                 "video": f"reels/{sh['file'].name}", "cover": f"reels/{sh['cover'].name}",
                 "approved": auto, "status": "draft", "source": f"videos/{slug}",
             })
-            shutil.copy(sh["file"], dl / f"{slug}-short{k}-for-youtube.mp4")
         car = read_carousel_txt(folder / "carousel.txt")
         if car:
             d, t = queue.next_free(posts, S["carousel_times"], start)

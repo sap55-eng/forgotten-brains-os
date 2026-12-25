@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -25,14 +26,12 @@ def grade_still(im, vignette: bool = True, color: bool = True):
     """Warm 'archive' look on a PIL image: mostly desaturated, warm tint, contrast, soft vignette."""
     from PIL import Image, ImageEnhance, ImageFilter, ImageDraw
     im = im.convert("RGB")
-    if color:
-        im = ImageEnhance.Color(im).enhance(0.18)
-        r, g, b = im.split()
-        r = r.point(lambda v: min(255, int(v * 1.06 + 4)))
-        b = b.point(lambda v: int(v * 0.9))
-        im = Image.merge("RGB", (r, g, b))
-        im = ImageEnhance.Contrast(im).enhance(1.12)
-        im = ImageEnhance.Brightness(im).enhance(0.97)
+    if color:  # the brand look, same as the Instagram slides: teal shadows -> warm gold light
+        from PIL import ImageOps
+        g = ImageOps.autocontrast(ImageOps.grayscale(im), cutoff=1)
+        tone = ImageOps.colorize(g, black=(8, 17, 21), mid=(116, 94, 62), white=(247, 231, 197), midpoint=110)
+        im = Image.blend(ImageEnhance.Color(im).enhance(0.35), tone, 0.8)
+        im = ImageEnhance.Contrast(im).enhance(1.08)
     if vignette:
         w, h = im.size
         mask = Image.new("L", (w, h), 0)
@@ -125,6 +124,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = []
     for a, b, text in chunks:
         safe = text.replace("{", "(").replace("}", ")").replace("\n", " ").upper()
+        safe = re.sub(r"\*([^*]+)\*", lambda m: "{\\c&H27A2C9&}" + m.group(1) + "{\\c&HEBF2F5&}", safe)
+        safe = safe.replace("*", "")
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Cap,,0,0,0,,{{\\fad(60,60)}}{safe}")
     return head + "\n".join(lines) + "\n"
 

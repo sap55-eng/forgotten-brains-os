@@ -34,7 +34,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     env:
       MEDIA_DIR: site
     steps:
@@ -66,7 +66,23 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           pip install -r requirements-runner.txt
 
-      - name: Plan new content (Claude, Wikimedia, ElevenLabs)
+      - name: Cache the free voice model
+        if: hashFiles('assets/voice/sample.*') != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+          key: chatterbox-v1
+
+      - name: Install the free voice clone (Chatterbox, only if your voice sample is there)
+        if: hashFiles('assets/voice/sample.*') != ''
+        continue-on-error: true
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install chatterbox-tts
+
+      - name: Plan new content (Claude, pictures, voice)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.plan)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -76,6 +92,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GRAPH_HOST: ${{ vars.GRAPH_HOST || 'https://graph.instagram.com' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: python -m fb.plan
 
       - name: Build slides, Reels, videos and Shorts

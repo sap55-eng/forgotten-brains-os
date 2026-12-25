@@ -90,3 +90,99 @@ if __name__ == "__main__":
         if p.get("type", "carousel") == "carousel" and (not want or p["id"] in want):
             v, c = render(p)
             print("Rendered", v, f"{media.duration(v):.1f}s")
+
+
+# ---------------------------------------------------------------------------
+# Moving first slide for carousels (with music) and the daily Reel with voiceover.
+
+def cover_video(post: dict, seconds: float = 7.0) -> Path | None:
+    """slides/<id>/cover.mp4: the cover slide (4:5) slowly pushing in, with a scored opening.
+    Instagram plays its sound while people look at the first slide."""
+    from . import score
+    slide = SLIDES_DIR / post["id"] / "1.jpg"
+    if not slide.exists():
+        return None
+    out = SLIDES_DIR / post["id"] / "cover.mp4"
+    frames = int(seconds * FPS)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        silent = tmp / "v.mp4"
+        media.run(["-loop", "1", "-framerate", FPS, "-i", slide, "-vf",
+                   f"scale=2160:2700,zoompan=z='min(1.0+0.0009*on,1.06)':x='iw/2-(iw/zoom/2)':y='ih/3-(ih/zoom/3)'"
+                   f":d={frames}:s=1080x1350:fps={FPS},{GRADE},format=yuv420p",
+                   "-frames:v", frames, *X264, "-an", silent])
+        music = tmp / "m.mp3"
+        score.compose(seconds, [(0, "start")], post.get("mood") or "wonder", music, seed=len(post["id"]))
+        audio = tmp / "a.m4a"
+        media.mix_audio(None, music, seconds, audio)
+        media.mux(silent, audio, out)
+    post["cover_video"] = True
+    return out
+
+
+def split_script(text: str, parts: int) -> list[str]:
+    """Narration -> `parts` chunks at sentence boundaries, about equal length."""
+    import re
+    sents = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+    if len(sents) <= parts:
+        return sents
+    total = sum(len(s.split()) for s in sents)
+    out, cur, acc = [], [], 0
+    for s in sents:
+        cur.append(s)
+        acc += len(s.split())
+        if acc >= total * (len(out) + 1) / parts and len(out) < parts - 1:
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return out
+
+
+def voiced_reel(post: dict, photos: list[Path], out_dir: Path = REELS_DIR) -> tuple[Path, Path] | None:
+    """The daily Reel: your voice tells the story over full-screen photos with camera moves,
+    gold captions, a hook header, a score that follows the story, and the signature ending."""
+    from . import longvideo, score, voice
+    script = post.get("reel_script")
+    if not script or not photos or not (voice.local_ready() or voice.available()):
+        return None
+    out_dir.mkdir(parents=True, exist_ok=True)
+    video_out = out_dir / f"{post['id']}.mp4"
+    cover_out = out_dir / f"{post['id']}-cover.jpg"
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        vo = tmp / "vo.mp3"
+        print("  reel voice:", voice.speak_reel(script, vo))
+        total_voice = media.duration(vo) + 0.4
+        chunks = split_script(script, min(len(photos), 6))
+        scenes, imgs = [], {}
+        for i, text in enumerate(chunks):
+            src = photos[i % len(photos)]
+            name = f"p{i}.jpg"
+            imgs[name] = tmp / name
+            longvideo.prepare_image(src, W, H, imgs[name])
+            scenes.append(longvideo.Scene(images=[name], text=text))
+        longvideo.time_scenes(scenes, total_voice)
+        hdr = tmp / "hdr.png"
+        longvideo.short_header(post.get("figure", ""), post["slides"][0], W, H, hdr)
+        parts = longvideo.render_segments(scenes, imgs, W, H, tmp, vertical=False,
+                                          overlay=[(hdr, 0.0, 3.2)],
+                                          captions=longvideo.caption_chunks(scenes, total_voice))
+        outro = tmp / "outro.jpg"
+        longvideo.short_outro(W, H, outro)
+        o = tmp / "zz_outro.mp4"
+        media.run(["-loop", "1", "-framerate", FPS, "-i", outro, "-frames:v", int(3.0 * FPS),
+                   "-vf", f"{GRADE},fade=t=in:d=0.3,format=yuv420p", *X264, "-an", o])
+        parts.append(o)
+        silent = tmp / "silent.mp4"
+        media.concat(parts, silent)
+        total = media.duration(silent)
+        music = tmp / "score.mp3"
+        score.compose(total, [(0, "start"), (total_voice * 0.45, "twist"), (total_voice * 0.75, "payoff")],
+                      post.get("mood") or "wonder", music, seed=len(post["id"]) + 3)
+        audio = tmp / "a.m4a"
+        media.mix_audio(vo, music, total, audio, music_vol=0.22)
+        media.mux(silent, audio, video_out)
+        media.run(["-ss", "0.8", "-i", video_out, "-frames:v", "1", tmp / "c.jpg"])
+        Image.open(tmp / "c.jpg").save(cover_out, quality=90)
+    return video_out, cover_out

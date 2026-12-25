@@ -359,6 +359,8 @@ def outro2(post, photos, total):
     sig = S.get("signature") or "History forgot them. We won't."
     a, _, b = sig.partition(". ")
     sig_marked = f"{a}. *{b}*" if b else sig
+    if post.get("format") == "part1":   # cliffhanger: the reason to follow
+        sig_marked = "PART 2 *TOMORROW*"
     font, lines, lh = _fit_rich(d, sig_marked, FONT_HEAD, range(124, 60, -4), W - 140, 330, upper=True, lh_k=1.0)
     _draw_rich(d, lines, font, y + 40, lh)
     _divider(d, 700)
@@ -369,7 +371,9 @@ def outro2(post, photos, total):
         a, b = "WANT THE FULL VIDEO?", "COMMENT “VIDEO”"
     for i, (t, f, col) in enumerate([(a, f3, WHITE), (b, f3, GOLD)]):
         d.text(((W - d.textlength(t, font=f)) / 2, 770 + i * 80), t, font=f, fill=col)
-    for i, t in enumerate(["Share this so history remembers. ↗", f"Follow @{HANDLE} for more"]):
+    lines2 = (["Follow so you don't miss part 2 ↗", f"@{HANDLE}"] if post.get("format") == "part1" else
+              ["Share this so history remembers. ↗", f"Follow @{HANDLE} for more"])
+    for i, t in enumerate(lines2):
         d.text(((W - d.textlength(t, font=f4)) / 2, 1010 + i * 62), t, font=f4, fill=WHITE if i == 0 else GREY)
     _dots(d, total - 1, total, H - 52)
     return _grain(img, seed=77)
