@@ -1696,11 +1696,14 @@
       "Hooks, slides 1-3, kickers, pictures, caption, hashtags and sources checked and kept. These are supported: the Le Blanc pseudonym, the 1794 École Polytechnique exclusion, the Fermat work (Germain's theorem on primes p with 2p+1 prime), three Academy contest attempts ending in the 1816 win, the first-woman-prize claim, the Göttingen honorary degree Gauss backed before her 1831 death, and the 'property holder' (rentière) death certificate."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Jérémy Barande (CC BY-SA 3.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18097826537197524",
+    "error": null,
+    "published_at": "2026-12-25T19:05+00:00"
   },
   {
     "id": "noether-reel",
