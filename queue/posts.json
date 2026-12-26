@@ -1901,11 +1901,14 @@
       "Caption: the first line repeated the 'stops bullets' hook, so it now matches the new hook. The DuPont job at 23 for medical-school savings, the roughly four decades at DuPont, and Kevlar still being used in body armor are well documented and kept."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Staff photographer (CC BY-SA 3.0); Mwanner (CC BY-SA 3.0); Unknown authorUnknown author (CC BY-SA 4.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "17919170856563554",
+    "error": null,
+    "published_at": "2026-12-26T11:51+00:00"
   },
   {
     "id": "sherman",
