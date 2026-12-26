@@ -1972,12 +1972,15 @@
       "Checked and left unchanged: the hook (slides[0]), 3M, jet-fuel-resistant rubber, the lab assistant dropping the bottle on a tennis shoe, the spot resisting cleaning, Samuel Smith as co-inventor, and the 2001 National Inventors Hall of Fame induction."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Minnesota Local History &amp; Historic P (CC BY-SA 2.0); No machine-readable author provided. Min (CC BY-SA 3.0); Bea Lipson, CSIRO (CC BY 3.0)",
     "design": 2,
     "slide_count": 6,
-    "cover_video": true
+    "cover_video": true,
+    "media_id": "17922407733492174",
+    "error": null,
+    "published_at": "2026-12-26T07:24+00:00"
   },
   {
     "id": "spencer",
