@@ -2081,8 +2081,11 @@
     "video": "reels/tu.mp4",
     "cover": "reels/tu-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "tu"
+    "status": "published",
+    "source": "tu",
+    "media_id": "18194715667365502",
+    "error": null,
+    "published_at": "2026-12-26T15:53+00:00"
   },
   {
     "id": "blodgett",
