@@ -3040,6 +3040,82 @@
     "cover_video": true
   },
   {
+    "id": "ruiz-robles",
+    "type": "carousel",
+    "date": "2026-12-29",
+    "time": "19:00",
+    "figure": "Ángela Ruiz Robles",
+    "slides": [
+      "1949: A *LIBRARY* IN ONE DEVICE",
+      "Ferrol, Spain. Teacher Ángela Ruiz Robles is reportedly troubled by pupils *lugging heavy books* every day. She decides to fix it.",
+      "In 1949 she patents the *Mechanical Encyclopedia*: lessons on spools, inside one device.",
+      "A teacher's gadget? Her design included a *reading light* and sound. A working prototype followed in 1962. Yet it was never mass-produced.",
+      "Today your phone holds a whole library in your *pocket*. Her prototype is held by a Spanish science museum."
+    ],
+    "caption": "A library in one device, in 1949.\nÁngela Ruiz Robles was a schoolteacher in Galicia, Spain.\nHer idea: lessons on spools, with a built-in light for reading in the dark.\nShe built a working prototype in 1962.\nIf you could carry just one book forever, which one would it be?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#ForgottenInventors",
+      "#WomenInSTEM",
+      "#HistoryFacts",
+      "#Ebook",
+      "#UntoldHistory"
+    ],
+    "sources": [
+      {
+        "name": "Ángela Ruiz Robles (Wikipedia, English)",
+        "url": "https://en.wikipedia.org/wiki/%C3%81ngela_Ruiz_Robles"
+      },
+      {
+        "name": "Ángela Ruiz Robles (Wikipedia, Spanish)",
+        "url": "https://es.wikipedia.org/wiki/%C3%81ngela_Ruiz_Robles"
+      }
+    ],
+    "picture_query": "Ángela Ruiz Robles portrait",
+    "pictures": [
+      "Ángela Ruiz Robles portrait",
+      "Ferrol Galicia",
+      "Enciclopedia Mecánica Ángela Ruiz Robles",
+      "Ángela Ruiz Robles patent",
+      "Museo Nacional de Ciencia y Tecnología A Coruña"
+    ],
+    "kickers": [
+      "FORGOTTEN INVENTOR",
+      "FERROL, SPAIN",
+      "THE IDEA",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Now you know her name.",
+    "mood": "hope",
+    "hooks": [
+      "1949: A LIBRARY IN ONE DEVICE",
+      "A TEACHER'S 1949 PATENT, ANCESTOR OF THE E-BOOK",
+      "HER 1949 PATENT PUT LESSONS ON SPOOLS",
+      "THE SPANISH TEACHER WHO PATENTED A BOOK MACHINE",
+      "A 1962 PROTOTYPE THAT HISTORY FORGOT"
+    ],
+    "series": "Forgotten Inventors - people behind things we use every day",
+    "reel_script": "A library in one device, in 1949. Ángela Ruiz Robles was a teacher in Ferrol, Spain, reportedly troubled by pupils lugging heavy books to school. So she patented a *Mechanical Encyclopedia*: lessons on spools, inside one device. Her design included a reading light, and sound. In 1962 she built a working *prototype*. But it was never mass-produced. Yet look at your phone: a whole library, in your pocket. Her prototype is held by a Spanish science museum. History forgot her. We won't.",
+    "format": "story",
+    "part_of": null,
+    "factcheck": [
+      "HOOK (slides[0], reel opening, caption line 1): 'She dreamed up the e-book in 1949' is not fully true. Her 1949 Mechanical Encyclopedia was a mechanical device (spools, reportedly air-pressure driven), not an electronic one, so 'e-book' overstates it. Replaced with the fully true hook '1949: A LIBRARY IN ONE DEVICE', taken from the hooks list.",
+      "Hooks list: removed or reworded 'WHO IMAGINED THE KINDLE FIRST?', 'THE TEACHER WHO PREDICTED YOUR KINDLE' and 'HEAVY BOOKS INSPIRED THE E-BOOK'. They claim she predicted or inspired the Kindle or e-book, which is not documented. Replaced with accurate hooks.",
+      "Slide 2: her motive (pupils' heavy books) is widely reported but rests on secondary accounts, so it is now phrased as 'reportedly'. The ordinary slide text can carry the hedge; only hooks cannot.",
+      "Slides 3 and 5, reel and caption: removed 'swappable' for the spools. It is not well documented, so they now say 'lessons on spools'.",
+      "Slide 4 and reel: the draft implied the 1962 prototype had the light and sound. Those features are documented for her design or patent, while the 1962 prototype is documented separately. Reworded to keep the two apart.",
+      "Slide 5 and reel: 'survives in a Spanish science museum' made more precise. The prototype is held by the Museo Nacional de Ciencia y Tecnología (MUNCYT) in A Coruña."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Eulogia Merle (CC BY-SA 4.0); Luis Miguel Bugallo Sánchez (http://comm (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6,
+    "cover_video": true
+  },
+  {
     "id": "cochrane-reel",
     "type": "reel",
     "date": "2026-12-30",
@@ -3086,5 +3162,29 @@
     "approved": true,
     "status": "draft",
     "source": "morgan"
+  },
+  {
+    "id": "ruiz-robles-reel",
+    "type": "reel",
+    "date": "2026-12-30",
+    "time": "19:45",
+    "figure": "Ángela Ruiz Robles",
+    "caption": "A library in one device, in 1949.\nÁngela Ruiz Robles was a schoolteacher in Galicia, Spain.\nHer idea: lessons on spools, with a built-in light for reading in the dark.\nShe built a working prototype in 1962.\nIf you could carry just one book forever, which one would it be?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#ForgottenInventors",
+      "#WomenInSTEM",
+      "#HistoryFacts",
+      "#Ebook",
+      "#UntoldHistory"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Eulogia Merle (CC BY-SA 4.0); Luis Miguel Bugallo Sánchez (http://comm (CC BY-SA 3.0)",
+    "video": "reels/ruiz-robles.mp4",
+    "cover": "reels/ruiz-robles-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "ruiz-robles"
   }
 ]
