@@ -1827,8 +1827,11 @@
     "video": "reels/germain.mp4",
     "cover": "reels/germain-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "germain"
+    "status": "published",
+    "source": "germain",
+    "media_id": "18119740543847390",
+    "error": null,
+    "published_at": "2026-12-26T09:01+00:00"
   },
   {
     "id": "kwolek",
