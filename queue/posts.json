@@ -2459,11 +2459,14 @@
       "Picture and kicker checks: IBM 7030 Stretch (which she programmed), Dahlgren (Naval Proving Ground, now NSWC Dahlgren) and 1956 are well documented and unchanged."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Mark Pellegrini (CC BY-SA 1.0); FCrameri (CC BY-SA 4.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "18148585744716842",
+    "error": null,
+    "published_at": "2026-12-27T11:54+00:00"
   },
   {
     "id": "blau",
