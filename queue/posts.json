@@ -2160,12 +2160,15 @@
       "Caption: 'The woman who erased glare' and 'Her glass coating idea still helps you see clearly' were overstated and have been fixed. The 1926 Cambridge PhD (first woman to earn a physics PhD there), the 1918 GE hire as first woman scientist at its research lab, and the WWII smoke-screen and de-icing work are well documented and kept."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Andre Carrotflower (CC BY-SA 4.0); Justin Lebar (CC BY-SA 3.0)",
     "design": 2,
     "slide_count": 6,
-    "cover_video": true
+    "cover_video": true,
+    "media_id": "18158826595549299",
+    "error": null,
+    "published_at": "2026-12-27T07:25+00:00"
   },
   {
     "id": "jones",
