@@ -2335,8 +2335,11 @@
     "video": "reels/kwolek.mp4",
     "cover": "reels/kwolek-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "kwolek"
+    "status": "published",
+    "source": "kwolek",
+    "media_id": "17971437777248985",
+    "error": null,
+    "published_at": "2026-12-27T09:01+00:00"
   },
   {
     "id": "sherman-reel",
