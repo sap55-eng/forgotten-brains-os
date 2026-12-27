@@ -2956,6 +2956,82 @@
     "source": "kitasato"
   },
   {
+    "id": "latimer",
+    "type": "carousel",
+    "date": "2026-12-29",
+    "time": "13:00",
+    "figure": "Lewis Howard Latimer",
+    "slides": [
+      "HE DREW BELL'S *TELEPHONE*",
+      "After the Civil War, a Navy veteran, son of escaped slaves, becomes an *office boy* at a Boston patent firm.",
+      "Early bulbs burned out fast. His 1882 patent: bake the filament inside a *cardboard envelope* so it broke less.",
+      "Bell and Edison got the fame. Latimer worked on both: *Bell's patent drawings* in 1876, Edison's lamp patents in court.",
+      "Flip a switch tonight. Behind early electric light stood a Navy veteran and his *cardboard trick*."
+    ],
+    "caption": "He drew Bell's telephone.\nLewis Latimer, born to parents who escaped slavery, joined the Navy as a teenager.\nHe also patented an early air cooler in 1886, and he wrote poetry.\nWhich everyday invention would you like the hidden story of?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#LewisLatimer",
+      "#ForgottenInventors",
+      "#HistoryFacts",
+      "#BlackHistory",
+      "#Inventors"
+    ],
+    "sources": [
+      {
+        "name": "Lewis Howard Latimer - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lewis_Howard_Latimer"
+      },
+      {
+        "name": "Lewis Latimer - Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/biography/Lewis-Latimer"
+      }
+    ],
+    "picture_query": "Lewis Latimer portrait",
+    "pictures": [
+      "Lewis Latimer portrait",
+      "USS Massasoit gunboat",
+      "Latimer carbon filament patent 1882",
+      "Alexander Graham Bell telephone patent drawing 1876",
+      "Edison Pioneers Latimer"
+    ],
+    "kickers": [
+      "FORGOTTEN INVENTORS",
+      "BOSTON, AFTER 1865",
+      "THE FIX, 1882",
+      "THE TWIST",
+      "TODAY"
+    ],
+    "outro": "Now you know his name.",
+    "mood": "triumph",
+    "hooks": [
+      "HE DREW BELL'S TELEPHONE",
+      "THE OFFICE BOY WHO DREW A TELEPHONE",
+      "A CARDBOARD TRICK FOR LIGHT BULBS",
+      "BELL AND EDISON NEEDED HIM"
+    ],
+    "series": "Forgotten Inventors - people behind things we use every day",
+    "reel_script": "He drew Bell's *telephone*. After the Civil War, Lewis Latimer, son of escaped slaves, was just an office boy at a Boston patent firm. He rose to head draftsman, and in 1876 his drawings went into Bell's telephone patent. Then he tackled light bulbs that died fast: bake the *carbon* filament inside a *cardboard* envelope. Edison's company hired him, and he became a patent expert in its lamp lawsuits. Flip a switch tonight and *remember him*. History forgot him. We won't.",
+    "format": "story",
+    "part_of": null,
+    "factcheck": [
+      "Slide 4 and the reel overstated his impact. 'Bright, lasting city light was built partly on a cardboard trick' is not well documented, because his 1882 patent was one improvement in carbon filament manufacturing. I replaced it with a modest, true line.",
+      "Reel: 'thank him' for every switch flip carried the same exaggeration, so I softened it to 'remember him'.",
+      "Reel: 'Edison's company hired him as a patent expert' compressed the timeline. He joined the Edison Electric Light Company in 1884 and later became a patent expert in its lamp lawsuits. Reworded accordingly.",
+      "Slide 3: 'Edison's lamps in court' was vague. Clarified to Edison's lamp patents, since he served as an expert in the patent litigation.",
+      "Slide 2: made clear that 1882 is when the patent was granted. The cardboard envelope held the carbon filament during baking to keep it from breaking, so 'cracked less' is fair.",
+      "Hook, slide 1 and the other facts (born to parents who escaped slavery, Navy at 15, office boy at Crosby & Gould, head draftsman, Bell patent drawings of 1876, 1886 cooling apparatus patent, poetry) are well documented and kept. The hook 'HE DREW BELL'S TELEPHONE' stays because it is documented, so no hedge was added.",
+      "Hooks 'THE OFFICE BOY WHO LIT CITIES' and 'WHO MADE LIGHT BULBS LAST?' overstate his role. I left them in the list but do not use them as the cover hook. Edit them out before reuse if you want a cleaner list."
+    ],
+    "approved": true,
+    "status": "draft",
+    "written_by": "claude",
+    "photo_credits": "Photos: Wikimedia Commons — Civil war talk (CC BY-SA 4.0); Ulfbastel (CC BY-SA 3.0)",
+    "design": 2,
+    "slide_count": 6,
+    "cover_video": true
+  },
+  {
     "id": "lederberg-reel",
     "type": "reel",
     "date": "2026-12-29",
@@ -3052,7 +3128,8 @@
     "photo_credits": "Photos: Wikimedia Commons — Imperial meter (CC BY-SA 4.0)",
     "design": 2,
     "slide_count": 6,
-    "cover_video": true
+    "cover_video": true,
+    "skip": true
   },
   {
     "id": "ruiz-robles",
@@ -3155,6 +3232,30 @@
     "source": "cochrane"
   },
   {
+    "id": "latimer-reel",
+    "type": "reel",
+    "date": "2026-12-30",
+    "time": "13:45",
+    "figure": "Lewis Howard Latimer",
+    "caption": "He drew Bell's telephone.\nLewis Latimer, born to parents who escaped slavery, joined the Navy as a teenager.\nHe also patented an early air cooler in 1886, and he wrote poetry.\nWhich everyday invention would you like the hidden story of?",
+    "hashtags": [
+      "#ForgottenBrains",
+      "#LewisLatimer",
+      "#ForgottenInventors",
+      "#HistoryFacts",
+      "#BlackHistory",
+      "#Inventors"
+    ],
+    "has_video": false,
+    "video_title": null,
+    "photo_credits": "Photos: Wikimedia Commons — Civil war talk (CC BY-SA 4.0); Ulfbastel (CC BY-SA 3.0)",
+    "video": "reels/latimer.mp4",
+    "cover": "reels/latimer-cover.jpg",
+    "approved": true,
+    "status": "draft",
+    "source": "latimer"
+  },
+  {
     "id": "morgan-reel",
     "type": "reel",
     "date": "2026-12-30",
@@ -3176,7 +3277,8 @@
     "cover": "reels/morgan-cover.jpg",
     "approved": true,
     "status": "draft",
-    "source": "morgan"
+    "source": "morgan",
+    "skip": true
   },
   {
     "id": "ruiz-robles-reel",
