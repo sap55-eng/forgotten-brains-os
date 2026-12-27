@@ -2359,8 +2359,11 @@
     "video": "reels/sherman.mp4",
     "cover": "reels/sherman-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "sherman"
+    "status": "published",
+    "source": "sherman",
+    "media_id": "18129990619721476",
+    "error": null,
+    "published_at": "2026-12-27T08:10+00:00"
   },
   {
     "id": "spencer-reel",
