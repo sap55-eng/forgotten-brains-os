@@ -2308,11 +2308,14 @@
       "Caption: 'the man who patented her machine' changed to 'the man who tried to patent', and 'She took him to court' changed to a patent dispute, since it was not a court trial. The child-inventor loom device remains hedged with 'reportedly', and the machine-shop detail is also hedged."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Jorge Royan (CC BY-SA 3.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "17888685585528484",
+    "error": null,
+    "published_at": "2026-12-27T19:04+00:00"
   },
   {
     "id": "kwolek-reel",
