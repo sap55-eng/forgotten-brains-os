@@ -2754,11 +2754,14 @@
       "Slide 1 and the caption: the lambda phage discovery in E. coli K-12 (1950, Wisconsin) and lambda's later use as a gene-carrying vector are well documented, so I left them unchanged."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Dr. Victor Padilla-Sanchez, PhD (CC BY-SA 4.0); Pilarbini (CC BY-SA 4.0); HansN. (CC BY-SA 4.0)",
     "design": 2,
-    "slide_count": 6
+    "slide_count": 6,
+    "media_id": "17927893326530107",
+    "error": null,
+    "published_at": "2026-12-28T19:14+00:00"
   },
   {
     "id": "west-reel",
