@@ -2775,8 +2775,11 @@
     "video": "reels/west.mp4",
     "cover": "reels/west-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "west"
+    "status": "published",
+    "source": "west",
+    "media_id": "18352554733161957",
+    "error": null,
+    "published_at": "2026-12-28T11:11+00:00"
   },
   {
     "id": "anderson",
