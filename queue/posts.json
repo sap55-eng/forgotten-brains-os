@@ -2576,8 +2576,11 @@
     "video": "reels/blodgett.mp4",
     "cover": "reels/blodgett-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "blodgett"
+    "status": "published",
+    "source": "blodgett",
+    "media_id": "18140172859674425",
+    "error": null,
+    "published_at": "2026-12-28T09:26+00:00"
   },
   {
     "id": "kitasato",
