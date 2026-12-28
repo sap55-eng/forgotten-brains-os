@@ -2682,8 +2682,11 @@
     "video": "reels/knight.mp4",
     "cover": "reels/knight-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "knight"
+    "status": "published",
+    "source": "knight",
+    "media_id": "18109611668541382",
+    "error": null,
+    "published_at": "2026-12-28T16:08+00:00"
   },
   {
     "id": "lederberg",
