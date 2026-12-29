@@ -3251,12 +3251,15 @@
       "Slide 5 and reel: 'survives in a Spanish science museum' made more precise. The prototype is held by the Museo Nacional de Ciencia y Tecnología (MUNCYT) in A Coruña."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Eulogia Merle (CC BY-SA 4.0); Luis Miguel Bugallo Sánchez (http://comm (CC BY-SA 3.0)",
     "design": 2,
     "slide_count": 6,
-    "cover_video": true
+    "cover_video": true,
+    "media_id": "17903995362395540",
+    "error": null,
+    "published_at": "2026-12-29T19:19+00:00"
   },
   {
     "id": "cochrane-reel",
