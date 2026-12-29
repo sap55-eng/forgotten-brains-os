@@ -2887,8 +2887,11 @@
     "video": "reels/blau.mp4",
     "cover": "reels/blau-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "blau"
+    "status": "published",
+    "source": "blau",
+    "media_id": "18055022300823097",
+    "error": null,
+    "published_at": "2026-12-29T09:18+00:00"
   },
   {
     "id": "cochrane",
