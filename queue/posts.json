@@ -3069,12 +3069,15 @@
       "Hooks 'THE OFFICE BOY WHO LIT CITIES' and 'WHO MADE LIGHT BULBS LAST?' overstate his role. I left them in the list but do not use them as the cover hook. Edit them out before reuse if you want a cleaner list."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Civil war talk (CC BY-SA 4.0); Ulfbastel (CC BY-SA 3.0)",
     "design": 2,
     "slide_count": 6,
-    "cover_video": true
+    "cover_video": true,
+    "media_id": "18008585700001377",
+    "error": null,
+    "published_at": "2026-12-29T13:25+00:00"
   },
   {
     "id": "lederberg-reel",
