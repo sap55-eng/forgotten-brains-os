@@ -11,3 +11,6 @@
 2026-12-27 03:24  Carousel planning for 2026-12-30 failed: Claude credits empty - top up at console.anthropic.com -> Billing.
 2026-12-28 03:30  Carousel planning for 2026-12-30 failed: Claude credits empty - top up at console.anthropic.com -> Billing.
 2026-12-28 03:30  Carousel planning for 2026-12-31 failed: Claude credits empty - top up at console.anthropic.com -> Billing.
+2026-12-29 04:28  Carousel planning for 2026-12-30 failed: Claude credits empty - top up at console.anthropic.com -> Billing.
+2026-12-29 04:28  Carousel planning for 2026-12-31 failed: Claude credits empty - top up at console.anthropic.com -> Billing.
+2026-12-29 04:28  Carousel planning for 2027-01-01 failed: Claude credits empty - top up at console.anthropic.com -> Billing.
