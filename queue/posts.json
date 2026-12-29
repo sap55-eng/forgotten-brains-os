@@ -2960,12 +2960,15 @@
       "Kept as well documented: widowed in 1883 at 44, left in debt, prototype in a shed in Shelbyville, Illinois, 1886 patent, and a top prize at the 1893 Chicago World's Fair."
     ],
     "approved": true,
-    "status": "draft",
+    "status": "published",
     "written_by": "claude",
     "photo_credits": "Photos: Wikimedia Commons — Rabbi Mendl (CC BY-SA 4.0); Anne Burgess (CC BY-SA 2.0)",
     "design": 2,
     "slide_count": 6,
-    "cover_video": true
+    "cover_video": true,
+    "media_id": "18113305175568808",
+    "error": null,
+    "published_at": "2026-12-29T08:23+00:00"
   },
   {
     "id": "kitasato-reel",
