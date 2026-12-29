@@ -3100,8 +3100,11 @@
     "video": "reels/lederberg.mp4",
     "cover": "reels/lederberg-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "lederberg"
+    "status": "published",
+    "source": "lederberg",
+    "media_id": "18109014746031039",
+    "error": null,
+    "published_at": "2026-12-29T16:08+00:00"
   },
   {
     "id": "morgan",
