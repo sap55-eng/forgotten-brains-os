@@ -3309,8 +3309,11 @@
     "video": "reels/latimer.mp4",
     "cover": "reels/latimer-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "latimer"
+    "status": "published",
+    "source": "latimer",
+    "media_id": "18404234413166494",
+    "error": null,
+    "published_at": "2026-12-30T13:22+00:00"
   },
   {
     "id": "morgan-reel",
