@@ -3361,7 +3361,10 @@
     "video": "reels/ruiz-robles.mp4",
     "cover": "reels/ruiz-robles-cover.jpg",
     "approved": true,
-    "status": "draft",
-    "source": "ruiz-robles"
+    "status": "published",
+    "source": "ruiz-robles",
+    "media_id": "17923795998498413",
+    "error": null,
+    "published_at": "2026-12-30T19:16+00:00"
   }
 ]
